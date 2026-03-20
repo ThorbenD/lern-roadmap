@@ -1,0 +1,474 @@
+/* =============================================================================
+   Zahlungsverkehr Lern-Roadmap – Stylesheet
+   CI: Cofinpro AG (#fd6202 orange)
+   Visual reference: roadmap.sh (light background, node boxes, connecting lines)
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   Custom properties
+   --------------------------------------------------------------------------- */
+:root {
+  /* --- Cofinpro brand --- */
+  --cofinpro-orange:      #fd6202;
+  --cofinpro-orange-dark: #d95200;
+  --cofinpro-orange-bg:   rgba(253, 98, 2, 0.07);
+
+  /* --- Level accent colours (visible on white) --- */
+  --color-level-1: #1a7f37;   /* green       — Fundamentals */
+  --color-level-2: #0969da;   /* blue        — Inland */
+  --color-level-3: #e36209;   /* amber       — Europa */
+  --color-level-4: #8250df;   /* purple      — International */
+  --color-level-5: #cf222e;   /* red         — Compliance */
+  --color-level-6: #0550ae;   /* deep blue   — Modern */
+  --color-level-7: #57606a;   /* grey        — Experten */
+
+  /* --- Base palette (light, GitHub-inspired) --- */
+  --bg:              #f6f8fa;
+  --surface:         #ffffff;
+  --border:          #d0d7de;
+  --border-subtle:   #eaecef;
+  --text:            #1f2328;
+  --text-muted:      #57606a;
+  --text-link:       #0969da;
+
+  /* --- Spacing --- */
+  --sp-xs:  0.25rem;
+  --sp-sm:  0.5rem;
+  --sp-md:  1rem;
+  --sp-lg:  1.5rem;
+  --sp-xl:  2rem;
+  --sp-2xl: 3rem;
+
+  /* --- Typography --- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --fs-xs:   0.6875rem;
+  --fs-sm:   0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-lg:   1.125rem;
+  --fs-xl:   1.375rem;
+
+  /* --- Motion & shape --- */
+  --ease:      180ms ease;
+  --ease-fast: 100ms ease;
+  --radius-sm: 4px;
+  --radius:    6px;
+  --radius-lg: 10px;
+  --shadow:    0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
+}
+
+/* ---------------------------------------------------------------------------
+   Reset
+   --------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------------------
+   Site header  — Cofinpro orange background
+   --------------------------------------------------------------------------- */
+.site-header {
+  background: var(--cofinpro-orange);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+
+.site-header__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--sp-lg) var(--sp-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-lg);
+}
+
+/* Brand: C-signet + wordmark + title */
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.site-header__brand:hover { text-decoration: none; opacity: 0.88; }
+
+/* The Cofinpro C-signet SVG — white stroke on orange bg */
+.site-header__signet {
+  height: 52px;
+  width: auto;
+  flex-shrink: 0;
+}
+.site-header__signet path { stroke: #ffffff; }
+
+.site-header__wordmark {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* Title is the only dark element on the orange header */
+.site-header__title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.site-header__subtitle {
+  font-size: var(--fs-xs);
+  color: rgba(255,255,255,.75);
+  margin-top: 3px;
+}
+
+/* Controls — plain, no wrapping box, white labels & inputs */
+.site-header__controls {
+  display: flex;
+  gap: var(--sp-md);
+  align-items: flex-end;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Form controls
+   --------------------------------------------------------------------------- */
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.control__label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: rgba(255,255,255,.8);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.control__input {
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  padding: 0 var(--sp-md);
+  height: 32px;
+  min-width: 160px;
+  transition: border-color var(--ease-fast), background var(--ease-fast);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.control__input::placeholder { color: rgba(255,255,255,.5); }
+.control__input option        { background: #fff; color: #1a1a1a; }
+
+.control__input:focus {
+  outline: none;
+  background: rgba(255,255,255,.28);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.25);
+}
+
+.control__input--select { cursor: pointer; }
+
+/* ---------------------------------------------------------------------------
+   Roadmap container
+   --------------------------------------------------------------------------- */
+.roadmap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--sp-2xl) var(--sp-xl);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------------------------
+   Level connector  — the ↓ arrow between levels
+   --------------------------------------------------------------------------- */
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp-xs) 0;
+  gap: 0;
+  user-select: none;
+  color: var(--cofinpro-orange);
+}
+
+.connector::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 1.5rem;
+  background: linear-gradient(to bottom, var(--border), var(--cofinpro-orange));
+}
+
+.connector__arrow {
+  font-size: 1.125rem;
+  color: var(--cofinpro-orange);
+  line-height: 1;
+}
+
+.connector::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 1.5rem;
+  background: linear-gradient(to bottom, var(--cofinpro-orange), var(--border));
+}
+
+/* ---------------------------------------------------------------------------
+   Level section
+   --------------------------------------------------------------------------- */
+.level {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  /* Top accent bar in the level colour */
+  border-top: 4px solid var(--level-color, var(--cofinpro-orange));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: opacity var(--ease);
+}
+
+.level--dimmed { opacity: 0.25; }
+
+/* ---- Level header ---- */
+.level__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: var(--sp-md) var(--sp-xl);
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 5%, var(--surface));
+}
+
+.level__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid var(--level-color, var(--cofinpro-orange));
+  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 12%, transparent);
+  color: var(--level-color, var(--cofinpro-orange));
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.level__title-group { flex: 1; min-width: 0; }
+
+.level__subtitle {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.level__tagline {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-top: 1px;
+  font-style: italic;
+}
+
+.level__stats {
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--level-color, var(--text-muted));
+  background: color-mix(in srgb, var(--level-color, var(--text-muted)) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--level-color, var(--text-muted)) 25%, transparent);
+  padding: 2px 8px;
+  border-radius: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Category grid ---- */
+.level__categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  /* 1px gap filled with border-subtle background = visual dividers */
+  gap: 1px;
+  background: var(--border-subtle);
+}
+
+/* ---------------------------------------------------------------------------
+   Category column  — like a roadmap.sh section
+   --------------------------------------------------------------------------- */
+.category {
+  background: var(--surface);
+  padding: var(--sp-lg) var(--sp-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.category--empty { display: none; }
+
+/* Category label badge — coloured, like roadmap.sh section headers */
+.category__title {
+  display: inline-block;
+  align-self: flex-start;
+  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 12%, transparent);
+  color: var(--level-color, var(--cofinpro-orange));
+  border: 1px solid color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 30%, transparent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: var(--sp-xs);
+}
+
+/* Topic list */
+.category__topics {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  /* No gap — the connector lines go in the gap between items */
+}
+
+/* ---------------------------------------------------------------------------
+   Topic node  — the clickable box, roadmap.sh style
+   --------------------------------------------------------------------------- */
+
+/* Container li holds the node AND the connector line below it */
+.category__topics li {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Connecting line between consecutive nodes */
+.category__topics li:not(:last-child)::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 10px;
+  /* Inherits level color via CSS variable from the .level ancestor */
+  background: color-mix(in srgb, var(--level-color, var(--border)) 35%, var(--border));
+  margin: 0 auto;
+}
+
+/* The node itself */
+.topic-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background  var(--ease-fast),
+    border-color var(--ease-fast),
+    box-shadow  var(--ease-fast),
+    transform   var(--ease-fast);
+  /* Left colour stripe — the roadmap.sh "type" indicator */
+  border-left: 3px solid var(--level-color, var(--border));
+}
+
+.topic-link:hover {
+  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 6%, var(--surface));
+  border-color: var(--level-color, var(--cofinpro-orange));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.topic-link:focus-visible {
+  outline: 2px solid var(--level-color, var(--cofinpro-orange));
+  outline-offset: 2px;
+}
+
+.topic-link--hidden { display: none; }
+
+/* Hide the connector after a hidden item too */
+.topic-link--hidden + * { display: none; }
+
+/* ---------------------------------------------------------------------------
+   "No results" feedback
+   --------------------------------------------------------------------------- */
+.search-feedback {
+  display: none;
+  text-align: center;
+  padding: var(--sp-2xl) var(--sp-xl);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.search-feedback--visible { display: block; }
+
+/* ---------------------------------------------------------------------------
+   Site footer
+   --------------------------------------------------------------------------- */
+.site-footer {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--sp-lg) var(--sp-xl) var(--sp-2xl);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm) var(--sp-xl);
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.site-footer a { color: var(--text-muted); }
+.site-footer a:hover { color: var(--cofinpro-orange); text-decoration: none; }
+
+/* ---------------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .site-header__inner  { height: auto; padding: var(--sp-md); flex-direction: column; align-items: flex-start; gap: var(--sp-sm); }
+  .site-header__controls { border-radius: var(--radius-lg); padding: var(--sp-sm) var(--sp-md); }
+  .roadmap             { padding: var(--sp-lg) var(--sp-md); }
+  .level__categories   { grid-template-columns: 1fr; }
+  .level__header       { flex-wrap: wrap; padding: var(--sp-md); }
+  .category            { padding: var(--sp-md); }
+}
+
+@media (max-width: 480px) {
+  .site-header__title  { font-size: var(--fs-lg); }
+  .control__input      { min-width: 0; width: 100%; }
+  .site-header__controls { width: 100%; }
+}

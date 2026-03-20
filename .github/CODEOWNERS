@@ -1,0 +1,37 @@
+# CODEOWNERS
+# Diese Datei definiert, wer für welche Teile des Repositories verantwortlich ist.
+# Syntax: <Pfadmuster> <GitHub-Benutzer oder Team>
+# Dokumentation: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Standard-Eigentümer für alles im Repository
+* @thorbendreier
+
+# Repository-Metadaten
+README.md @thorbendreier
+CHANGELOG.md @thorbendreier
+CONTRIBUTING.md @thorbendreier
+docs/ARCHITECTURE.md @thorbendreier
+
+# agent-memory (internes Protokoll)
+agent-memory/ @thorbendreier
+
+# Stufe 1 — Fundamentals
+docs/stufe-1-fundamentals/ @thorbendreier
+
+# Stufe 2 — Inlandszahlungsverkehr
+docs/stufe-2-inland/ @thorbendreier
+
+# Stufe 3 — Europäischer Zahlungsverkehr
+docs/stufe-3-europa/ @thorbendreier
+
+# Stufe 4 — Internationaler Zahlungsverkehr
+docs/stufe-4-international/ @thorbendreier
+
+# Stufe 5 — Compliance, Regulierung & Risiko
+docs/stufe-5-compliance/ @thorbendreier
+
+# Stufe 6 — Modern Payment Technologies
+docs/stufe-6-modern/ @thorbendreier
+
+# Stufe 7 — Experten-Level
+docs/stufe-7-experten/ @thorbendreier

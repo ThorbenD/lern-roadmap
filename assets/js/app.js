@@ -1,0 +1,101 @@
+/**
+ * App Module — Orchestration
+ *
+ * Responsibility: Wire data, renderer and DOM events together.
+ * Contains no rendering logic and no data — delegates entirely to
+ * renderer.js and roadmap-data.js.
+ *
+ * Dependency direction:
+ *   roadmap-data.js ──┐
+ *                      ▼
+ *                    app.js  ──▶  renderer.js
+ *
+ * @module app
+ */
+
+import { LEVELS, LEARNING_PATHS } from './roadmap-data.js';
+import { buildRoadmapDOM, applyFilters } from './renderer.js';
+
+// ---------------------------------------------------------------------------
+// DOM helpers
+// ---------------------------------------------------------------------------
+
+/**
+ * Returns a required DOM element, throwing if not found.
+ * Fail-fast: a missing element is a configuration error, not a runtime state.
+ *
+ * @template {HTMLElement} T
+ * @param {string} id
+ * @returns {T}
+ */
+function requireElement(id) {
+  const el = document.getElementById(id);
+  if (!el) throw new Error(`Roadmap: required element #${id} not found in the DOM`);
+  return /** @type {T} */ (el);
+}
+
+// ---------------------------------------------------------------------------
+// UI initialisation helpers  (each has a single responsibility)
+// ---------------------------------------------------------------------------
+
+/**
+ * Populates the learning-path `<select>` from the LEARNING_PATHS map.
+ * The first entry ('all') is selected by default via its DOM position.
+ *
+ * @param {HTMLSelectElement}                          select
+ * @param {Record<string, import('./roadmap-data.js').LearningPath>} paths
+ */
+function populatePathSelect(select, paths) {
+  Object.entries(paths).forEach(([key, path]) => {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = path.label;
+    select.appendChild(option);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Event handling  (DOM is single source of truth for filter state)
+// ---------------------------------------------------------------------------
+
+/**
+ * Reads the current filter state directly from the DOM and delegates
+ * to applyFilters. No intermediate state variables needed.
+ *
+ * @param {HTMLSelectElement} pathSelect
+ * @param {HTMLInputElement}  searchInput
+ */
+function syncFilters(pathSelect, searchInput) {
+  applyFilters(pathSelect.value, searchInput.value);
+}
+
+/**
+ * Attaches all UI event listeners.
+ *
+ * @param {HTMLSelectElement} pathSelect
+ * @param {HTMLInputElement}  searchInput
+ */
+function bindEvents(pathSelect, searchInput) {
+  pathSelect.addEventListener('change', () => syncFilters(pathSelect, searchInput));
+  searchInput.addEventListener('input', () => syncFilters(pathSelect, searchInput));
+}
+
+// ---------------------------------------------------------------------------
+// Entry point
+// ---------------------------------------------------------------------------
+
+/**
+ * Initialises the roadmap application.
+ * Called once DOMContentLoaded fires.
+ */
+function init() {
+  const roadmapContainer = requireElement('js-roadmap');
+  const pathSelect       = /** @type {HTMLSelectElement} */ (requireElement('js-path-select'));
+  const searchInput      = /** @type {HTMLInputElement}  */ (requireElement('js-search'));
+
+  populatePathSelect(pathSelect, LEARNING_PATHS);
+  roadmapContainer.appendChild(buildRoadmapDOM(LEVELS));
+  bindEvents(pathSelect, searchInput);
+}
+
+document.addEventListener('DOMContentLoaded', init);

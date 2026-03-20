@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Strukturierte Lern-Roadmap für professionellen Zahlungsverkehr — 7 Stufen, 63 Themen">
+  <title>Zahlungsverkehr Lern-Roadmap | Cofinpro</title>
+  <link rel="stylesheet" href="assets/css/roadmap.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       Site header  — Cofinpro CI (orange #fd6202)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+
+      <div class="site-header__brand">
+        <!-- Cofinpro C-Signet (source: cofinpro.de/img/c-signet.svg) -->
+        <svg class="site-header__signet"
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 450.453 943.347"
+             aria-label="Cofinpro"
+             role="img">
+          <path d="M448.953,882.392V655.726H331.781V837.119a13.682,13.682,0,0,1-13.608,13.714H130.744a13.682,13.682,0,0,1-13.608-13.714V104.731a13.682,13.682,0,0,1,13.608-13.713H318.174a13.682,13.682,0,0,1,13.608,13.713V274.878H448.953V59.547C448.742,18.585,429.272.206,385.79.029H63.075C19.646.206.176,18.567,0,59.6V882.392c.176,40.945,19.646,59.323,63.145,59.483h322.7c43.411-.16,62.881-18.538,63.11-59.483Z"
+                transform="translate(0.75 0.721)"
+                fill="none"
+                stroke="#fd6202"
+                stroke-width="1.5"
+                vector-effect="non-scaling-stroke"
+                fill-rule="evenodd"/>
+        </svg>
+        <div>
+          <div class="site-header__wordmark">Cofinpro</div>
+          <div class="site-header__title">Zahlungsverkehr Lern-Roadmap</div>
+          <div class="site-header__subtitle">7 Stufen · 63 Themen · Von Grundlagen bis Experten-Level</div>
+        </div>
+      </div>
+
+      <div class="site-header__controls">
+        <label class="control" for="js-path-select">
+          <span class="control__label">Lernpfad</span>
+          <select id="js-path-select"
+                  class="control__input control__input--select"
+                  aria-label="Lernpfad auswählen">
+            <!-- Options injected by app.js -->
+          </select>
+        </label>
+
+        <label class="control" for="js-search">
+          <span class="control__label">Suche</span>
+          <input id="js-search"
+                 type="search"
+                 class="control__input"
+                 placeholder="Thema suchen …"
+                 aria-label="Thema suchen"
+                 autocomplete="off"
+                 spellcheck="false">
+        </label>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       Main roadmap — level sections injected by app.js
+       ===================================================================== -->
+  <main id="js-roadmap"
+        class="roadmap"
+        role="main"
+        aria-label="Zahlungsverkehr Lern-Roadmap">
+    <!-- Content injected by app.js -->
+  </main>
+
+  <!-- "No results" shown by renderer.js when search has no matches -->
+  <p id="js-search-feedback"
+     class="search-feedback"
+     role="status"
+     aria-live="polite">
+    Kein Thema gefunden — bitte anderen Suchbegriff versuchen.
+  </p>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <span>
+      Quellen:
+      <a href="https://www.bundesbank.de"              target="_blank" rel="noopener">Bundesbank</a> ·
+      <a href="https://www.ecb.europa.eu"              target="_blank" rel="noopener">EZB</a> ·
+      <a href="https://www.bis.org"                    target="_blank" rel="noopener">BIS</a> ·
+      <a href="https://www.bafin.de"                   target="_blank" rel="noopener">BaFin</a> ·
+      <a href="https://www.europeanpaymentscouncil.eu" target="_blank" rel="noopener">EPC</a>
+    </span>
+    <span>
+      <a href="README.md">README</a> ·
+      <a href="CONTRIBUTING.md">Beitragen</a> ·
+      <a href="CHANGELOG.md">Changelog</a>
+    </span>
+  </footer>
+
+  <!--
+    ES-Module: requires a local HTTP server (not file://).
+      python3 -m http.server 8080   →  http://localhost:8080
+  -->
+  <script type="module" src="assets/js/app.js"></script>
+
+</body>
+</html>

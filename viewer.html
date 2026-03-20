@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zahlungsverkehr – Dokument</title>
+
+  <!--
+    External dependencies (CDN) required for this viewer:
+    - marked.js  : Markdown → HTML rendering
+    - mermaid.js : Diagram rendering from ```mermaid fenced blocks
+    Both are loaded only in this viewer; the roadmap itself (index.html) has zero deps.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <style>
+    /* -----------------------------------------------------------------------
+       CSS custom properties – Cofinpro CI
+       ----------------------------------------------------------------------- */
+    :root {
+      --cofinpro-orange:      #fd6202;
+      --cofinpro-orange-dark: #d95200;
+      --bg:                   #f6f8fa;
+      --surface:              #ffffff;
+      --border:               #d0d7de;
+      --text:                 #1f2328;
+      --text-muted:           #57606a;
+      --text-link:            #0969da;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      --radius: 6px;
+      --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+    }
+
+    /* -----------------------------------------------------------------------
+       Reset
+       ----------------------------------------------------------------------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* -----------------------------------------------------------------------
+       Header – Cofinpro orange
+       ----------------------------------------------------------------------- */
+    /* --- Header: orange bg, Cofinpro CI --- */
+    .site-header {
+      background: var(--cofinpro-orange);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+    }
+    .site-header__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .site-header__brand:hover { text-decoration: none; opacity: 0.88; }
+    .site-header__signet { height: 48px; width: auto; flex-shrink: 0; }
+    .site-header__signet path { stroke: #ffffff; }   /* white signet on orange */
+    .site-header__wordmark {
+      font-size: 0.6875rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1;
+    }
+    .site-header__name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1a;                  /* title stays dark */
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    /* Actions — white-tinted buttons on orange */
+    .site-header__actions { display: flex; gap: 0.5rem; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 6px 14px;
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 120ms ease;
+      border: none;
+    }
+    .btn--outline {
+      background: rgba(255,255,255,.2);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,.35);
+    }
+    .btn--outline:hover { background: rgba(255,255,255,.3); }
+    .btn--download {
+      background: rgba(255,255,255,.9);
+      color: #1a1a1a;
+      border: 1px solid transparent;
+    }
+    .btn--download:hover { background: #ffffff; }
+
+    /* -----------------------------------------------------------------------
+       Metadata bar (frontmatter)
+       ----------------------------------------------------------------------- */
+    .meta-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.625rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .meta-bar__title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-right: auto;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 2rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .badge--draft   { background: #fff8e1; color: #a16207; border: 1px solid #fed7aa; }
+    .badge--reviewed{ background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .badge--level   {
+      background: rgba(253,98,2,.1);
+      color: var(--cofinpro-orange-dark);
+      border: 1px solid rgba(253,98,2,.25);
+    }
+
+    /* -----------------------------------------------------------------------
+       Document content area
+       ----------------------------------------------------------------------- */
+    .doc-wrapper {
+      max-width: 860px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* -----------------------------------------------------------------------
+       Markdown rendered styles
+       ----------------------------------------------------------------------- */
+    .markdown-body { line-height: 1.7; }
+    .markdown-body h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      border-bottom: 2px solid var(--cofinpro-orange);
+      padding-bottom: 0.5rem;
+      margin: 0 0 1.5rem;
+    }
+    .markdown-body h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 2.5rem 0 0.75rem;
+      color: var(--text);
+    }
+    .markdown-body h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 1em;
+      background: var(--cofinpro-orange);
+      border-radius: 2px;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+    .markdown-body h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.5rem;
+      color: var(--text);
+    }
+    .markdown-body p { margin: 0 0 1rem; }
+    .markdown-body ul,
+    .markdown-body ol { margin: 0 0 1rem 1.5rem; }
+    .markdown-body li { margin-bottom: 0.25rem; }
+    .markdown-body blockquote {
+      border-left: 4px solid var(--cofinpro-orange);
+      background: rgba(253,98,2,.05);
+      padding: 0.75rem 1rem;
+      margin: 0 0 1rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-style: normal;
+    }
+    .markdown-body blockquote p:last-child { margin: 0; }
+    .markdown-body code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: rgba(0,0,0,.05);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 5px;
+    }
+    .markdown-body pre {
+      background: #1f2328;
+      border-radius: var(--radius);
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 0 0 1rem;
+    }
+    .markdown-body pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #e6edf3;
+      font-size: 0.85rem;
+    }
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 1rem;
+      font-size: 0.9rem;
+    }
+    .markdown-body th {
+      background: rgba(253,98,2,.08);
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+    }
+    .markdown-body td {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+    }
+    .markdown-body tr:hover td { background: rgba(0,0,0,.02); }
+    .markdown-body a { color: var(--text-link); }
+    .markdown-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* -----------------------------------------------------------------------
+       Mermaid diagrams
+       ----------------------------------------------------------------------- */
+    .markdown-body .mermaid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 0 0 1rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* -----------------------------------------------------------------------
+       Loading / error states
+       ----------------------------------------------------------------------- */
+    .state-msg {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+    .state-msg--error { color: #cf222e; }
+    .state-msg code {
+      font-family: var(--font-mono);
+      background: rgba(0,0,0,.05);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* -----------------------------------------------------------------------
+       Responsive
+       ----------------------------------------------------------------------- */
+    @media (max-width: 640px) {
+      .site-header { padding: 0 1rem; }
+      .meta-bar { padding: 0.5rem 1rem; }
+      .doc-wrapper { padding: 0 1rem 3rem; margin: 1rem auto; }
+      .btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="index.html" class="site-header__brand">
+      <!-- Cofinpro C-Signet -->
+      <svg class="site-header__signet"
+           xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 450.453 943.347"
+           aria-label="Cofinpro"
+           role="img">
+        <path d="M448.953,882.392V655.726H331.781V837.119a13.682,13.682,0,0,1-13.608,13.714H130.744a13.682,13.682,0,0,1-13.608-13.714V104.731a13.682,13.682,0,0,1,13.608-13.713H318.174a13.682,13.682,0,0,1,13.608,13.713V274.878H448.953V59.547C448.742,18.585,429.272.206,385.79.029H63.075C19.646.206.176,18.567,0,59.6V882.392c.176,40.945,19.646,59.323,63.145,59.483h322.7c43.411-.16,62.881-18.538,63.11-59.483Z"
+              transform="translate(0.75 0.721)"
+              fill="none" stroke="#fd6202" stroke-width="1.5"
+              vector-effect="non-scaling-stroke" fill-rule="evenodd"/>
+      </svg>
+      <div>
+        <div class="site-header__wordmark">Cofinpro</div>
+        <div class="site-header__name">Zahlungsverkehr Lern-Roadmap</div>
+      </div>
+    </a>
+    <div class="site-header__actions">
+      <a href="index.html" class="btn btn--outline">
+        ← <span>Zurück zur Roadmap</span>
+      </a>
+      <a id="js-download-btn" href="#" download class="btn btn--download">
+        ↓ <span>Download .md</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Metadata bar (populated by JS) -->
+  <div id="js-meta-bar" class="meta-bar" hidden>
+    <span id="js-meta-title" class="meta-bar__title"></span>
+    <span id="js-meta-level" class="badge badge--level"></span>
+    <span id="js-meta-status" class="badge badge--draft"></span>
+    <span id="js-meta-date" style="color:var(--text-muted)"></span>
+  </div>
+
+  <!-- Document body -->
+  <div class="doc-wrapper">
+    <div id="js-content" class="markdown-body">
+      <p class="state-msg">Dokument wird geladen …</p>
+    </div>
+  </div>
+
+  <script>
+    // -------------------------------------------------------------------------
+    // Configuration
+    // -------------------------------------------------------------------------
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'neutral',
+      securityLevel: 'loose',
+    });
+
+    marked.setOptions({ gfm: true, breaks: false });
+
+    // -------------------------------------------------------------------------
+    // Helpers
+    // -------------------------------------------------------------------------
+
+    /** Strips YAML frontmatter and returns {meta, body}. */
+    function parseFrontmatter(raw) {
+      const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+      if (!match) return { meta: {}, body: raw };
+      const meta = {};
+      match[1].split('\n').forEach(line => {
+        const [key, ...rest] = line.split(':');
+        if (key && rest.length) meta[key.trim()] = rest.join(':').trim().replace(/^"(.*)"$/, '$1');
+      });
+      return { meta, body: match[2] };
+    }
+
+    /** Populates the metadata bar from parsed frontmatter. */
+    function renderMetaBar(meta) {
+      const bar = document.getElementById('js-meta-bar');
+      bar.hidden = false;
+
+      const title = document.getElementById('js-meta-title');
+      title.textContent = meta.title ?? document.title;
+      document.title = `${meta.title ?? 'Dokument'} – Zahlungsverkehr`;
+
+      const level = document.getElementById('js-meta-level');
+      if (meta.stufe) level.textContent = `Stufe ${meta.stufe}`;
+      else level.hidden = true;
+
+      const status = document.getElementById('js-meta-status');
+      status.textContent = meta.status ?? '';
+      if (meta.status === 'reviewed') {
+        status.className = 'badge badge--reviewed';
+      }
+
+      const date = document.getElementById('js-meta-date');
+      if (meta.letzte_pruefung) {
+        date.textContent = `Geprüft: ${meta.letzte_pruefung}`;
+      }
+    }
+
+    /** Renders mermaid fenced blocks inside the content div. */
+    async function renderMermaid() {
+      const blocks = document.querySelectorAll('.markdown-body code.language-mermaid');
+      for (const block of blocks) {
+        const pre = block.closest('pre');
+        const diagram = block.textContent;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'mermaid';
+        wrapper.textContent = diagram;
+        pre.replaceWith(wrapper);
+      }
+      await mermaid.run({ nodes: document.querySelectorAll('.mermaid') });
+    }
+
+    // -------------------------------------------------------------------------
+    // Main: load and render the requested document
+    // -------------------------------------------------------------------------
+    async function loadDocument() {
+      const params = new URLSearchParams(location.search);
+      const file = params.get('file');
+
+      if (!file) {
+        document.getElementById('js-content').innerHTML =
+          '<p class="state-msg state-msg--error">Kein Dokument angegeben. ' +
+          'Parameter <code>?file=docs/…/datei.md</code> fehlt.</p>';
+        return;
+      }
+
+      // Wire download button before fetch so it always works
+      const dlBtn = document.getElementById('js-download-btn');
+      dlBtn.href = file;
+      dlBtn.download = file.split('/').pop();
+
+      try {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = await res.text();
+
+        const { meta, body } = parseFrontmatter(raw);
+        renderMetaBar(meta);
+
+        document.getElementById('js-content').innerHTML = marked.parse(body);
+        await renderMermaid();
+      } catch (err) {
+        document.getElementById('js-content').innerHTML =
+          `<p class="state-msg state-msg--error">Dokument konnte nicht geladen werden.<br>` +
+          `<code>${file}</code><br><small>${err.message}</small></p>`;
+      }
+    }
+
+    loadDocument();
+  </script>
+
+</body>
+</html>
