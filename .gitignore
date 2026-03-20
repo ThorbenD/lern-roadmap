@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code internal files
+.claude/
+agent-memory/
+
+# Dependencies (if a build step is ever added)
+node_modules/
+
+# Build output
+dist/
+build/
