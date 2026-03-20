@@ -1,0 +1,4 @@
+AuthType Basic
+AuthName "Zahlungsverkehr Roadmap"
+AuthUserFile /kunden/homepages/42/d917481214/htdocs/cofinpro/zahlungsverkehr/lern-roadmap/.htpasswd
+Require valid-user

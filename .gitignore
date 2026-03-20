@@ -13,6 +13,9 @@
 .claude/
 agent-memory/
 
+# Auth credentials — never commit
+.htpasswd
+
 # Dependencies (if a build step is ever added)
 node_modules/
 
