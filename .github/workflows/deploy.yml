@@ -10,15 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USER }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          server-dir: /cofinpro/zahlungsverkehr/lern-roadmap/
-          exclude: |
-            **/.git*
-            **/.claude/
-            **/agent-memory/
-            .htpasswd
+      - name: Deploy via SFTP (lftp)
+        env:
+          SFTP_USER: ${{ secrets.FTP_USER }}
+          SFTP_PASS: ${{ secrets.FTP_PASSWORD }}
+          SFTP_HOST: ${{ secrets.FTP_SERVER }}
+        run: |
+          sudo apt-get install -y lftp
+          lftp -e "set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'; set net:max-retries 3; open -u ${SFTP_USER},${SFTP_PASS} sftp://${SFTP_HOST}; mirror -R --exclude .git --exclude .claude --exclude agent-memory --exclude .htpasswd . /dreier-world/zahlungsverkehr/roadmap/; quit"
