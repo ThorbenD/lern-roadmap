@@ -80,6 +80,25 @@ function bindEvents(pathSelect, searchInput) {
   searchInput.addEventListener('input', () => syncFilters(pathSelect, searchInput));
 }
 
+/**
+ * Hides the header when scrolling down, reveals it when scrolling up.
+ * Improves mobile usability by reclaiming vertical space.
+ *
+ * @param {HTMLElement} header
+ */
+function initScrollHeader(header) {
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > lastY && y > 80) {
+      header.classList.add('site-header--hidden');
+    } else {
+      header.classList.remove('site-header--hidden');
+    }
+    lastY = y;
+  }, { passive: true });
+}
+
 // ---------------------------------------------------------------------------
 // Entry point
 // ---------------------------------------------------------------------------
@@ -92,10 +111,12 @@ function init() {
   const roadmapContainer = requireElement('js-roadmap');
   const pathSelect       = /** @type {HTMLSelectElement} */ (requireElement('js-path-select'));
   const searchInput      = /** @type {HTMLInputElement}  */ (requireElement('js-search'));
+  const header           = /** @type {HTMLElement} */ (document.querySelector('.site-header'));
 
   populatePathSelect(pathSelect, LEARNING_PATHS);
   roadmapContainer.appendChild(buildRoadmapDOM(LEVELS));
   bindEvents(pathSelect, searchInput);
+  if (header) initScrollHeader(header);
 }
 
 document.addEventListener('DOMContentLoaded', init);

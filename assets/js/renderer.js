@@ -156,8 +156,6 @@ export function renderTopic(topic, level) {
   // Open via viewer.html so markdown is rendered in the browser, not downloaded.
   // The raw file remains available as a download button inside viewer.html.
   a.href = `viewer.html?file=docs/${level.slug}/${topic.file}`;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
   a.textContent = topic.title;
   a.title = topic.title;
   // Data attributes drive filtering without re-rendering
