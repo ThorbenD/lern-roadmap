@@ -292,11 +292,33 @@
     /* -----------------------------------------------------------------------
        Responsive
        ----------------------------------------------------------------------- */
+
+    /* Prevent any element from blowing out the viewport horizontally */
+    html, body { overflow-x: hidden; }
+
+    /* Images, videos and other replaced elements must never overflow */
+    .markdown-body img,
+    .markdown-body video,
+    .markdown-body svg { max-width: 100%; height: auto; }
+
+    /* Tables: scroll horizontally inside their own container instead of the page */
+    .markdown-body table {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     @media (max-width: 640px) {
-      .site-header { padding: 0 1rem; }
-      .meta-bar { padding: 0.5rem 1rem; }
+      .site-header { padding: 0.875rem 1rem; }   /* restore vertical breathing room */
+      .meta-bar { padding: 0.5rem 1rem; flex-wrap: wrap; }
       .doc-wrapper { padding: 0 1rem 3rem; margin: 1rem auto; }
       .btn span { display: none; }
+      /* Long words / URLs in prose shouldn't overflow the card */
+      .markdown-body { word-break: break-word; overflow-wrap: break-word; }
+      /* Code blocks: scroll within, not the whole page */
+      .markdown-body pre { overflow-x: auto; max-width: 100%; }
+      /* Mermaid diagrams */
+      .markdown-body .mermaid { overflow-x: auto; max-width: 100%; }
     }
   </style>
 </head>
