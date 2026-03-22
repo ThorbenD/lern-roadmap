@@ -76,7 +76,17 @@ function syncFilters(pathSelect, searchInput) {
  * @param {HTMLInputElement}  searchInput
  */
 function bindEvents(pathSelect, searchInput) {
-  pathSelect.addEventListener('change', () => syncFilters(pathSelect, searchInput));
+  pathSelect.addEventListener('change', () => {
+    // Reflect the chosen path in the URL so it can be bookmarked / shared
+    const url = new URL(location.href);
+    if (pathSelect.value === 'all') {
+      url.searchParams.delete('path');
+    } else {
+      url.searchParams.set('path', pathSelect.value);
+    }
+    history.replaceState(null, '', url);
+    syncFilters(pathSelect, searchInput);
+  });
   searchInput.addEventListener('input', () => syncFilters(pathSelect, searchInput));
 }
 
@@ -115,7 +125,15 @@ function init() {
 
   populatePathSelect(pathSelect, LEARNING_PATHS);
   roadmapContainer.appendChild(buildRoadmapDOM(LEVELS));
+
+  // Pre-select learning path from URL param, e.g. ?path=einsteiger
+  const urlPath = new URLSearchParams(location.search).get('path');
+  if (urlPath && pathSelect.querySelector(`option[value="${urlPath}"]`)) {
+    pathSelect.value = urlPath;
+  }
+
   bindEvents(pathSelect, searchInput);
+  syncFilters(pathSelect, searchInput);
   if (header) initScrollHeader(header);
 }
 

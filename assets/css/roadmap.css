@@ -117,7 +117,7 @@ a:hover { text-decoration: underline; }
 
 /* The Cofinpro C-signet SVG — white stroke on orange bg */
 .site-header__signet {
-  height: 52px;
+  height: 32px;
   width: auto;
   flex-shrink: 0;
 }

@@ -69,17 +69,29 @@ export const LEARNING_PATHS = {
     label: 'Fintech / Tech',
     levels: [2, 6, 7],
   },
+  iso20022: {
+    label: 'ISO 20022 Spezialist',
+    levels: [2, 3, 4, 6],
+  },
+  infrastruktur: {
+    label: 'Infrastruktur & Systeme',
+    levels: [1, 3, 4, 7],
+  },
+  digital: {
+    label: 'Digitale Payments',
+    levels: [1, 2, 6],
+  },
 };
 
 // ---------------------------------------------------------------------------
 // Levels  (paths per level derived from LEARNING_PATHS above)
-// Level 1 → einsteiger, all
-// Level 2 → einsteiger, fintech, all
-// Level 3 → einsteiger, bankpraktiker, all
-// Level 4 → bankpraktiker, compliance, all
+// Level 1 → einsteiger, infrastruktur, digital, all
+// Level 2 → einsteiger, fintech, iso20022, digital, all
+// Level 3 → einsteiger, bankpraktiker, iso20022, infrastruktur, all
+// Level 4 → bankpraktiker, compliance, iso20022, infrastruktur, all
 // Level 5 → compliance, all
-// Level 6 → fintech, all
-// Level 7 → bankpraktiker, fintech, all
+// Level 6 → fintech, iso20022, digital, all
+// Level 7 → bankpraktiker, fintech, infrastruktur, all
 // ---------------------------------------------------------------------------
 
 /** @type {Level[]} */
@@ -91,7 +103,7 @@ export const LEVELS = [
     subtitle: 'Fundamentals',
     tagline: 'Was ist Zahlungsverkehr überhaupt?',
     colorToken: 'level-1',
-    paths: ['einsteiger', 'all'],
+    paths: ['einsteiger', 'infrastruktur', 'digital', 'all'],
     categories: [
       {
         title: 'Geldgrundlagen',
@@ -130,7 +142,7 @@ export const LEVELS = [
     subtitle: 'Inlandszahlungsverkehr',
     tagline: 'Wie funktioniert Zahlen in Deutschland?',
     colorToken: 'level-2',
-    paths: ['einsteiger', 'fintech', 'all'],
+    paths: ['einsteiger', 'fintech', 'iso20022', 'digital', 'all'],
     categories: [
       {
         title: 'Zahlungsinstrumente',
@@ -165,7 +177,7 @@ export const LEVELS = [
     subtitle: 'Europäischer Zahlungsverkehr',
     tagline: 'Wie funktioniert Zahlen in Europa?',
     colorToken: 'level-3',
-    paths: ['einsteiger', 'bankpraktiker', 'all'],
+    paths: ['einsteiger', 'bankpraktiker', 'iso20022', 'infrastruktur', 'all'],
     categories: [
       {
         title: 'SEPA-Ökosystem',
@@ -201,7 +213,7 @@ export const LEVELS = [
     subtitle: 'Internationaler Zahlungsverkehr',
     tagline: 'Wie funktioniert Zahlen weltweit?',
     colorToken: 'level-4',
-    paths: ['bankpraktiker', 'compliance', 'all'],
+    paths: ['bankpraktiker', 'compliance', 'iso20022', 'infrastruktur', 'all'],
     categories: [
       {
         title: 'Systeme & Netzwerke',
@@ -271,7 +283,7 @@ export const LEVELS = [
     subtitle: 'Modern Payment Technologies',
     tagline: 'Was kommt als nächstes?',
     colorToken: 'level-6',
-    paths: ['fintech', 'all'],
+    paths: ['fintech', 'iso20022', 'digital', 'all'],
     categories: [
       {
         title: 'Neue Zahlungswege',
@@ -325,7 +337,7 @@ export const LEVELS = [
     subtitle: 'Experten-Level',
     tagline: 'Deep Dives für Spezialisten',
     colorToken: 'level-7',
-    paths: ['bankpraktiker', 'fintech', 'all'],
+    paths: ['bankpraktiker', 'fintech', 'infrastruktur', 'all'],
     categories: [
       {
         title: 'Deep Dives',

@@ -60,6 +60,10 @@
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 8px rgba(0,0,0,.18);
+      transition: transform 0.3s ease;
+    }
+    .site-header--hidden {
+      transform: translateY(-100%);
     }
     .site-header__brand {
       display: flex;
@@ -68,7 +72,7 @@
       text-decoration: none;
     }
     .site-header__brand:hover { text-decoration: none; opacity: 0.88; }
-    .site-header__signet { height: 48px; width: auto; flex-shrink: 0; }
+    .site-header__signet { height: 32px; width: auto; flex-shrink: 0; }
     .site-header__signet path { stroke: #ffffff; }   /* white signet on orange */
     .site-header__wordmark {
       font-size: 0.6875rem;
@@ -437,12 +441,50 @@
         renderMetaBar(meta);
 
         document.getElementById('js-content').innerHTML = marked.parse(body);
+        rewriteDocLinks(file);
         await renderMermaid();
       } catch (err) {
         document.getElementById('js-content').innerHTML =
           `<p class="state-msg state-msg--error">Dokument konnte nicht geladen werden.<br>` +
           `<code>${file}</code><br><small>${err.message}</small></p>`;
       }
+    }
+
+    // -------------------------------------------------------------------------
+    // Scroll-to-hide header (same behaviour as index.html)
+    // -------------------------------------------------------------------------
+    (function initScrollHeader() {
+      const header = document.querySelector('.site-header');
+      if (!header) return;
+      let lastY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > lastY && y > 80) {
+          header.classList.add('site-header--hidden');
+        } else {
+          header.classList.remove('site-header--hidden');
+        }
+        lastY = y;
+      }, { passive: true });
+    })();
+
+    // -------------------------------------------------------------------------
+    // Rewrite relative .md links so they open via the viewer instead of 404ing
+    // -------------------------------------------------------------------------
+    function rewriteDocLinks(currentFile) {
+      const dir = currentFile.substring(0, currentFile.lastIndexOf('/'));
+      document.querySelectorAll('.markdown-body a[href]').forEach(a => {
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('http') || href.startsWith('#') || !href.endsWith('.md')) return;
+        // Resolve path relative to the current file's directory
+        const parts = dir.split('/');
+        href.split('/').forEach(seg => {
+          if (seg === '..') parts.pop();
+          else if (seg && seg !== '.') parts.push(seg);
+        });
+        a.href = `viewer.html?file=${parts.join('/')}`;
+        a.target = '_self';
+      });
     }
 
     loadDocument();
