@@ -284,10 +284,28 @@ export const LEVELS = [
         ],
       },
       {
+        title: 'Bitcoin & Lightning-Netzwerk',
+        topics: [
+          { title: 'Bitcoin als Zahlungsnetz', file: 'bitcoin-zahlungsnetz.md' },
+          { title: 'Lightning Network (Layer-2 Zahlungskanäle)', file: 'lightning-network.md' },
+          { title: 'Taproot & Taproot Assets', file: 'taproot-taproot-assets.md' },
+        ],
+      },
+      {
         title: 'Krypto & DeFi-Schnittstelle',
         topics: [
           { title: 'Stablecoins als Zahlungsmittel', file: 'stablecoins-als-zahlungsmittel.md' },
           { title: 'Blockchain-Settlement (Stellar, Ripple/XRP)', file: 'blockchain-settlement.md' },
+          { title: 'EVM & Smart Contract Payments', file: 'evm-smart-contract-payments.md' },
+          { title: 'Layer-2 Skalierungslösungen (Optimism, Arbitrum, Base)', file: 'layer2-skalierungsloesungen.md' },
+          { title: 'RWA-Tokenisierung im Zahlungsverkehr', file: 'rwa-tokenisierung.md' },
+        ],
+      },
+      {
+        title: 'Institutionelle DLT & Tokenisierung',
+        topics: [
+          { title: 'Tokenisierte Bankeinlagen (JPMorgan Onyx, RLN)', file: 'tokenisierte-bankeinlagen.md' },
+          { title: 'Wholesale CBDC & DLT-Interbanken-Settlement', file: 'wholesale-cbdc-dlt.md' },
         ],
       },
       {
