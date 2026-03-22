@@ -292,11 +292,57 @@
     /* -----------------------------------------------------------------------
        Responsive
        ----------------------------------------------------------------------- */
+
+    /* Prevent any element from blowing out the viewport horizontally */
+    html, body { overflow-x: hidden; }
+
+    /* Images, videos and other replaced elements must never overflow */
+    .markdown-body img,
+    .markdown-body video,
+    .markdown-body svg { max-width: 100%; height: auto; }
+
+    /* Tables: scroll horizontally inside their own container instead of the page */
+    .markdown-body table {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Long words / URLs in prose shouldn't overflow the card (all viewports) */
+    .markdown-body { word-break: break-word; overflow-wrap: break-word; }
+
+    /* --- Small tablets / large phones (≤ 640 px) --- */
     @media (max-width: 640px) {
-      .site-header { padding: 0 1rem; }
-      .meta-bar { padding: 0.5rem 1rem; }
+      .site-header { padding: 0.875rem 1rem; }
+      .meta-bar { padding: 0.5rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
       .doc-wrapper { padding: 0 1rem 3rem; margin: 1rem auto; }
+      /* Hide button labels — icons are enough */
       .btn span { display: none; }
+      /* Headings scale down a notch */
+      .markdown-body h1 { font-size: 1.375rem; }
+      .markdown-body h2 { font-size: 1.1rem; }
+      /* Code blocks and diagrams scroll internally */
+      .markdown-body pre          { overflow-x: auto; max-width: 100%; }
+      .markdown-body .mermaid     { overflow-x: auto; max-width: 100%; padding: 0.75rem; }
+    }
+
+    /* --- Very small phones (≤ 480 px) --- */
+    @media (max-width: 480px) {
+      /* Header: stack brand and actions vertically */
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.625rem;
+        padding: 0.75rem 1rem;
+      }
+      .site-header__actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      /* Tighter doc padding so content has more room */
+      .doc-wrapper { padding: 0 0.75rem 2.5rem; }
+      /* H1 readable but not overwhelming */
+      .markdown-body h1 { font-size: 1.25rem; }
     }
   </style>
 </head>
