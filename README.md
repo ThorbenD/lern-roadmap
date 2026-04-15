@@ -23,6 +23,41 @@ Tiefe.
 
 ---
 
+## Verwendung
+
+Das Repository ist eine **statische Web-App** — kein Build-Schritt, keine Dependencies.
+Einfach mit einem lokalen HTTP-Server starten:
+
+```bash
+# Python (empfohlen)
+python3 -m http.server 8000
+
+# dann im Browser öffnen:
+# http://localhost:8000/
+```
+
+| Seite | URL | Funktion |
+|-------|-----|----------|
+| Roadmap-Übersicht | `index.html` | Interaktive Roadmap mit Lernpfad-Filter |
+| Dokument-Viewer | `viewer.html?file=docs/…/datei.md` | Markdown-Rendering mit Mermaid-Diagrammen |
+| Quiz | `quiz.html?stufe=1` | Interaktives Quiz — Karteikarten, Lernziele-Check, Wahr/Falsch |
+
+### Quiz — URL-Schema
+
+```
+quiz.html?file=docs/stufe-1-fundamentals/clearing-vs-settlement.md   # Einzelthema
+quiz.html?stufe=1                                                      # Ganze Stufe
+quiz.html?path=einsteiger                                              # Lernpfad
+quiz.html?validate=1                                                   # Parser-Validierung (Dev)
+```
+
+**Quiz-Typen:**
+- 🃏 **Karteikarten** — Frage aufdecken, selbst bewerten (Wusste ich / War schwer / Muss üben)
+- 🎯 **Lernziele-Check** — Lernziele als Ampel-Selbsteinschätzung
+- ⚖️ **Wahr oder Falsch** — Aussagen beurteilen mit sofortigem Feedback
+
+---
+
 ## Roadmap-Übersicht
 
 ```
@@ -199,12 +234,30 @@ Compliance    →  Modern Tech    →  Experten-Level
 | Wallet-Systeme (Apple Pay, Google Pay) — Technik | [wallet-systeme.md](docs/stufe-6-modern/wallet-systeme.md) | draft |
 | Buy Now Pay Later (BNPL) — Struktur & Regulierung | [bnpl-struktur.md](docs/stufe-6-modern/bnpl-struktur.md) | draft |
 
+### Bitcoin & Lightning-Netzwerk
+
+| Thema | Dokument | Status |
+|---|---|---|
+| Bitcoin als Zahlungsnetz | [bitcoin-zahlungsnetz.md](docs/stufe-6-modern/bitcoin-zahlungsnetz.md) | draft |
+| Lightning Network (Layer-2 Zahlungskanäle) | [lightning-network.md](docs/stufe-6-modern/lightning-network.md) | draft |
+| Taproot & Taproot Assets | [taproot-taproot-assets.md](docs/stufe-6-modern/taproot-taproot-assets.md) | draft |
+
 ### Krypto & DeFi-Schnittstelle
 
 | Thema | Dokument | Status |
 |---|---|---|
 | Stablecoins als Zahlungsmittel | [stablecoins-als-zahlungsmittel.md](docs/stufe-6-modern/stablecoins-als-zahlungsmittel.md) | draft |
 | Blockchain-Settlement (Stellar, Ripple/XRP) | [blockchain-settlement.md](docs/stufe-6-modern/blockchain-settlement.md) | draft |
+| EVM & Smart Contract Payments | [evm-smart-contract-payments.md](docs/stufe-6-modern/evm-smart-contract-payments.md) | draft |
+| Layer-2 Skalierungslösungen (Optimism, Arbitrum, Base) | [layer2-skalierungsloesungen.md](docs/stufe-6-modern/layer2-skalierungsloesungen.md) | draft |
+| RWA-Tokenisierung im Zahlungsverkehr | [rwa-tokenisierung.md](docs/stufe-6-modern/rwa-tokenisierung.md) | draft |
+
+### Institutionelle DLT & Tokenisierung
+
+| Thema | Dokument | Status |
+|---|---|---|
+| Tokenisierte Bankeinlagen (JPMorgan Onyx, RLN) | [tokenisierte-bankeinlagen.md](docs/stufe-6-modern/tokenisierte-bankeinlagen.md) | draft |
+| Wholesale CBDC & DLT-Interbanken-Settlement | [wholesale-cbdc-dlt.md](docs/stufe-6-modern/wholesale-cbdc-dlt.md) | draft |
 
 ### Technologie & Innovation
 
@@ -234,7 +287,7 @@ Compliance    →  Modern Tech    →  Experten-Level
 | Thema | Dokument | Status |
 |---|---|---|
 | Payment-Strategie von Banken (Eigenleistung vs. Outsourcing) | [payment-strategie-banken.md](docs/stufe-7-experten/payment-strategie-banken.md) | draft |
-| Processing-Anbieter: Equens, SIX, Worldline, FIS, Finastra | [processing-anbieter.md](docs/stufe-7-experten/processing-anbieter.md) | draft |
+| Processing-Anbieter: Worldline, FIS, Nexi | [processing-anbieter.md](docs/stufe-7-experten/processing-anbieter.md) | draft |
 | Kartenorganisationen: Interchange, Vier-Parteien-Modell | [kartenorganisationen-interchange.md](docs/stufe-7-experten/kartenorganisationen-interchange.md) | draft |
 | Fintech-Geschäftsmodelle (Wise, Revolut, Stripe) | [fintech-geschaeftsmodelle.md](docs/stufe-7-experten/fintech-geschaeftsmodelle.md) | draft |
 
@@ -242,13 +295,16 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 ## Empfohlene Lernpfade
 
-| Zielgruppe | Empfohlener Pfad |
-|---|---|
-| **Einsteiger** | Stufe 1 → Stufe 2 → Stufe 3 |
-| **Bankpraktiker (ZV)** | Stufe 3 → Stufe 4 → Stufe 7 |
-| **Compliance-Fokus** | Stufe 4 → Stufe 5 (intensiv) |
-| **Fintech / Tech** | Stufe 2 → Stufe 6 → Stufe 7 |
-| **Vollständiger Weg** | Stufe 1 → 2 → 3 → 4 → 5 → 6 → 7 |
+| Zielgruppe | Lernpfad | URL |
+|---|---|---|
+| **Einsteiger** | Stufe 1 → 2 → 3 | `quiz.html?path=einsteiger` |
+| **Bankpraktiker (ZV)** | Stufe 3 → 4 → 7 | `quiz.html?path=bankpraktiker` |
+| **Compliance-Fokus** | Stufe 4 → 5 | `quiz.html?path=compliance` |
+| **Fintech / Tech** | Stufe 2 → 6 → 7 | `quiz.html?path=fintech` |
+| **ISO 20022 Spezialist** | Stufe 2 → 3 → 4 → 6 | `quiz.html?path=iso20022` |
+| **Infrastruktur & Systeme** | Stufe 1 → 3 → 4 → 7 | `quiz.html?path=infrastruktur` |
+| **Digitale Payments** | Stufe 1 → 2 → 6 | `quiz.html?path=digital` |
+| **Vollständiger Weg** | Stufe 1–7 | `index.html` |
 
 > **Tipp:** Begleite das Lernen mit **echten Transaktionsbeispielen** — eigene
 > SEPA-Überweisungen analysieren, SWIFT-Nachrichten lesen, Bundesbank-Statistiken
@@ -260,27 +316,36 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 ```
 /
-├── README.md                    # Diese Datei — Einstiegspunkt & Roadmap
-├── CONTRIBUTING.md              # Beitragsrichtlinien
-├── CHANGELOG.md                 # Versionshistorie
-├── docs/
-│   ├── ARCHITECTURE.md          # Entscheidung zur Dokumentenstruktur
-│   ├── stufe-1-fundamentals/    # 12 Dokumente
-│   ├── stufe-2-inland/          # 8 Dokumente
-│   ├── stufe-3-europa/          # 9 Dokumente
-│   ├── stufe-4-international/   # 9 Dokumente
-│   ├── stufe-5-compliance/      # 7 Dokumente
-│   ├── stufe-6-modern/          # 9 Dokumente
-│   └── stufe-7-experten/        # 9 Dokumente
+├── index.html              # Interaktive Roadmap (Einstiegspunkt)
+├── viewer.html             # Markdown-Viewer mit Mermaid-Diagrammen
+├── quiz.html               # Interaktives Quiz (3 Typen, alle Stufen)
+├── README.md               # Diese Datei
+│
 ├── assets/
-│   ├── diagrams/                # Mermaid-Diagramme (exportiert)
-│   └── images/
-└── agent-memory/                # Internes Arbeitsgedächtnis (nicht für Endnutzer)
+│   ├── css/
+│   │   ├── roadmap.css     # Design-System (Custom Properties, Responsive)
+│   │   └── quiz.css        # Quiz-spezifische Styles
+│   └── js/
+│       ├── roadmap-data.js # Zentrale Datenquelle (71 Themen, 8 Lernpfade)
+│       ├── renderer.js     # Roadmap-Rendering (vanilla JS, kein Framework)
+│       └── quiz-engine.js  # Quiz-Parser & Engine (kein Build-Schritt)
+│
+└── docs/
+    ├── stufe-1-fundamentals/   # 12 Dokumente
+    ├── stufe-2-inland/         #  8 Dokumente
+    ├── stufe-3-europa/         #  9 Dokumente
+    ├── stufe-4-international/  #  9 Dokumente
+    ├── stufe-5-compliance/     #  7 Dokumente
+    ├── stufe-6-modern/         # 17 Dokumente
+    └── stufe-7-experten/       #  9 Dokumente
 ```
 
+**Technischer Stack:** Vanilla HTML/CSS/ES Modules — kein Framework, kein Build-Schritt,
+keine npm-Dependencies. Wird statisch über jeden HTTP-Server ausgeliefert.
+
 Jedes Themen-Dokument folgt dem gleichen Template:
-**Lernziel → Einordnung → Inhalt → Prozess-Diagramm (Mermaid) →
-Häufige Missverständnisse → Querverweise → Quellen → Verständnisfragen**
+**Lernziel → Einordnung → Inhalt → Ablauf/Diagramm → Häufige Missverständnisse
+→ Querverweise → Quellen → Verständnisfragen**
 
 ---
 
@@ -306,12 +371,10 @@ Alle Dokumente in diesem Repository erfüllen folgende Mindestanforderungen:
 - Min. **3 unabhängige, autoritative Quellen** (Zentralbanken, Regulatoren, Fachliteratur)
 - **Aktuelle Regulierungsstände** (keine Inhalte älter als 3 Jahre ohne Hinweis)
 - **Mermaid-Diagramme** für alle Prozess- und Ablaufthemen
-- **Explizite Lernziele** und **Verständnisfragen** in jedem Dokument
+- **Explizite Lernziele** und **5 Verständnisfragen** in jedem Dokument
 - **Kritische Reflexion** von Missverständnissen und Fallstricken
 - Sprache: **Deutsch**, präzises Fachvokabular
 
-Beiträge willkommen — siehe [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ---
 
-*Erstellt: 2026-03-20 | Status: v0.1.0 (draft) | Lizenz: MIT*
+*Erstellt: 2026-03-20 | Aktualisiert: 2026-04-15 | Status: v0.2.0 | Lizenz: MIT*
