@@ -312,21 +312,6 @@
       });
     }
 
-    // -------------------------------------------------------------------------
-    // VALIDATION MODE  (?validate=1 or ?validate)
-    // -------------------------------------------------------------------------
-    try {
-      if (pValidate) {
-        showScreen('validate');
-        runValidation();
-      } else {
-        initStart();
-      }
-    } catch (err) {
-      console.error('[quiz] Initialization error:', err);
-      showError('Initialisierungsfehler: ' + err.message);
-    }
-
     async function runValidation() {
       const bar    = document.getElementById('js-val-bar');
       const status = document.getElementById('js-val-status');
@@ -952,6 +937,21 @@
         }
       }
     });
+
+    // -------------------------------------------------------------------------
+    // ENTRY POINT — must be last so all `let` declarations are initialised
+    // -------------------------------------------------------------------------
+    try {
+      if (pValidate) {
+        showScreen('validate');
+        runValidation();
+      } else {
+        initStart();
+      }
+    } catch (err) {
+      console.error('[quiz] Initialization error:', err);
+      showError('Initialisierungsfehler: ' + err.message);
+    }
   </script>
 </body>
 </html>
