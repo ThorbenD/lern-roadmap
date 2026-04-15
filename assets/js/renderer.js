@@ -108,9 +108,17 @@ function renderLevelHeader(level) {
   stats.className = 'level__stats';
   stats.textContent = `${topicCount} Themen`;
 
+  // Quiz button — links to quiz.html?stufe=N
+  const quizBtn = document.createElement('a');
+  quizBtn.className = 'level__quiz-btn';
+  quizBtn.href      = `quiz.html?stufe=${level.level}`;
+  quizBtn.textContent = '🎓 Quiz';
+  quizBtn.setAttribute('aria-label', `Quiz für ${level.title} starten`);
+
   header.appendChild(badge);
   header.appendChild(titleGroup);
   header.appendChild(stats);
+  header.appendChild(quizBtn);
   return header;
 }
 

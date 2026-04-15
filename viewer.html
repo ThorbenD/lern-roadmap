@@ -371,6 +371,9 @@
       <a href="index.html" class="btn btn--outline">
         ← <span>Zurück zur Roadmap</span>
       </a>
+      <a id="js-quiz-btn" href="#" class="btn btn--outline" hidden aria-label="Quiz zu diesem Thema starten">
+        🎓 <span>Quiz</span>
+      </a>
       <a id="js-download-btn" href="#" download class="btn btn--download">
         ↓ <span>Download .md</span>
       </a>
@@ -477,6 +480,11 @@
       const dlBtn = document.getElementById('js-download-btn');
       dlBtn.href = file;
       dlBtn.download = file.split('/').pop();
+
+      // Wire quiz button
+      const quizBtn = document.getElementById('js-quiz-btn');
+      quizBtn.href   = `quiz.html?file=${encodeURIComponent(file)}`;
+      quizBtn.hidden = false;
 
       try {
         const res = await fetch(file);
