@@ -528,15 +528,13 @@
         return;
       }
 
-      let loaded = 0;
-      const docs = await loadQuizSource(quizSource, ({ fileName }) => {
-        loaded++;
-        const pct = Math.round((loaded / urls.length) * 100);
+      const docs = await loadQuizSource(quizSource, ({ loaded, total, fileName }) => {
+        const pct = Math.round((loaded / total) * 100);
         document.getElementById('js-load-bar').style.width = pct + '%';
         document.getElementById('js-load-status').textContent =
           `Lade: ${fileName}`;
         document.getElementById('js-load-count').textContent =
-          `${loaded} / ${urls.length} Dokumente`;
+          `${loaded} / ${total} Dokumente`;
       });
 
       if (docs.length === 0) {

@@ -426,17 +426,18 @@ export async function loadQuizSource(source, onProgress) {
 
   let loaded = 0;
   const results = await Promise.allSettled(
-    urls.map(url =>
-      fetchAndParse(url).then(doc => {
+    urls.map(url => {
+      const fileName = url.split('/').pop().replace(/\.md$/, '');
+      return fetchAndParse(url).then(doc => {
         loaded++;
-        onProgress?.(loaded, urls.length);
+        onProgress?.({ loaded, total: urls.length, fileName });
         return doc;
       }).catch(err => {
         loaded++;
-        onProgress?.(loaded, urls.length);
+        onProgress?.({ loaded, total: urls.length, fileName });
         throw err;
-      })
-    )
+      });
+    })
   );
 
   return results
@@ -508,19 +509,30 @@ export function clearAllProgress() {
 // ---------------------------------------------------------------------------
 
 /**
+ * @typedef {Object} DocValidation
+ * @property {string} fileName
+ * @property {string} url
+ * @property {number} stufe
+ * @property {number} verstaendnisfragen  — count
+ * @property {number} lernziele           — count
+ * @property {number} falschStatements    — count
+ * @property {number} wahrStatements      — count
+ */
+
+/**
  * @typedef {Object} ValidationReport
- * @property {number}   total
- * @property {number}   success
- * @property {string[]} failed
- * @property {string[]} warnings
- * @property {{ verstaendnisfragen: number, lernziele: number, falschStatements: number, wahrStatements: number }} stats
+ * @property {number}          total
+ * @property {number}          success
+ * @property {string[]}        failed
+ * @property {string[]}        warnings
+ * @property {DocValidation[]} docs
  */
 
 /**
  * Validates the parser against all documents in the roadmap.
  * Returns a structured report — does not throw.
  *
- * @param {function(number, number): void} [onProgress]  — (loaded, total)
+ * @param {function({ loaded: number, total: number, fileName: string }): void} [onProgress]
  * @returns {Promise<ValidationReport>}
  */
 export async function validateAllDocs(onProgress) {
@@ -529,9 +541,10 @@ export async function validateAllDocs(onProgress) {
     for (const cat of level.categories) {
       for (const topic of cat.topics) {
         allFiles.push({
-          url:   `docs/${level.slug}/${topic.file}`,
-          level: level.level,
-          title: topic.title,
+          url:      `docs/${level.slug}/${topic.file}`,
+          level:    level.level,
+          title:    topic.title,
+          fileName: topic.file.replace(/\.md$/, ''),
         });
       }
     }
@@ -542,21 +555,27 @@ export async function validateAllDocs(onProgress) {
     success:  0,
     failed:   [],
     warnings: [],
-    stats:    { verstaendnisfragen: 0, lernziele: 0, falschStatements: 0, wahrStatements: 0 },
+    docs:     [],
   };
 
   let processed = 0;
 
-  await Promise.allSettled(allFiles.map(async ({ url, level, title }) => {
+  await Promise.allSettled(allFiles.map(async ({ url, level, title, fileName }) => {
     try {
       const doc = await fetchAndParse(url);
       processed++;
-      onProgress?.(processed, allFiles.length);
+      onProgress?.({ loaded: processed, total: allFiles.length, fileName });
 
-      report.stats.verstaendnisfragen += doc.verstaendnisfragen.length;
-      report.stats.lernziele          += doc.lernziele.length;
-      report.stats.falschStatements   += doc.falschStatements.length;
-      report.stats.wahrStatements     += doc.wahrStatements.length;
+      const entry = {
+        fileName,
+        url,
+        stufe:               level,
+        verstaendnisfragen:  doc.verstaendnisfragen.length,
+        lernziele:           doc.lernziele.length,
+        falschStatements:    doc.falschStatements.length,
+        wahrStatements:      doc.wahrStatements.length,
+      };
+      report.docs.push(entry);
       report.success++;
 
       if (doc.verstaendnisfragen.length < 5) {
@@ -573,10 +592,13 @@ export async function validateAllDocs(onProgress) {
       }
     } catch (err) {
       processed++;
-      onProgress?.(processed, allFiles.length);
+      onProgress?.({ loaded: processed, total: allFiles.length, fileName });
       report.failed.push(`${url}: ${err.message}`);
     }
   }));
+
+  // Sort docs by stufe for readable table output
+  report.docs.sort((a, b) => a.stufe - b.stufe || a.fileName.localeCompare(b.fileName));
 
   return report;
 }
