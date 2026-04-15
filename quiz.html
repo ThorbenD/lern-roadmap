@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz — Zahlungsverkehr Lern-Roadmap</title>
+  <link rel="stylesheet" href="assets/css/quiz.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="index.html" class="site-header__brand">
+      <svg class="site-header__signet"
+           xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 450.453 943.347"
+           aria-label="Cofinpro"
+           role="img">
+        <path d="M448.953,882.392V655.726H331.781V837.119a13.682,13.682,0,0,1-13.608,13.714H130.744a13.682,13.682,0,0,1-13.608-13.714V104.731a13.682,13.682,0,0,1,13.608-13.713H318.174a13.682,13.682,0,0,1,13.608,13.713V274.878H448.953V59.547C448.742,18.585,429.272.206,385.79.029H63.075C19.646.206.176,18.567,0,59.6V882.392c.176,40.945,19.646,59.323,63.145,59.483h322.7c43.411-.16,62.881-18.538,63.11-59.483Z"
+              transform="translate(0.75 0.721)"
+              fill="none" stroke="#fd6202" stroke-width="1.5"
+              vector-effect="non-scaling-stroke" fill-rule="evenodd"/>
+      </svg>
+      <div>
+        <div class="site-header__wordmark">Cofinpro</div>
+        <div class="site-header__name">Zahlungsverkehr Lern-Roadmap</div>
+      </div>
+    </a>
+    <div class="site-header__actions">
+      <a href="index.html" class="btn btn--outline">← <span>Zur Roadmap</span></a>
+    </div>
+  </header>
+
+  <!-- Quiz shell — screens are swapped by JS -->
+  <main class="quiz-shell" id="js-quiz-shell">
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- SCREEN: Validation (dev mode — ?validate=1)                         -->
+    <!-- ------------------------------------------------------------------ -->
+    <div id="screen-validate" class="validate-screen" hidden>
+      <h1>Parser-Validierung — alle Dokumente</h1>
+      <div class="validate-progress">
+        <div class="validate-progress__bar" id="js-val-bar"></div>
+      </div>
+      <p class="validate-status" id="js-val-status">Initialisiere…</p>
+      <div id="js-val-summary" class="validate-summary" hidden></div>
+      <table class="validate-report" id="js-val-table" hidden>
+        <thead>
+          <tr>
+            <th>Datei</th>
+            <th>Stufe</th>
+            <th title="Verständnisfragen">VF</th>
+            <th title="Lernziele">LZ</th>
+            <th title="Falsch-Statements (Häufige Missverständnisse)">FS</th>
+            <th title="Wahr-Statements (Inhalt §§§)">WS</th>
+          </tr>
+        </thead>
+        <tbody id="js-val-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- SCREEN: Start                                                        -->
+    <!-- ------------------------------------------------------------------ -->
+    <div id="screen-start" class="start-screen" hidden>
+      <p class="start-screen__eyebrow" id="js-start-eyebrow">Quiz</p>
+      <h1 class="start-screen__title" id="js-start-title">Thema laden…</h1>
+      <p class="start-screen__subtitle" id="js-start-subtitle"></p>
+
+      <p class="start-screen__section-label">Quiz-Typ</p>
+      <div class="type-grid">
+        <button class="type-card is-selected" data-type="karteikarten" aria-pressed="true">
+          <span class="type-card__icon" aria-hidden="true">🃏</span>
+          <div class="type-card__name">Karteikarten</div>
+          <div class="type-card__desc">Frage lesen, nachdenken, aufdecken und selbst bewerten</div>
+        </button>
+        <button class="type-card" data-type="lernziele" aria-pressed="false">
+          <span class="type-card__icon" aria-hidden="true">🎯</span>
+          <div class="type-card__name">Lernziele</div>
+          <div class="type-card__desc">Lernziele als Ampel-Check — Kann ich das erklären?</div>
+        </button>
+        <button class="type-card" data-type="wahr-falsch" aria-pressed="false">
+          <span class="type-card__icon" aria-hidden="true">⚖️</span>
+          <div class="type-card__name">Wahr / Falsch</div>
+          <div class="type-card__desc">Aussagen beurteilen — mit sofortigem Feedback</div>
+        </button>
+      </div>
+
+      <p class="start-screen__section-label">Anzahl Fragen</p>
+      <div class="count-row">
+        <button class="count-btn" data-count="10">10</button>
+        <button class="count-btn is-selected" data-count="20">20</button>
+        <button class="count-btn" data-count="all">Alle</button>
+      </div>
+
+      <div id="js-last-session" class="last-session" hidden>
+        <span class="last-session__dot" aria-hidden="true"></span>
+        <span id="js-last-session-text"></span>
+      </div>
+
+      <div class="start-screen__actions">
+        <button id="js-start-btn" class="btn btn--start" disabled>Quiz starten</button>
+        <button id="js-clear-btn" class="btn btn--clear btn" hidden>Fortschritt löschen</button>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- SCREEN: Loading (multi-file mode)                                   -->
+    <!-- ------------------------------------------------------------------ -->
+    <div id="screen-loading" class="loading-screen" hidden>
+      <p class="loading-screen__title">Dokumente werden geladen</p>
+      <p class="loading-screen__status" id="js-load-status">Starte…</p>
+      <div class="loading-bar">
+        <div class="loading-bar__fill" id="js-load-bar"></div>
+      </div>
+      <p class="loading-count" id="js-load-count"></p>
+    </div>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- SCREEN: Quiz                                                         -->
+    <!-- ------------------------------------------------------------------ -->
+    <div id="screen-quiz" class="quiz-screen" hidden>
+      <div class="quiz-progress" role="progressbar"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+           id="js-progress">
+        <div class="quiz-progress__bar">
+          <div class="quiz-progress__fill" id="js-progress-fill"></div>
+        </div>
+        <span class="quiz-progress__label" id="js-progress-label">1 / 10</span>
+      </div>
+
+      <div class="quiz-badge" id="js-quiz-badge" aria-live="off"></div>
+
+      <!-- Karteikarten & Lernziele & Wahr/Falsch all share the card -->
+      <div class="question-card" id="js-question-card">
+        <p class="question-card__type-label" id="js-type-label"></p>
+        <p class="question-card__prompt" id="js-prompt" tabindex="-1"></p>
+      </div>
+
+      <!-- Karteikarten: reveal + reference + rating -->
+      <div id="js-karteikarte-area">
+        <button class="reveal-btn" id="js-reveal-btn">
+          Antwort aufdecken
+          <span class="keyboard-hint" style="display:inline;margin-left:.5rem">
+            <kbd>Leertaste</kbd>
+          </span>
+        </button>
+        <div class="reference-area" id="js-reference" role="region" aria-label="Referenzantwort">
+          <p class="reference-area__label">Referenz aus dem Dokument</p>
+          <p id="js-reference-text"></p>
+        </div>
+        <div class="rating-buttons" id="js-rating-buttons" role="group" aria-label="Selbstbewertung">
+          <button class="rating-btn rating-btn--knew" data-rating="knew" aria-pressed="false">
+            <span class="rating-btn__icon" aria-hidden="true">✅</span>
+            Wusste ich
+            <span class="keyboard-hint"><kbd>1</kbd></span>
+          </button>
+          <button class="rating-btn rating-btn--hard" data-rating="hard" aria-pressed="false">
+            <span class="rating-btn__icon" aria-hidden="true">🤔</span>
+            War schwer
+            <span class="keyboard-hint"><kbd>2</kbd></span>
+          </button>
+          <button class="rating-btn rating-btn--practice" data-rating="practice" aria-pressed="false">
+            <span class="rating-btn__icon" aria-hidden="true">🔁</span>
+            Muss üben
+            <span class="keyboard-hint"><kbd>3</kbd></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lernziele: list rendered by JS into this container -->
+      <div id="js-lernziele-area" hidden>
+        <ul class="lernziele-list" id="js-lernziele-list" aria-label="Lernziele-Check"></ul>
+        <button class="next-btn is-visible" id="js-lernziele-next-btn">
+          Weiter →
+          <span class="keyboard-hint" style="display:inline;margin-left:.5rem"><kbd>Enter</kbd></span>
+        </button>
+      </div>
+
+      <!-- Wahr/Falsch: answer buttons + feedback -->
+      <div id="js-wf-area" hidden>
+        <div class="wf-buttons" role="group" aria-label="Wahr oder Falsch">
+          <button class="wf-btn wf-btn--wahr" id="js-wf-wahr">✓ Wahr</button>
+          <button class="wf-btn wf-btn--falsch" id="js-wf-falsch">✗ Falsch</button>
+        </div>
+        <div class="wf-feedback" id="js-wf-feedback" role="alert" aria-live="polite">
+          <p class="wf-feedback__verdict" id="js-wf-verdict"></p>
+          <p id="js-wf-explanation"></p>
+        </div>
+        <button class="next-btn" id="js-wf-next-btn">
+          Weiter →
+          <span class="keyboard-hint" style="display:inline;margin-left:.5rem"><kbd>Leertaste</kbd></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- SCREEN: Summary                                                      -->
+    <!-- ------------------------------------------------------------------ -->
+    <div id="screen-summary" class="summary-screen" hidden>
+      <h2 class="summary-screen__title" id="js-summary-title">Quiz abgeschlossen!</h2>
+      <p class="summary-screen__subtitle" id="js-summary-subtitle"></p>
+
+      <div class="stats-bars" id="js-stats-bars" hidden>
+        <div class="stats-bar">
+          <span class="stats-bar__label" style="color:var(--quiz-success)">✅ Wusste ich</span>
+          <div class="stats-bar__track">
+            <div class="stats-bar__fill stats-bar__fill--knew" id="js-bar-knew"></div>
+          </div>
+          <span class="stats-bar__count" id="js-count-knew">0</span>
+        </div>
+        <div class="stats-bar">
+          <span class="stats-bar__label" style="color:var(--quiz-warning)">🤔 War schwer</span>
+          <div class="stats-bar__track">
+            <div class="stats-bar__fill stats-bar__fill--hard" id="js-bar-hard"></div>
+          </div>
+          <span class="stats-bar__count" id="js-count-hard">0</span>
+        </div>
+        <div class="stats-bar">
+          <span class="stats-bar__label" style="color:var(--quiz-error)">🔁 Muss üben</span>
+          <div class="stats-bar__track">
+            <div class="stats-bar__fill stats-bar__fill--practice" id="js-bar-practice"></div>
+          </div>
+          <span class="stats-bar__count" id="js-count-practice">0</span>
+        </div>
+      </div>
+
+      <div class="summary-actions">
+        <button class="btn btn--start" id="js-retry-wrong-btn" hidden>
+          🔁 Falsche wiederholen
+        </button>
+        <a href="#" class="btn btn--ghost" id="js-open-topic-btn" hidden>
+          📄 Thema öffnen
+        </a>
+        <a href="index.html" class="btn btn--ghost">
+          ← Zurück zur Roadmap
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module">
+    // -------------------------------------------------------------------------
+    // Imports
+    // -------------------------------------------------------------------------
+    import {
+      QUIZ_TYPES, RATINGS,
+      getFileUrls, loadQuizSource, generateQuestions,
+      saveProgress, loadProgress, clearAllProgress,
+      formatRelativeTime, shuffleArray, validateAllDocs,
+    } from './assets/js/quiz-engine.js';
+    import { LEVELS, LEARNING_PATHS } from './assets/js/roadmap-data.js';
+
+    // -------------------------------------------------------------------------
+    // URL params
+    // -------------------------------------------------------------------------
+    const params  = new URLSearchParams(location.search);
+    const pFile   = params.get('file');   // e.g. docs/stufe-1-fundamentals/foo.md
+    const pStufe  = params.get('stufe');  // e.g. "1"
+    const pPath   = params.get('path');   // e.g. "einsteiger"
+    const pType   = params.get('type');   // pre-select quiz type
+    const pValidate = params.has('validate');
+
+    // -------------------------------------------------------------------------
+    // Screens
+    // -------------------------------------------------------------------------
+    const screens = {
+      validate: document.getElementById('screen-validate'),
+      start:    document.getElementById('screen-start'),
+      loading:  document.getElementById('screen-loading'),
+      quiz:     document.getElementById('screen-quiz'),
+      summary:  document.getElementById('screen-summary'),
+    };
+
+    function showScreen(name) {
+      Object.entries(screens).forEach(([k, el]) => {
+        el.hidden = (k !== name);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // VALIDATION MODE  (?validate=1 or ?validate)
+    // -------------------------------------------------------------------------
+    if (pValidate) {
+      showScreen('validate');
+      runValidation();
+    } else {
+      initStart();
+    }
+
+    async function runValidation() {
+      const bar    = document.getElementById('js-val-bar');
+      const status = document.getElementById('js-val-status');
+      const tbody  = document.getElementById('js-val-tbody');
+      const table  = document.getElementById('js-val-table');
+      const summary = document.getElementById('js-val-summary');
+
+      status.textContent = 'Lade alle Dokumente…';
+
+      let report;
+      try {
+        report = await validateAllDocs(({ loaded, total, fileName }) => {
+          const pct = Math.round((loaded / total) * 100);
+          bar.style.width = pct + '%';
+          status.textContent = `Lade ${loaded} / ${total}: ${fileName}`;
+        });
+      } catch (err) {
+        status.textContent = 'Fehler: ' + err.message;
+        return;
+      }
+
+      status.textContent = `Fertig — ${report.docs.length} Dokumente analysiert`;
+      bar.style.width = '100%';
+
+      // Build table
+      report.docs.forEach(d => {
+        const tr = document.createElement('tr');
+
+        const makeCell = (n) => {
+          const td = document.createElement('td');
+          td.className = 'num ' + (n === 0 ? 'num--zero' : 'num--ok');
+          td.textContent = n;
+          return td;
+        };
+
+        const nameTd = document.createElement('td');
+        nameTd.textContent = d.fileName;
+        nameTd.style.fontFamily = 'monospace';
+        nameTd.style.fontSize = '0.75rem';
+
+        const stufeTd = document.createElement('td');
+        stufeTd.textContent = d.stufe ?? '—';
+
+        tr.appendChild(nameTd);
+        tr.appendChild(stufeTd);
+        tr.appendChild(makeCell(d.verstaendnisfragen));
+        tr.appendChild(makeCell(d.lernziele));
+        tr.appendChild(makeCell(d.falschStatements));
+        tr.appendChild(makeCell(d.wahrStatements));
+        tbody.appendChild(tr);
+      });
+      table.hidden = false;
+
+      // Summary chips
+      const zeros = {
+        vf: report.docs.filter(d => d.verstaendnisfragen === 0).length,
+        lz: report.docs.filter(d => d.lernziele === 0).length,
+        fs: report.docs.filter(d => d.falschStatements === 0).length,
+        ws: report.docs.filter(d => d.wahrStatements === 0).length,
+      };
+      const totalDocs = report.docs.length;
+
+      const chips = [
+        { label: `${totalDocs} Dokumente`, cls: 'stat-chip--ok' },
+        { label: `VF: ${zeros.vf} ohne Fragen`, cls: zeros.vf > 5 ? 'stat-chip--error' : 'stat-chip--warn' },
+        { label: `LZ: ${zeros.lz} ohne Lernziele`, cls: zeros.lz > 5 ? 'stat-chip--error' : 'stat-chip--warn' },
+        { label: `FS: ${zeros.fs} ohne Falsch-Statements`, cls: zeros.fs > 5 ? 'stat-chip--error' : 'stat-chip--warn' },
+        { label: `WS: ${zeros.ws} ohne Wahr-Statements`, cls: zeros.ws > 5 ? 'stat-chip--error' : 'stat-chip--warn' },
+      ];
+      chips.forEach(({ label, cls }) => {
+        const span = document.createElement('span');
+        span.className = 'stat-chip ' + cls;
+        span.textContent = label;
+        summary.appendChild(span);
+      });
+      summary.hidden = false;
+
+      // Also log to console for copy-paste
+      console.table(report.docs);
+      console.log('Validation summary', report);
+    }
+
+    // -------------------------------------------------------------------------
+    // START SCREEN
+    // -------------------------------------------------------------------------
+    let quizSource = null; // { type: 'file'|'stufe'|'path', value }
+    let selectedType = pType && Object.values(QUIZ_TYPES).includes(pType)
+      ? pType
+      : QUIZ_TYPES.KARTEIKARTEN;
+    let selectedCount = 20;
+
+    function initStart() {
+      // Resolve source
+      if (pFile) {
+        quizSource = { type: 'file', value: pFile };
+      } else if (pStufe) {
+        quizSource = { type: 'stufe', value: pStufe };
+      } else if (pPath) {
+        if (pPath === 'all') {
+          showError('path=all wird nicht unterstützt — bitte eine spezifische Stufe oder einen Lernpfad wählen.');
+          return;
+        }
+        quizSource = { type: 'path', value: pPath };
+      } else {
+        // No source → redirect to roadmap
+        location.href = 'index.html';
+        return;
+      }
+
+      // Populate start screen title
+      populateStartScreen();
+      showScreen('start');
+
+      // Wire up type selector
+      document.querySelectorAll('.type-card').forEach(btn => {
+        if (btn.dataset.type === selectedType) {
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+        } else {
+          btn.classList.remove('is-selected');
+          btn.setAttribute('aria-pressed', 'false');
+        }
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.type-card').forEach(b => {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+          selectedType = btn.dataset.type;
+          updateLastSession();
+        });
+      });
+
+      // Wire up count selector
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          selectedCount = btn.dataset.count === 'all' ? Infinity : parseInt(btn.dataset.count, 10);
+        });
+      });
+
+      // Start button
+      document.getElementById('js-start-btn').addEventListener('click', startQuiz);
+      document.getElementById('js-clear-btn').addEventListener('click', () => {
+        clearAllProgress();
+        document.getElementById('js-last-session').hidden = true;
+        document.getElementById('js-clear-btn').hidden = true;
+      });
+
+      updateLastSession();
+      document.getElementById('js-start-btn').disabled = false;
+    }
+
+    function populateStartScreen() {
+      const eyebrow = document.getElementById('js-start-eyebrow');
+      const title   = document.getElementById('js-start-title');
+      const sub     = document.getElementById('js-start-subtitle');
+
+      if (quizSource.type === 'file') {
+        // Extract file name → look up in LEVELS
+        const fileName = quizSource.value.split('/').pop().replace('.md', '');
+        let found = null;
+        for (const level of LEVELS) {
+          for (const cat of level.categories) {
+            const topic = cat.topics.find(t => t.file === fileName + '.md');
+            if (topic) { found = { level, topic }; break; }
+          }
+          if (found) break;
+        }
+        if (found) {
+          eyebrow.textContent = `${found.level.title} — ${found.level.subtitle}`;
+          title.textContent   = found.topic.title;
+          sub.textContent     = 'Einzelnes Thema';
+        } else {
+          eyebrow.textContent = 'Quiz';
+          title.textContent   = fileName.replace(/-/g, ' ');
+          sub.textContent     = 'Dokument';
+        }
+      } else if (quizSource.type === 'stufe') {
+        const lvl = LEVELS.find(l => String(l.level) === String(quizSource.value));
+        eyebrow.textContent = lvl ? lvl.title : `Stufe ${quizSource.value}`;
+        title.textContent   = lvl ? lvl.subtitle : 'Alle Themen';
+        sub.textContent     = lvl ? lvl.tagline : '';
+      } else if (quizSource.type === 'path') {
+        const path = LEARNING_PATHS[quizSource.value];
+        eyebrow.textContent = 'Lernpfad';
+        title.textContent   = path ? path.label : quizSource.value;
+        sub.textContent     = path ? `Stufen ${path.levels.join(', ')}` : '';
+      }
+    }
+
+    function updateLastSession() {
+      if (!quizSource) return;
+      // For file mode, check last session for this file+type combo
+      if (quizSource.type !== 'file') return;
+      const fileName = quizSource.value.split('/').pop().replace('.md', '');
+      const progress = loadProgress(fileName, selectedType);
+      const lastEl   = document.getElementById('js-last-session');
+      const textEl   = document.getElementById('js-last-session-text');
+      const clearBtn = document.getElementById('js-clear-btn');
+      if (progress && progress.lastSession) {
+        textEl.textContent = `Letztes Ergebnis: ${formatRelativeTime(progress.lastSession)}`;
+        lastEl.hidden = false;
+        clearBtn.hidden = false;
+      } else {
+        lastEl.hidden = true;
+        clearBtn.hidden = true;
+      }
+    }
+
+    function showError(msg) {
+      document.getElementById('js-quiz-shell').innerHTML =
+        `<div style="max-width:480px;text-align:center;padding-top:4rem;">
+           <p style="font-size:1.125rem;font-weight:600;margin-bottom:.5rem;">Fehler</p>
+           <p style="color:var(--text-muted);">${msg}</p>
+           <a href="index.html" class="btn btn--ghost" style="margin-top:1.5rem;display:inline-flex;">← Zurück zur Roadmap</a>
+         </div>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // QUIZ ENGINE STATE
+    // -------------------------------------------------------------------------
+    let allQuestions   = [];   // full pool
+    let activeQuestions = [];  // current session (sliced + shuffled)
+    let currentIndex   = 0;
+    let sessionResults = {};   // { questionId: rating }
+    let parsedDocs     = [];   // for summary "open topic" link
+
+    async function startQuiz() {
+      showScreen('loading');
+
+      const urls = getFileUrls(quizSource);
+      if (urls.length === 0) {
+        showError('Keine Dokumente für diese Quelle gefunden.');
+        return;
+      }
+
+      let loaded = 0;
+      const docs = await loadQuizSource(quizSource, ({ fileName }) => {
+        loaded++;
+        const pct = Math.round((loaded / urls.length) * 100);
+        document.getElementById('js-load-bar').style.width = pct + '%';
+        document.getElementById('js-load-status').textContent =
+          `Lade: ${fileName}`;
+        document.getElementById('js-load-count').textContent =
+          `${loaded} / ${urls.length} Dokumente`;
+      });
+
+      if (docs.length === 0) {
+        showError('Keine Dokumente konnten geladen werden. Bitte HTTP-Server prüfen.');
+        return;
+      }
+
+      parsedDocs = docs;
+
+      // Generate questions
+      allQuestions = docs.flatMap(doc => generateQuestions(doc, selectedType));
+
+      if (allQuestions.length === 0) {
+        showError(`Keine Fragen für Typ „${selectedType}" gefunden. Bitte anderen Typ wählen.`);
+        return;
+      }
+
+      shuffleArray(allQuestions);
+      activeQuestions = isFinite(selectedCount)
+        ? allQuestions.slice(0, selectedCount)
+        : allQuestions;
+
+      currentIndex   = 0;
+      sessionResults = {};
+
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    // -------------------------------------------------------------------------
+    // QUIZ LOOP
+    // -------------------------------------------------------------------------
+    function renderQuestion() {
+      if (currentIndex >= activeQuestions.length) {
+        showSummary();
+        return;
+      }
+
+      const q   = activeQuestions[currentIndex];
+      const pct = Math.round((currentIndex / activeQuestions.length) * 100);
+
+      // Progress
+      const fill = document.getElementById('js-progress-fill');
+      fill.style.width = pct + '%';
+      document.getElementById('js-progress').setAttribute('aria-valuenow', pct);
+      document.getElementById('js-progress-label').textContent =
+        `${currentIndex + 1} / ${activeQuestions.length}`;
+
+      // Badge
+      document.getElementById('js-quiz-badge').textContent =
+        q.stufe ? `Stufe ${q.stufe}` : q.docTitle;
+
+      // Prompt
+      const promptEl = document.getElementById('js-prompt');
+      promptEl.textContent = q.prompt;
+
+      // Type label
+      const typeLabels = {
+        [QUIZ_TYPES.KARTEIKARTEN]: 'Karteikarte — Frage',
+        [QUIZ_TYPES.LERNZIELE]:    'Lernziel-Check',
+        [QUIZ_TYPES.WAHR_FALSCH]:  'Wahr oder Falsch?',
+      };
+      document.getElementById('js-type-label').textContent =
+        typeLabels[q.type] ?? '';
+
+      // Hide all areas, then show the right one
+      document.getElementById('js-karteikarte-area').style.display = 'none';
+      document.getElementById('js-lernziele-area').hidden = true;
+      document.getElementById('js-wf-area').hidden = true;
+
+      if (q.type === QUIZ_TYPES.KARTEIKARTEN) {
+        renderKarteikarte(q);
+      } else if (q.type === QUIZ_TYPES.LERNZIELE) {
+        renderLernziel(q);
+      } else if (q.type === QUIZ_TYPES.WAHR_FALSCH) {
+        renderWahrFalsch(q);
+      }
+
+      // Focus prompt for screen readers
+      promptEl.focus();
+    }
+
+    // ---------- Karteikarten ----------
+    function renderKarteikarte(q) {
+      const area = document.getElementById('js-karteikarte-area');
+      area.style.display = 'block';
+
+      const reference  = document.getElementById('js-reference');
+      const refText    = document.getElementById('js-reference-text');
+      const ratingBtns = document.getElementById('js-rating-buttons');
+      const revealBtn  = document.getElementById('js-reveal-btn');
+
+      // Reset
+      reference.classList.remove('is-visible');
+      ratingBtns.classList.remove('is-visible');
+      revealBtn.style.display = 'block';
+
+      refText.textContent = q.hint ?? '';
+
+      revealBtn.onclick = () => {
+        reference.classList.add('is-visible');
+        ratingBtns.classList.add('is-visible');
+        revealBtn.style.display = 'none';
+      };
+
+      document.querySelectorAll('.rating-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.onclick = () => {
+          recordRating(q, btn.dataset.rating);
+          advance();
+        };
+      });
+    }
+
+    // ---------- Lernziel ----------
+    function renderLernziel(q) {
+      const area = document.getElementById('js-lernziele-area');
+      area.hidden = false;
+
+      const list = document.getElementById('js-lernziele-list');
+      list.innerHTML = '';
+
+      // Lernziel question is one item — just the single goal
+      const li = document.createElement('li');
+      li.className = 'lernziel-item';
+
+      const textEl = document.createElement('span');
+      textEl.className = 'lernziel-item__text';
+      textEl.textContent = `Kann ich erklären: ${q.prompt}`;
+
+      const toggle = document.createElement('div');
+      toggle.className = 'lernziel-toggle';
+      toggle.setAttribute('role', 'group');
+      toggle.setAttribute('aria-label', 'Selbstbewertung');
+
+      const yesBtn = document.createElement('button');
+      yesBtn.className = 'lernziel-toggle__btn';
+      yesBtn.setAttribute('aria-label', 'Ja, kann ich erklären');
+      yesBtn.setAttribute('aria-pressed', 'false');
+      yesBtn.textContent = '✓';
+
+      const noBtn = document.createElement('button');
+      noBtn.className = 'lernziel-toggle__btn';
+      noBtn.setAttribute('aria-label', 'Noch nicht sicher');
+      noBtn.setAttribute('aria-pressed', 'false');
+      noBtn.textContent = '✗';
+
+      let chosen = null;
+      yesBtn.onclick = () => {
+        chosen = RATINGS.KNEW;
+        yesBtn.classList.add('is-selected-yes');
+        noBtn.classList.remove('is-selected-no');
+        yesBtn.setAttribute('aria-pressed', 'true');
+        noBtn.setAttribute('aria-pressed', 'false');
+      };
+      noBtn.onclick = () => {
+        chosen = RATINGS.PRACTICE;
+        noBtn.classList.add('is-selected-no');
+        yesBtn.classList.remove('is-selected-yes');
+        noBtn.setAttribute('aria-pressed', 'true');
+        yesBtn.setAttribute('aria-pressed', 'false');
+      };
+
+      toggle.appendChild(yesBtn);
+      toggle.appendChild(noBtn);
+      li.appendChild(textEl);
+      li.appendChild(toggle);
+      list.appendChild(li);
+
+      const nextBtn = document.getElementById('js-lernziele-next-btn');
+      nextBtn.onclick = () => {
+        if (chosen !== null) {
+          recordRating(q, chosen);
+        }
+        advance();
+      };
+    }
+
+    // ---------- Wahr / Falsch ----------
+    function renderWahrFalsch(q) {
+      const area    = document.getElementById('js-wf-area');
+      area.hidden   = false;
+
+      const wahrBtn   = document.getElementById('js-wf-wahr');
+      const falschBtn = document.getElementById('js-wf-falsch');
+      const feedback  = document.getElementById('js-wf-feedback');
+      const verdict   = document.getElementById('js-wf-verdict');
+      const explain   = document.getElementById('js-wf-explanation');
+      const nextBtn   = document.getElementById('js-wf-next-btn');
+
+      // Reset
+      wahrBtn.classList.remove('is-correct', 'is-incorrect');
+      falschBtn.classList.remove('is-correct', 'is-incorrect');
+      wahrBtn.disabled   = false;
+      falschBtn.disabled = false;
+      feedback.classList.remove('is-visible', 'wf-feedback--correct', 'wf-feedback--incorrect');
+      nextBtn.classList.remove('is-visible');
+
+      function handleAnswer(userSaysWahr) {
+        const correct = q.correct; // true = wahr, false = falsch
+        const isRight = (userSaysWahr === correct);
+
+        if (isRight) {
+          (userSaysWahr ? wahrBtn : falschBtn).classList.add('is-correct');
+          feedback.classList.add('is-visible', 'wf-feedback--correct');
+          verdict.textContent = '✓ Richtig!';
+        } else {
+          (userSaysWahr ? wahrBtn : falschBtn).classList.add('is-incorrect');
+          // Highlight the correct answer
+          (correct ? wahrBtn : falschBtn).classList.add('is-correct');
+          feedback.classList.add('is-visible', 'wf-feedback--incorrect');
+          verdict.textContent = '✗ Leider falsch.';
+        }
+
+        explain.textContent = q.explanation ?? '';
+        wahrBtn.disabled   = true;
+        falschBtn.disabled = true;
+        nextBtn.classList.add('is-visible');
+
+        recordRating(q, isRight ? RATINGS.KNEW : RATINGS.PRACTICE);
+      }
+
+      wahrBtn.onclick   = () => handleAnswer(true);
+      falschBtn.onclick = () => handleAnswer(false);
+      nextBtn.onclick   = () => advance();
+    }
+
+    // -------------------------------------------------------------------------
+    // State helpers
+    // -------------------------------------------------------------------------
+    function recordRating(q, rating) {
+      sessionResults[q.id] = rating;
+      // Persist to localStorage
+      if (q.docFile) {
+        const fileKey  = q.docFile.replace('.md', '');
+        const existing = loadProgress(fileKey, q.type) ?? { totalQuestions: 0, results: {} };
+        existing.results[q.id] = rating;
+        existing.totalQuestions = Object.keys(existing.results).length;
+        saveProgress(fileKey, q.type, existing.results);
+      }
+    }
+
+    function advance() {
+      currentIndex++;
+      renderQuestion();
+    }
+
+    // -------------------------------------------------------------------------
+    // SUMMARY
+    // -------------------------------------------------------------------------
+    function showSummary() {
+      showScreen('summary');
+
+      const total    = activeQuestions.length;
+      const knew     = Object.values(sessionResults).filter(r => r === RATINGS.KNEW).length;
+      const hard     = Object.values(sessionResults).filter(r => r === RATINGS.HARD).length;
+      const practice = Object.values(sessionResults).filter(r => r === RATINGS.PRACTICE).length;
+      const answered = knew + hard + practice;
+
+      document.getElementById('js-summary-title').textContent =
+        answered === total ? 'Quiz abgeschlossen! 🎉' : `${answered} / ${total} beantwortet`;
+      document.getElementById('js-summary-subtitle').textContent =
+        `${total} Fragen · ${selectedType}`;
+
+      // Stats bars (only for Karteikarten — ratings make sense)
+      const statsEl = document.getElementById('js-stats-bars');
+      if (selectedType === QUIZ_TYPES.KARTEIKARTEN && answered > 0) {
+        statsEl.hidden = false;
+        setBar('knew',     knew,     total);
+        setBar('hard',     hard,     total);
+        setBar('practice', practice, total);
+      } else if (selectedType === QUIZ_TYPES.WAHR_FALSCH && answered > 0) {
+        statsEl.hidden = false;
+        // Reuse knew = correct, practice = wrong
+        setBar('knew',     knew,     total);
+        setBar('hard',     0,        total);
+        setBar('practice', practice, total);
+        document.getElementById('js-count-hard').textContent = '';
+        document.getElementById('js-bar-hard').style.width   = '0%';
+      } else {
+        statsEl.hidden = true;
+      }
+
+      // "Falsche wiederholen" button — retry practice-rated questions
+      const wrongIds  = Object.entries(sessionResults)
+        .filter(([, r]) => r === RATINGS.PRACTICE)
+        .map(([id]) => id);
+      const retryBtn = document.getElementById('js-retry-wrong-btn');
+      if (wrongIds.length > 0 && selectedType !== QUIZ_TYPES.LERNZIELE) {
+        retryBtn.hidden = false;
+        retryBtn.onclick = () => {
+          activeQuestions = activeQuestions.filter(q => wrongIds.includes(q.id));
+          currentIndex    = 0;
+          sessionResults  = {};
+          shuffleArray(activeQuestions);
+          showScreen('quiz');
+          renderQuestion();
+        };
+      } else {
+        retryBtn.hidden = true;
+      }
+
+      // "Thema öffnen" — only in single-file mode
+      const topicBtn = document.getElementById('js-open-topic-btn');
+      if (pFile) {
+        topicBtn.href   = `viewer.html?file=${encodeURIComponent(pFile)}`;
+        topicBtn.hidden = false;
+      } else {
+        topicBtn.hidden = true;
+      }
+    }
+
+    function setBar(id, count, total) {
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      document.getElementById(`js-bar-${id}`).style.width   = pct + '%';
+      document.getElementById(`js-count-${id}`).textContent = count;
+    }
+
+    // -------------------------------------------------------------------------
+    // Keyboard shortcuts (desktop only)
+    // -------------------------------------------------------------------------
+    document.addEventListener('keydown', e => {
+      if (screens.quiz.hidden) return;
+      const q = activeQuestions[currentIndex];
+      if (!q) return;
+
+      if (q.type === QUIZ_TYPES.KARTEIKARTEN) {
+        const reference  = document.getElementById('js-reference');
+        const ratingBtns = document.getElementById('js-rating-buttons');
+        if (e.code === 'Space' && !reference.classList.contains('is-visible')) {
+          e.preventDefault();
+          document.getElementById('js-reveal-btn').click();
+        } else if (e.key === '1' && ratingBtns.classList.contains('is-visible')) {
+          document.querySelector('[data-rating="knew"]').click();
+        } else if (e.key === '2' && ratingBtns.classList.contains('is-visible')) {
+          document.querySelector('[data-rating="hard"]').click();
+        } else if (e.key === '3' && ratingBtns.classList.contains('is-visible')) {
+          document.querySelector('[data-rating="practice"]').click();
+        }
+      } else if (q.type === QUIZ_TYPES.WAHR_FALSCH) {
+        const nextBtn = document.getElementById('js-wf-next-btn');
+        if (e.code === 'Space' && nextBtn.classList.contains('is-visible')) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      } else if (q.type === QUIZ_TYPES.LERNZIELE) {
+        if (e.code === 'Enter') {
+          document.getElementById('js-lernziele-next-btn').click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
