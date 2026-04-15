@@ -240,6 +240,39 @@
 
   </main>
 
+  <!-- Non-module error catcher — runs before the module, catches load + runtime errors -->
+  <script>
+    (function () {
+      function showFallbackError(msg) {
+        var shell = document.getElementById('js-quiz-shell');
+        if (shell) {
+          shell.innerHTML =
+            '<div style="max-width:480px;text-align:center;padding:4rem 1.5rem;margin:0 auto;">' +
+            '<p style="font-size:1.125rem;font-weight:600;margin-bottom:.75rem;">Quiz konnte nicht geladen werden</p>' +
+            '<p style="color:#57606a;margin-bottom:.5rem;">' + (msg || 'Unbekannter Fehler') + '</p>' +
+            '<p style="color:#57606a;font-size:.875rem;margin-bottom:1.5rem;">Bitte sicherstellen, dass die Seite über einen HTTP-Server geöffnet wird (nicht als file://-URL) und die Konsole auf Fehler prüfen.</p>' +
+            '<a href="index.html" style="display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.25rem;border:1px solid #d0d7de;border-radius:6px;text-decoration:none;color:#1f2328;font-size:.9375rem;">&#8592; Zurück zur Roadmap</a>' +
+            '</div>';
+        }
+      }
+
+      window.addEventListener('error', function (e) {
+        // Catches syntax errors and runtime errors from module scripts
+        console.error('[quiz] Global error:', e.message, e.filename, e.lineno);
+        showFallbackError('JavaScript-Fehler: ' + e.message);
+      });
+
+      window.addEventListener('unhandledrejection', function (e) {
+        var msg = e.reason && e.reason.message ? e.reason.message : String(e.reason);
+        console.error('[quiz] Unhandled rejection:', msg);
+        showFallbackError('Async-Fehler: ' + msg);
+      });
+
+      // Expose helper for module script
+      window.__showFallbackError = showFallbackError;
+    }());
+  </script>
+
   <script type="module">
     // -------------------------------------------------------------------------
     // Imports
@@ -282,11 +315,16 @@
     // -------------------------------------------------------------------------
     // VALIDATION MODE  (?validate=1 or ?validate)
     // -------------------------------------------------------------------------
-    if (pValidate) {
-      showScreen('validate');
-      runValidation();
-    } else {
-      initStart();
+    try {
+      if (pValidate) {
+        showScreen('validate');
+        runValidation();
+      } else {
+        initStart();
+      }
+    } catch (err) {
+      console.error('[quiz] Initialization error:', err);
+      showError('Initialisierungsfehler: ' + err.message);
     }
 
     async function runValidation() {
@@ -393,8 +431,8 @@
         }
         quizSource = { type: 'path', value: pPath };
       } else {
-        // No source → redirect to roadmap
-        location.href = 'index.html';
+        // No source param → show guidance instead of silent redirect
+        showError('Kein Quiz-Thema angegeben. Bitte über die Roadmap (Quiz-Button bei einer Stufe) oder den Viewer (Quiz starten) aufrufen.');
         return;
       }
 
