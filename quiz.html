@@ -203,7 +203,7 @@
 
       <div class="stats-bars" id="js-stats-bars" hidden>
         <div class="stats-bar">
-          <span class="stats-bar__label" style="color:var(--quiz-success)">✅ Wusste ich</span>
+          <span class="stats-bar__label" id="js-label-knew" style="color:var(--quiz-success)">✅ Wusste ich</span>
           <div class="stats-bar__track">
             <div class="stats-bar__fill stats-bar__fill--knew" id="js-bar-knew"></div>
           </div>
@@ -217,7 +217,7 @@
           <span class="stats-bar__count" id="js-count-hard">0</span>
         </div>
         <div class="stats-bar">
-          <span class="stats-bar__label" style="color:var(--quiz-error)">🔁 Muss üben</span>
+          <span class="stats-bar__label" id="js-label-practice" style="color:var(--quiz-error)">🔁 Muss üben</span>
           <div class="stats-bar__track">
             <div class="stats-bar__fill stats-bar__fill--practice" id="js-bar-practice"></div>
           </div>
@@ -632,7 +632,20 @@
       ratingBtns.classList.remove('is-visible');
       revealBtn.style.display = 'block';
 
-      refText.textContent = q.hint ?? '';
+      // Strip markdown syntax for plain-text display (no marked.js in quiz)
+      refText.textContent = (q.hint ?? '')
+        .replace(/^#{1,6}\s+/gm, '')          // headings
+        .replace(/\*\*([^*]+)\*\*/g, '$1')    // bold
+        .replace(/\*([^*]+)\*/g, '$1')         // italic
+        .replace(/`([^`]+)`/g, '$1')           // inline code
+        .replace(/```[\s\S]*?```/g, '')        // fenced code blocks
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // links
+        .replace(/^>\s*/gm, '')                // blockquotes
+        .replace(/^\|.*\|$/gm, '')             // tables
+        .replace(/\n{3,}/g, '\n\n')            // excess blank lines
+        .trim()
+        .slice(0, 600)                         // cap length — hint is a reference, not full text
+        + (q.hint && q.hint.length > 600 ? ' …' : '');
 
       revealBtn.onclick = () => {
         reference.classList.add('is-visible');
@@ -767,9 +780,9 @@
     // -------------------------------------------------------------------------
     function recordRating(q, rating) {
       sessionResults[q.id] = rating;
-      // Persist to localStorage
+      // Persist to localStorage — key uses only the filename, not the full path
       if (q.docFile) {
-        const fileKey  = q.docFile.replace('.md', '');
+        const fileKey  = q.docFile.split('/').pop().replace(/\.md$/, '');
         const existing = loadProgress(fileKey, q.type) ?? { totalQuestions: 0, results: {} };
         existing.results[q.id] = rating;
         existing.totalQuestions = Object.keys(existing.results).length;
@@ -799,7 +812,11 @@
       document.getElementById('js-summary-subtitle').textContent =
         `${total} Fragen · ${selectedType}`;
 
-      // Stats bars (only for Karteikarten — ratings make sense)
+      // Reset stat bar labels to defaults (may have been relabelled for Lernziele)
+      document.getElementById('js-label-knew').textContent     = '✅ Wusste ich';
+      document.getElementById('js-label-practice').textContent = '🔁 Muss üben';
+
+      // Stats bars
       const statsEl = document.getElementById('js-stats-bars');
       if (selectedType === QUIZ_TYPES.KARTEIKARTEN && answered > 0) {
         statsEl.hidden = false;
@@ -808,12 +825,23 @@
         setBar('practice', practice, total);
       } else if (selectedType === QUIZ_TYPES.WAHR_FALSCH && answered > 0) {
         statsEl.hidden = false;
-        // Reuse knew = correct, practice = wrong
+        // knew = correct, practice = wrong; hard not used
         setBar('knew',     knew,     total);
         setBar('hard',     0,        total);
         setBar('practice', practice, total);
         document.getElementById('js-count-hard').textContent = '';
         document.getElementById('js-bar-hard').style.width   = '0%';
+      } else if (selectedType === QUIZ_TYPES.LERNZIELE && answered > 0) {
+        statsEl.hidden = false;
+        // knew = "Ja, kann ich erklären"; practice = "Noch nicht"; hard not used
+        setBar('knew',     knew,     total);
+        setBar('hard',     0,        total);
+        setBar('practice', practice, total);
+        document.getElementById('js-count-hard').textContent = '';
+        document.getElementById('js-bar-hard').style.width   = '0%';
+        // Relabel for Lernziele context
+        document.getElementById('js-label-knew').textContent     = '✅ Kann ich';
+        document.getElementById('js-label-practice').textContent = '🔁 Noch nicht';
       } else {
         statsEl.hidden = true;
       }
