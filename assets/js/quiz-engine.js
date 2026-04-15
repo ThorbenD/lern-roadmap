@@ -124,20 +124,42 @@ export function extractLernziele(sectionText) {
 export function extractFalschStatements(sectionText) {
   if (!sectionText) return [];
   const results = [];
-  // Match bold statement and everything up to the next bold statement or end
-  const re = /\*\*\d+\.\s*"([^"]+)"\*\*\r?\n([\s\S]*?)(?=\n\*\*\d+\.|$)/g;
+
+  // Handles multiple document formats:
+  //   **1. "statement"**           (stufe 1-4, straight quotes)
+  //   **1. „statement"**           (stufe 5, German quotes)
+  //   **Missverständnis 1: „..."** (stufe 6, German quotes after word prefix)
+  //   **Missverständnis 1: "..."** (stufe 7, straight quotes after word prefix)
+  //
+  // Step 1: grab everything inside **...** on a single line + the following explanation.
+  // Step 2: strip the numeric/word prefix and any surrounding quote characters.
+  const blockRe = /^\*\*([^*\n]+)\*\*\r?\n([\s\S]*?)(?=^\*\*[^*]|$)/gm;
   let m;
-  while ((m = re.exec(sectionText)) !== null) {
-    const statement = m[1].trim();
-    // Use only the first sentence of the explanation for brevity
-    const rawExplanation = m[2].trim()
-      .replace(/\*\*([^*]+)\*\*/g, '$1')  // strip bold markers
-      .replace(/\n/g, ' ')                 // flatten newlines
-      .trim();
-    const explanation = truncateAtSentence(rawExplanation, 220);
-    if (statement.length > 5) {
-      results.push({ statement, explanation });
-    }
+  while ((m = blockRe.exec(sectionText)) !== null) {
+    let header      = m[1].trim();
+    const rawExpl   = m[2];
+
+    // Must start with a digit or "Missverständnis/Misconception"-style prefix
+    if (!/^\d+[.:]\s*|^[A-Za-z\u00C0-\u024F]+\s+\d+[.:]\s*/i.test(header)) continue;
+
+    // Strip numeric prefix: "1. " or "Missverständnis 1: "
+    header = header.replace(/^(?:[A-Za-z\u00C0-\u024F]+\s+)?\d+[.:]\s*/i, '');
+
+    // Strip surrounding quote characters (any combination of " " „ » «)
+    header = header.replace(/^["\u201C\u201D\u201E\u00AB\u00BB]+/, '');
+    header = header.replace(/["\u201C\u201D\u201E\u00AB\u00BB.]+$/, '');
+    const statement = header.trim();
+
+    if (statement.length < 5) continue;
+
+    const explanation = truncateAtSentence(
+      rawExpl.trim()
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\n/g, ' ')
+        .trim(),
+      220
+    );
+    results.push({ statement, explanation });
   }
   return results;
 }
