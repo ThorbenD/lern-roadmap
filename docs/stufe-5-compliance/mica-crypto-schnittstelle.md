@@ -2,12 +2,12 @@
 title: "MiCA und Schnittstelle zum Zahlungsverkehr"
 stufe: 5
 kategorie: "Compliance & Regulierung"
-status: "draft"
-letzte_pruefung: "2026-03-20"
+status: "revised"
+letzte_pruefung: "2026-04-19"
 quellen:
   - "Verordnung (EU) 2023/1114 — Markets in Crypto-Assets (MiCA)"
   - "BaFin — Leitfaden zur Anwendung von MiCA in Deutschland, 2024"
-  - "EBA Guidelines on Crypto-Asset Service Providers (CASP) under MiCA, 2024"
+  - "Verordnung (EU) 2023/1113 — TFR (Travel Rule Krypto)"
 verwandte_themen:
   - "./zag-bafin-lizenztypen.md"
   - "./dora-dsgvo-zahlungsverkehr.md"
@@ -18,183 +18,86 @@ verwandte_themen:
 
 ## Lernziel
 
-> - Den Anwendungsbereich der MiCA-Verordnung beschreiben und die drei Kryptowert-Kategorien
->   (EMT, ART, sonstige Kryptowerte) voneinander abgrenzen.
-> - E-Money Tokens unter MiCA mit klassischem E-Geld nach ZAG vergleichen und die regulatorische
->   Überschneidung erklären.
-> - Die Auswirkungen der erweiterten Transfer of Funds Regulation (TFR) auf Kryptowerte-Transfers
->   und deren Compliance-Anforderungen beschreiben.
-> - Die Zulassungsanforderungen für Crypto-Asset Service Provider (CASPs) unter MiCA benennen und
->   mit ZAG-Lizenzanforderungen vergleichen.
+> - Drei MiCA-Kategorien (EMT, ART, sonstige) abgrenzen.
+> - E-Money Tokens mit klassischem E-Geld nach ZAG vergleichen.
+> - TFR-Erweiterung auf Kryptowerte (Travel Rule, ab erstem Euro) kennen.
 
 ## Einordnung
 
-Die Verordnung (EU) 2023/1114 (Markets in Crypto-Assets, MiCA) ist das erste umfassende EU-weite
-Regulierungsframework für Kryptowerte und trat ab Dezember 2024 vollständig in Kraft. MiCA schließt
-eine regulatorische Lücke, da Kryptowerte — insbesondere Stablecoins — zunehmend Zahlungsfunktionen
-übernehmen, ohne bislang unter das bewährte Zahlungsdienstrecht (ZAG, PSD2) oder das Einlagenrecht (KWG)
-zu fallen. Die Schnittstelle zwischen MiCA und dem klassischen Zahlungsverkehrsrecht ist von hoher
-praktischer Relevanz für Banken, Zahlungsinstitute und Fintech-Unternehmen.
+MiCA (EU 2023/1114) ist seit Dezember 2024 vollständig in Kraft — erstes umfassendes EU-Regulierungsframework für Kryptowerte. Schließt die regulatorische Lücke für Stablecoins mit Zahlungsfunktion.
 
 ## Inhalt
 
-### MiCA — Anwendungsbereich
+### Drei Kategorien unter MiCA
 
-MiCA gilt unmittelbar in allen EU-Mitgliedstaaten als EU-Verordnung (keine nationale Umsetzung
-erforderlich). Sie erfasst:
-
-- **Emittenten** von Kryptowerten (insb. EMT und ART).
-- **Crypto-Asset Service Provider (CASPs)**: Unternehmen, die Dienstleistungen in Bezug auf
-  Kryptowerte erbringen (Verwahrung, Handel, Austausch, Portfolioverwaltung, Beratung etc.).
-
-**Nicht erfasst durch MiCA:**
-- Kryptowerte, die als Finanzinstrumente nach MiFID II qualifizieren (Security Tokens → unter MAR/MiFID).
-- NFTs (grundsätzlich), sofern sie keine Finanzinstrument-Eigenschaften haben.
-- Central Bank Digital Currencies (CBDCs).
-- DeFi (soweit vollständig dezentralisiert und kein Emittent identifizierbar).
-
-### Drei Kategorien von Kryptowerten unter MiCA
-
-```
-MiCA Kryptowert-Kategorien
-├── E-Money Token (EMT)         — Art. 48–58 MiCA
-│   Wertbezug: Einzelne FIAT-Währung (z.B. EUR)
-│   Beispiel: Euro-Stablecoin, EURC
-│
-├── Asset-Referenced Token (ART) — Art. 16–47 MiCA
-│   Wertbezug: Korb aus FIAT, Waren oder anderen Kryptowerten
-│   Beispiel: Libra (historisch), hypothetischer Multi-Asset-Token
-│
-└── Sonstige Kryptowerte         — Art. 4–15 MiCA
-    Kein stabiler Wertbezug, Utility Tokens
-    Beispiel: Bitcoin, Ether (sofern unter MiCA), Utility Token
-```
-
-| Merkmal | EMT | ART | Sonstige |
+| Kategorie | Wertbezug | Emittent | Rückerstattung |
 |---|---|---|---|
-| Emittenten-Zulassung | E-Geld-Institut oder Kreditinstitut | CASPs-Zulassung + BaFin | Whitepaper genügt (Art. 9 MiCA) |
-| Wertbindung | 1:1 FIAT | Korb | Keine zwingend |
-| Rückerstattungspflicht | Ja, jederzeit (Art. 54 MiCA) | Ja (begrenzt) | Nein |
-| Eigenkapitalanforderung | 2 % Umlauf (Art. 55 MiCA) | Komplex, nach EBA | Gering |
-| Marketingbeschränkungen | Erheblich (Art. 57 MiCA) | Erheblich | Gering |
+| **E-Money Token (EMT)** | Einzelne FIAT-Währung (z.B. EUR) | E-Geld-Institut oder Kreditinstitut | Jederzeit zum Nennwert (Art. 54) |
+| **Asset-Referenced Token (ART)** | Korb aus FIAT/Waren/Kryptowerten | CASP-Zulassung + NCA-Genehmigung | Begrenzt |
+| **Sonstige Kryptowerte** | Kein stabiler Wertbezug (Utility) | Whitepaper genügt (Art. 9) | Nein |
 
-### E-Money Tokens vs. klassisches E-Geld
+**Nicht erfasst:** Finanzinstrumente nach MiFID II, CBDCs, NFTs (grundsätzlich), vollständig dezentralisiertes DeFi.
 
-EMTs sind nach MiCA Art. 3 Abs. 1 Nr. 7 Kryptowerte, die auf die Stabilisierung des Wertes durch
-Bezug auf eine einzige offizielle Währung abzielen. Die regulatorische Überschneidung mit E-Geld
-nach § 1 Abs. 2 ZAG ist erheblich:
+### EMT vs. klassisches E-Geld (ZAG)
 
-| Vergleichsmerkmal | Klassisches E-Geld (ZAG) | E-Money Token (MiCA) |
+| Merkmal | Klassisches E-Geld (ZAG) | E-Money Token (MiCA) |
 |---|---|---|
-| Rechtsgrundlage | § 1 Abs. 2 ZAG / 2. E-Geld-RL | Art. 48 ff. MiCA / EU 2023/1114 |
 | Technologie | Zentralisiert (Server-basiert) | Blockchain / DLT |
-| Emittent | E-Geld-Institut (ZAG-Lizenz) | E-Geld-Institut oder Kreditinstitut |
-| Rückerstattung | Nennwert jederzeit (§ 33 ZAG) | Nennwert jederzeit (Art. 54 MiCA) |
+| Emittent | E-Geld-Institut (ZAG) | E-Geld-Institut oder Kreditinstitut |
+| Rückerstattung | Nennwert § 33 ZAG | Nennwert Art. 54 MiCA |
+| Zinszahlungsverbot | § 33 Abs. 2 ZAG | Art. 50 Abs. 3 MiCA |
 | Übertragbarkeit | Eingeschränkt | Unkontrolliert (On-Chain) |
-| Zinszahlungsverbot | Ja (§ 33 Abs. 2 ZAG) | Ja (Art. 50 Abs. 3 MiCA) |
 
-**Konsequenz:** Ein Unternehmen, das einen EUR-Stablecoin (EMT) ausgeben möchte, benötigt eine
-E-Geld-Institut-Zulassung nach ZAG (national) oder nach MiCA (EU-weit). Die ZAG-Lizenz wird
-für das MiCA-Regime als gleichwertig anerkannt (Art. 48 Abs. 4 MiCA — kein Doppellizenzerfordernis).
+**Konsequenz:** EUR-Stablecoin (EMT) ausgeben → ZAG-E-Geld-Institut-Lizenz erforderlich. Die ZAG-Lizenz wird für MiCA als gleichwertig anerkannt (Art. 48 Abs. 4 — kein Doppellizenzerfordernis).
 
-### Stablecoin-Regulierung unter MiCA — EU-Perspektive auf USDT/USDC
+**Praxisbeispiel:** USDT (Tether) ohne EU-E-Geld-Institut-Zulassung → ab 30.06.2024 auf regulierten EU-Kryptobörsen nicht mehr handelbar. USDC (Circle) hat E-Geld-Institut-Lizenz in Frankreich (AMF) beantragt.
 
-**Tether (USDT):** USDT ist ein USD-gebundener Stablecoin (EMT-Kategorie). Da Tether Ltd. keine
-EU-Zulassung als E-Geld-Institut besitzt, durfte USDT ab dem 30. Juni 2024 auf regulierten
-EU-Kryptobörsen nicht mehr gehandelt werden. Mehrere große Börsen (Bitstamp, Kraken EU) delisteten
-USDT für EU-Nutzer.
+### TFR — Travel Rule für Kryptowerte (EU 2023/1113)
 
-**USDC (Circle):** Circle hat für den EU-Markt eine E-Geld-Institut-Lizenz in Frankreich (AMF)
-beantragt und den EURC-Token (Euro-Coin) als MiCA-konformen EMT positioniert. USD Coin (USDC) gilt
-als USD-EMT und fällt unter die MiCA-Mengenbeschränkungen für Nicht-EUR-EMTs (Art. 58 MiCA:
-max. 200 Mio. EUR Transaktionsvolumen täglich).
-
-### Transfer of Funds Regulation (TFR) — Erweiterung auf Kryptowerte
-
-Die aktualisierte TFR (Verordnung (EU) 2023/1113) erweiterte die Travel-Rule-Anforderungen ab
-Dezember 2024 auf Kryptowert-Transfers:
-
-- **Travel Rule:** Bei Kryptowert-Transfers müssen CASPs Informationen über Auftraggeber und
-  Begünstigten (Name, Adresse, Kontonummer/Wallet-Adresse) mitführen — analog zur SWIFT-Travel-Rule
-  für Bankzahlungen.
-- **Schwellenwert:** Keine Mindestschwelle (im Gegensatz zur alten Regel mit 1.000 EUR für
-  klassische Zahlungen — Kryptowerte: ab dem ersten Euro).
-- **Unhosted Wallets:** Transfers an selbstverwaltete Wallets (unhosted/non-custodial wallets)
-  erfordern spezifische Maßnahmen zur Risikobewertung (Art. 17 TFR).
-- **Compliance-Herausforderung:** On-Chain-Transparenz ermöglicht Blockchain-Analyse
-  (z. B. Chainalysis), schafft aber neue Datenschutz-Fragen (→ DSGVO-Spannungsfeld).
+Ab Dezember 2024 gilt die Travel Rule auch für Kryptowert-Transfers zwischen CASPs:
+- **Pflicht:** Auftraggeber- und Begünstigtendaten (Name, Adresse, Wallet-Adresse) mitführen
+- **Schwellenwert:** **Keine Mindestschwelle** — ab erstem Euro (vs. 1.000 EUR bei klassischen Zahlungen)
+- **Unhosted Wallets:** Transfers an selbstverwaltete Wallets → spezifische Risikobewertung erforderlich (Art. 17 TFR)
 
 ## Ablauf / Prozess
 
 ```mermaid
 flowchart TD
-    A([Kryptowert-Projekt\nbzw. Token]) --> B{Ist es ein\nFinanzinstrument\nnach MiFID II?}
-    B -->|Ja| C[Außerhalb MiCA\nMiFID-II / MAR anwendbar]
-    B -->|Nein| D{Ist es eine\nCBDC?}
-    D -->|Ja| E[Außerhalb MiCA\nZentralbank-Regulierung]
-    D -->|Nein| F{Wertbezug auf\neinzelne FIAT-Währung?}
-    F -->|Ja| G[E-Money Token\nEMT — Art. 48 MiCA\nZulassung als E-Geld-Institut\noder Kreditinstitut]
-    F -->|Nein| H{Wertbezug auf\nKorb von Werten?}
-    H -->|Ja| I[Asset-Referenced Token\nART — Art. 16 MiCA\nCASP-Zulassung + ART-Genehmigung\nbei BaFin / NCA]
-    H -->|Nein| J[Sonstiger Kryptowert\nUtility / andere\nArt. 4 MiCA\nWhitepaper-Pflicht]
-    G --> K{Signifikanz-\nprüfung?}
+    A([Kryptowert-Projekt]) --> B{Finanzinstrument<br/>nach MiFID II?}
+    B -->|Ja| C[Außerhalb MiCA<br/>MiFID-II / MAR]
+    B -->|Nein| D{CBDC?}
+    D -->|Ja| E[Außerhalb MiCA<br/>Zentralbank-Regulierung]
+    D -->|Nein| F{Wertbezug auf<br/>einzelne FIAT-Währung?}
+    F -->|Ja| G[E-Money Token EMT<br/>Art. 48 MiCA<br/>→ E-Geld-Institut-Lizenz]
+    F -->|Nein| H{Wertbezug auf<br/>Korb von Werten?}
+    H -->|Ja| I[Asset-Referenced Token ART<br/>Art. 16 MiCA<br/>CASP-Zulassung + NCA-Genehmigung]
+    H -->|Nein| J[Sonstiger Kryptowert<br/>Art. 4 MiCA<br/>Whitepaper-Pflicht]
+    G --> K{Signifikanz?<br/>>10 Mio. Nutzer<br/>oder >5 Mrd. EUR}
     I --> K
-    K -->|Signifikant\n> 10 Mio. Nutzer\noder > 5 Mrd. EUR Umlauf| L[Erhöhte Anforderungen\nEBA-Aufsicht direkt\nArt. 39-43 MiCA]
-    K -->|Nicht signifikant| M[Nationale Aufsicht\nBaFin für DE]
-    J --> N[Nationale Aufsicht\nBaFin für DE\nWhitepaper-Notifikation]
+    K -->|Signifikant| L[EBA-Aufsicht direkt]
+    K -->|Nicht signifikant| M[Nationale Aufsicht BaFin]
 ```
 
 ## Häufige Missverständnisse
 
-**1. „Bitcoin und Ether fallen vollständig unter MiCA."**
-Teilweise falsch. Bitcoin fällt als Utility-/sonstiger Kryptowert grundsätzlich unter MiCA (sofern
-er nicht anderweitig qualifiziert). Für Ether hatte die EU-Kommission im Gesetzgebungsverfahren
-diskutiert, ob Proof-of-Stake-Staking als Wertpapier qualifiziert. MiCA stellt keine klare
-Ausnahme für Ether auf — die endgültige Qualifikation obliegt den nationalen Behörden und EBA.
-Zudem gibt es für bereits etablierte Kryptowerte mit dezentraler Governance Übergangslösungen.
+**„MiCA ersetzt das ZAG für alle Kryptowerte-Aktivitäten."** MiCA und ZAG koexistieren. EMT-Emittenten benötigen ZAG-E-Geld-Institut-Lizenz. CASPs mit klassischen Zahlungsdiensten unterliegen zusätzlich dem ZAG.
 
-**2. „MiCA ersetzt das ZAG für alle Kryptowerte-Aktivitäten."**
-Falsch. MiCA und ZAG koexistieren. Emittenten von EMTs benötigen eine ZAG-E-Geld-Institut-Lizenz.
-CASPs, die auch klassische Zahlungsdienste erbringen (z. B. Fiat-Einzahlungen/-Auszahlungen),
-unterliegen zusätzlich dem ZAG. Es gibt keinen vollständigen Regimewechsel, sondern eine
-Schichtung der Anforderungen.
-
-**3. „Die Travel Rule für Kryptowerte gilt erst ab 1.000 EUR."**
-Falsch. Die aktualisierte TFR (EU 2023/1113) sieht für Kryptowert-Transfers keine
-Mindestschwelle vor. Ab dem ersten Euro einer Kryptowert-Übertragung zwischen CASPs müssen
-Auftraggeber- und Begünstigtendaten mitgeführt werden — eine wesentliche Verschärfung
-gegenüber klassischen Zahlungen.
+**„Die Travel Rule gilt ab 1.000 EUR für Kryptowerte."** Die aktualisierte TFR (EU 2023/1113) sieht für Kryptowert-Transfers keine Mindestschwelle vor — ab dem ersten Euro zwischen CASPs.
 
 ## Querverweise
 
 - Voraussetzung: [ZAG und BaFin-Lizenztypen](./zag-bafin-lizenztypen.md)
-- Vertiefung: [DORA und DSGVO im Zahlungsverkehr](./dora-dsgvo-zahlungsverkehr.md)
-- Verwandte Themen: [Sanktionslisten-Screening](./sanktionslisten-screening.md)
+- Vertiefung: [DORA und DSGVO](./dora-dsgvo-zahlungsverkehr.md)
 
 ## Quellen & Weiterführendes
 
 | Quelle | Typ | Bewertung |
 |---|---|---|
 | [Verordnung (EU) 2023/1114 — MiCA](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R1114) | EU-Verordnung | ⭐⭐⭐⭐⭐ |
-| [BaFin — Kryptowerte und MiCA-Überblick](https://www.bafin.de/DE/Aufsicht/FinTech/Kryptowerte/kryptowerte_node.html) | Behördeninformation | ⭐⭐⭐⭐⭐ |
-| [EBA Guidelines on CASPs under MiCA](https://www.eba.europa.eu/regulation-and-policy/crypto-assets) | EBA-Leitlinie | ⭐⭐⭐⭐⭐ |
-| [Verordnung (EU) 2023/1113 — TFR (Travel Rule Krypto)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R1113) | EU-Verordnung | ⭐⭐⭐⭐⭐ |
-| [ESMA — Final Report on MiCA Technical Standards](https://www.esma.europa.eu/policy-activities/crypto-assets) | ESMA-Bericht | ⭐⭐⭐⭐ |
+| [Verordnung (EU) 2023/1113 — TFR Krypto](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R1113) | EU-Verordnung | ⭐⭐⭐⭐⭐ |
 
 ## Verständnisfragen
 
-1. Ein europäisches Fintech möchte einen Euro-Stablecoin ausgeben, der 1:1 mit EUR hinterlegt ist
-   und auf Ethereum basiert. Welche MiCA-Kategorie trifft zu? Welche Lizenz ist erforderlich,
-   und welches Verhältnis besteht zur ZAG-E-Geld-Lizenz?
-
-2. Warum wurde Tether (USDT) von mehreren EU-Kryptobörsen im Jahr 2024 delistet? Erklären Sie den
-   regulatorischen Hintergrund anhand von MiCA und nennen Sie die konkrete Artikel-Grundlage.
-
-3. Was ist die Travel Rule, und warum gilt sie für Kryptowert-Transfers zwischen CASPs ab dem
-   ersten Euro? Welche besonderen Herausforderungen entstehen bei Transfers an unhosted Wallets?
-
-4. Erläutern Sie den Unterschied zwischen EMT und ART. Warum ist ein Multi-Asset-Stablecoin
-   (gebunden an EUR + USD + Gold) als ART und nicht als EMT einzustufen?
-
-5. Ab welchen Schwellenwerten wird ein EMT oder ART als „signifikant" eingestuft, und welche
-   regulatorischen Konsequenzen ergeben sich daraus hinsichtlich Aufsichtsbehörde und Anforderungen?
+1. Ein Fintech möchte einen EUR-Stablecoin auf Ethereum ausgeben — welche MiCA-Kategorie gilt, und welche Lizenz ist erforderlich?
+2. Warum wurde USDT von EU-Kryptobörsen 2024 delistet? Nennen Sie die regulatorische Grundlage.
+3. Was ist die Travel Rule für Kryptowerte, und warum gilt sie ab dem ersten Euro (nicht erst ab 1.000 EUR)?
