@@ -78,28 +78,28 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Giralgeld vs. Zentralbankgeld | [giralgeld-vs-zentralbankgeld.md](docs/stufe-1-fundamentals/giralgeld-vs-zentralbankgeld.md) | draft |
-| Geldschöpfung durch Geschäftsbanken | [geldschoepfung.md](docs/stufe-1-fundamentals/geldschoepfung.md) | draft |
-| Konten & Buchungslogik (Soll/Haben) | [konten-buchungslogik.md](docs/stufe-1-fundamentals/konten-buchungslogik.md) | draft |
-| Wechselkurse & Devisenhandel | [wechselkurse-devisenhandel.md](docs/stufe-1-fundamentals/wechselkurse-devisenhandel.md) | draft |
+| Giralgeld vs. Zentralbankgeld | [giralgeld-vs-zentralbankgeld.md](docs/stufe-1-fundamentals/giralgeld-vs-zentralbankgeld.md) | revised |
+| Geldschöpfung durch Geschäftsbanken | [geldschoepfung.md](docs/stufe-1-fundamentals/geldschoepfung.md) | revised |
+| Konten & Buchungslogik (Soll/Haben) | [konten-buchungslogik.md](docs/stufe-1-fundamentals/konten-buchungslogik.md) | revised |
+| Wechselkurse & Devisenhandel | [wechselkurse-devisenhandel.md](docs/stufe-1-fundamentals/wechselkurse-devisenhandel.md) | revised |
 
 ### Banksystem-Grundlagen
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Deutsches Bankensystem | [deutsches-bankensystem.md](docs/stufe-1-fundamentals/deutsches-bankensystem.md) | draft |
-| Rolle der Zentralbanken (Bundesbank, EZB) | [rolle-zentralbanken.md](docs/stufe-1-fundamentals/rolle-zentralbanken.md) | draft |
-| Korrespondenzbanken & Nostro-/Vostro-Konten | [korrespondenzbanken-nostro-vostro.md](docs/stufe-1-fundamentals/korrespondenzbanken-nostro-vostro.md) | draft |
-| BIC, IBAN — Aufbau und Logik | [bic-iban-aufbau.md](docs/stufe-1-fundamentals/bic-iban-aufbau.md) | draft |
+| Deutsches Bankensystem | [deutsches-bankensystem.md](docs/stufe-1-fundamentals/deutsches-bankensystem.md) | revised |
+| Rolle der Zentralbanken (Bundesbank, EZB) | [rolle-zentralbanken.md](docs/stufe-1-fundamentals/rolle-zentralbanken.md) | revised |
+| Korrespondenzbanken & Nostro-/Vostro-Konten | [korrespondenzbanken-nostro-vostro.md](docs/stufe-1-fundamentals/korrespondenzbanken-nostro-vostro.md) | revised |
+| BIC, IBAN — Aufbau und Logik | [bic-iban-aufbau.md](docs/stufe-1-fundamentals/bic-iban-aufbau.md) | revised |
 
 ### Grundbegriffe
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Clearing vs. Settlement | [clearing-vs-settlement.md](docs/stufe-1-fundamentals/clearing-vs-settlement.md) | draft |
-| Gross Settlement vs. Net Settlement (Netting) | [gross-vs-net-settlement.md](docs/stufe-1-fundamentals/gross-vs-net-settlement.md) | draft |
-| RTGS (Real-Time Gross Settlement) | [rtgs-grundlagen.md](docs/stufe-1-fundamentals/rtgs-grundlagen.md) | draft |
-| Valuta, Buchungstag, Wertstellung | [valuta-wertstellung.md](docs/stufe-1-fundamentals/valuta-wertstellung.md) | draft |
+| Clearing vs. Settlement | [clearing-vs-settlement.md](docs/stufe-1-fundamentals/clearing-vs-settlement.md) | revised |
+| Gross Settlement vs. Net Settlement (Netting) | [gross-vs-net-settlement.md](docs/stufe-1-fundamentals/gross-vs-net-settlement.md) | revised |
+| RTGS (Real-Time Gross Settlement) | [rtgs-grundlagen.md](docs/stufe-1-fundamentals/rtgs-grundlagen.md) | revised |
+| Valuta, Buchungstag, Wertstellung | [valuta-wertstellung.md](docs/stufe-1-fundamentals/valuta-wertstellung.md) | revised |
 
 ---
 
@@ -111,24 +111,24 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Überweisung (Kreditüberweisung, Dauerauftrag) | [ueberweisung-dauerauftrag.md](docs/stufe-2-inland/ueberweisung-dauerauftrag.md) | draft |
-| Lastschrift (SEPA Core, SEPA B2B) | [lastschrift-sepa.md](docs/stufe-2-inland/lastschrift-sepa.md) | draft |
-| Kartenzahlung: Girocard, Debit-/Kreditkarte | [kartenzahlung-girocard.md](docs/stufe-2-inland/kartenzahlung-girocard.md) | draft |
-| SEPA Instant Credit Transfer (SCT Inst.) | [sepa-instant-credit-transfer.md](docs/stufe-2-inland/sepa-instant-credit-transfer.md) | draft |
+| Überweisung (Kreditüberweisung, Dauerauftrag) | [ueberweisung-dauerauftrag.md](docs/stufe-2-inland/ueberweisung-dauerauftrag.md) | revised |
+| Lastschrift (SEPA Core, SEPA B2B) | [lastschrift-sepa.md](docs/stufe-2-inland/lastschrift-sepa.md) | revised |
+| Kartenzahlung: Girocard, Debit-/Kreditkarte | [kartenzahlung-girocard.md](docs/stufe-2-inland/kartenzahlung-girocard.md) | revised |
+| SEPA Instant Credit Transfer (SCT Inst.) | [sepa-instant-credit-transfer.md](docs/stufe-2-inland/sepa-instant-credit-transfer.md) | revised |
 
 ### Clearing-Systeme Deutschland
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Bundesbank (EMZ — Elektronischer Massenzahlungsverkehr) | [emz-bundesbank.md](docs/stufe-2-inland/emz-bundesbank.md) | draft |
-| STEP2 & EURO1 (EBA Clearing) | [step2-euro1.md](docs/stufe-2-inland/step2-euro1.md) | draft |
+| Bundesbank (EMZ — Elektronischer Massenzahlungsverkehr) | [emz-bundesbank.md](docs/stufe-2-inland/emz-bundesbank.md) | revised |
+| STEP2 & EURO1 (EBA Clearing) | [step2-euro1.md](docs/stufe-2-inland/step2-euro1.md) | revised |
 
 ### Formate & Standards
 
 | Thema | Dokument | Status |
 |---|---|---|
-| SEPA-XML-Formate: pain.001, pain.008, camt.052/053/054 | [sepa-xml-formate.md](docs/stufe-2-inland/sepa-xml-formate.md) | draft |
-| ISO 20022 Grundprinzipien | [iso20022-grundprinzipien.md](docs/stufe-2-inland/iso20022-grundprinzipien.md) | draft |
+| SEPA-XML-Formate: pain.001, pain.008, camt.052/053/054 | [sepa-xml-formate.md](docs/stufe-2-inland/sepa-xml-formate.md) | revised |
+| ISO 20022 Grundprinzipien | [iso20022-grundprinzipien.md](docs/stufe-2-inland/iso20022-grundprinzipien.md) | revised |
 
 ---
 
@@ -140,25 +140,25 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Geschichte und Ziele von SEPA | [sepa-geschichte-ziele.md](docs/stufe-3-europa/sepa-geschichte-ziele.md) | draft |
-| SEPA-Rulebooks (EPC) | [sepa-rulebooks.md](docs/stufe-3-europa/sepa-rulebooks.md) | draft |
-| SEPA-Verordnung (EU 260/2012) | [sepa-verordnung.md](docs/stufe-3-europa/sepa-verordnung.md) | draft |
+| Geschichte und Ziele von SEPA | [sepa-geschichte-ziele.md](docs/stufe-3-europa/sepa-geschichte-ziele.md) | revised |
+| SEPA-Rulebooks (EPC) | [sepa-rulebooks.md](docs/stufe-3-europa/sepa-rulebooks.md) | revised |
+| SEPA-Verordnung (EU 260/2012) | [sepa-verordnung.md](docs/stufe-3-europa/sepa-verordnung.md) | revised |
 
 ### Infrastruktur
 
 | Thema | Dokument | Status |
 |---|---|---|
-| TARGET2 (RTGS des Eurosystems) — vertieft | [target2-vertieft.md](docs/stufe-3-europa/target2-vertieft.md) | draft |
-| TARGET Instant Payment Settlement (TIPS) | [tips-instant-settlement.md](docs/stufe-3-europa/tips-instant-settlement.md) | draft |
-| TARGET2-Securities (T2S) — Wertpapierabwicklung | [target2-securities.md](docs/stufe-3-europa/target2-securities.md) | draft |
-| TARGET2-Salden — politische Dimension | [target2-salden.md](docs/stufe-3-europa/target2-salden.md) | draft |
+| TARGET2 (RTGS des Eurosystems) — vertieft | [target2-vertieft.md](docs/stufe-3-europa/target2-vertieft.md) | revised |
+| TARGET Instant Payment Settlement (TIPS) | [tips-instant-settlement.md](docs/stufe-3-europa/tips-instant-settlement.md) | revised |
+| TARGET2-Securities (T2S) — Wertpapierabwicklung | [target2-securities.md](docs/stufe-3-europa/target2-securities.md) | revised |
+| TARGET2-Salden — politische Dimension | [target2-salden.md](docs/stufe-3-europa/target2-salden.md) | revised |
 
 ### Regulierung Europa
 
 | Thema | Dokument | Status |
 |---|---|---|
-| PSD2 (Payment Services Directive 2) & PSD3 | [psd2-psd3.md](docs/stufe-3-europa/psd2-psd3.md) | draft |
-| Rolle der EZB & EBA | [rolle-ezb-eba.md](docs/stufe-3-europa/rolle-ezb-eba.md) | draft |
+| PSD2 (Payment Services Directive 2) & PSD3 | [psd2-psd3.md](docs/stufe-3-europa/psd2-psd3.md) | revised |
+| Rolle der EZB & EBA | [rolle-ezb-eba.md](docs/stufe-3-europa/rolle-ezb-eba.md) | revised |
 
 ---
 
@@ -170,25 +170,25 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 | Thema | Dokument | Status |
 |---|---|---|
-| SWIFT — Nachrichtentypen, Netzwerk, Governance | [swift-netzwerk-governance.md](docs/stufe-4-international/swift-netzwerk-governance.md) | draft |
-| CHIPS & Fedwire (USA) | [chips-fedwire.md](docs/stufe-4-international/chips-fedwire.md) | draft |
-| Internationale Zahlungssysteme: CHAPS, CIPS, SPFS | [internationale-zahlungssysteme-ueberblick.md](docs/stufe-4-international/internationale-zahlungssysteme-ueberblick.md) | draft |
-| Korrespondenzbank-Netzwerke — vertieft | [korrespondenzbanken-vertieft.md](docs/stufe-4-international/korrespondenzbanken-vertieft.md) | draft |
+| SWIFT — Nachrichtentypen, Netzwerk, Governance | [swift-netzwerk-governance.md](docs/stufe-4-international/swift-netzwerk-governance.md) | revised |
+| CHIPS & Fedwire (USA) | [chips-fedwire.md](docs/stufe-4-international/chips-fedwire.md) | revised |
+| Internationale Zahlungssysteme: CHAPS, CIPS, SPFS | [internationale-zahlungssysteme-ueberblick.md](docs/stufe-4-international/internationale-zahlungssysteme-ueberblick.md) | revised |
+| Korrespondenzbank-Netzwerke — vertieft | [korrespondenzbanken-vertieft.md](docs/stufe-4-international/korrespondenzbanken-vertieft.md) | revised |
 
 ### SWIFT-Formate im Detail
 
 | Thema | Dokument | Status |
 |---|---|---|
-| MT-Nachrichten: MT103, MT202, MT940/950 etc. | [swift-mt-nachrichten.md](docs/stufe-4-international/swift-mt-nachrichten.md) | draft |
-| MX-Nachrichten (ISO 20022): pacs.008, pacs.009 | [mx-nachrichten-iso20022.md](docs/stufe-4-international/mx-nachrichten-iso20022.md) | draft |
-| SWIFT gpi — Tracking, SLAs, Global Payments Innovation | [swift-gpi.md](docs/stufe-4-international/swift-gpi.md) | draft |
+| MT-Nachrichten: MT103, MT202, MT940/950 etc. | [swift-mt-nachrichten.md](docs/stufe-4-international/swift-mt-nachrichten.md) | revised |
+| MX-Nachrichten (ISO 20022): pacs.008, pacs.009 | [mx-nachrichten-iso20022.md](docs/stufe-4-international/mx-nachrichten-iso20022.md) | revised |
+| SWIFT gpi — Tracking, SLAs, Global Payments Innovation | [swift-gpi.md](docs/stufe-4-international/swift-gpi.md) | revised |
 
 ### AZV-Compliance & Meldepflichten
 
 | Thema | Dokument | Status |
 |---|---|---|
-| AWV-Meldepflichten (Z1/Z4), DTAZV-Format | [awv-meldepflichten.md](docs/stufe-4-international/awv-meldepflichten.md) | draft |
-| Sanktionsprüfung: SDN-Listen, EU-Sanktionen, OFAC | [sanktionspruefung-azv.md](docs/stufe-4-international/sanktionspruefung-azv.md) | draft |
+| AWV-Meldepflichten (Z1/Z4), DTAZV-Format | [awv-meldepflichten.md](docs/stufe-4-international/awv-meldepflichten.md) | revised |
+| Sanktionsprüfung: SDN-Listen, EU-Sanktionen, OFAC | [sanktionspruefung-azv.md](docs/stufe-4-international/sanktionspruefung-azv.md) | revised |
 
 ---
 
@@ -200,23 +200,23 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Anti-Money-Laundering (AML) Grundlagen | [aml-grundlagen.md](docs/stufe-5-compliance/aml-grundlagen.md) | draft |
-| KYC, Customer Due Diligence (CDD) & Enhanced Due Diligence (EDD) | [kyc-cdd-edd.md](docs/stufe-5-compliance/kyc-cdd-edd.md) | draft |
-| Verdachtsmeldungen (STR/SAR) — Pflichten & Prozesse | [verdachtsmeldungen.md](docs/stufe-5-compliance/verdachtsmeldungen.md) | draft |
+| Anti-Money-Laundering (AML) Grundlagen | [aml-grundlagen.md](docs/stufe-5-compliance/aml-grundlagen.md) | revised |
+| KYC, Customer Due Diligence (CDD) & Enhanced Due Diligence (EDD) | [kyc-cdd-edd.md](docs/stufe-5-compliance/kyc-cdd-edd.md) | revised |
+| Verdachtsmeldungen (STR/SAR) — Pflichten & Prozesse | [verdachtsmeldungen.md](docs/stufe-5-compliance/verdachtsmeldungen.md) | revised |
 
 ### Sanktionen & Screening
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Sanktionslisten-Screening: EU, OFAC, UN, HMT | [sanktionslisten-screening.md](docs/stufe-5-compliance/sanktionslisten-screening.md) | draft |
+| Sanktionslisten-Screening: EU, OFAC, UN, HMT | [sanktionslisten-screening.md](docs/stufe-5-compliance/sanktionslisten-screening.md) | revised |
 
 ### Regulatorisches Umfeld
 
 | Thema | Dokument | Status |
 |---|---|---|
-| ZAG & BaFin-Lizenztypen (Zahlungsinstitut, E-Geld-Institut) | [zag-bafin-lizenztypen.md](docs/stufe-5-compliance/zag-bafin-lizenztypen.md) | draft |
-| MiCA (Crypto-Asset-Regulierung) — Schnittstelle zu ZV | [mica-crypto-schnittstelle.md](docs/stufe-5-compliance/mica-crypto-schnittstelle.md) | draft |
-| DORA & DSGVO im Zahlungsverkehr | [dora-dsgvo-zahlungsverkehr.md](docs/stufe-5-compliance/dora-dsgvo-zahlungsverkehr.md) | draft |
+| ZAG & BaFin-Lizenztypen (Zahlungsinstitut, E-Geld-Institut) | [zag-bafin-lizenztypen.md](docs/stufe-5-compliance/zag-bafin-lizenztypen.md) | revised |
+| MiCA (Crypto-Asset-Regulierung) — Schnittstelle zu ZV | [mica-crypto-schnittstelle.md](docs/stufe-5-compliance/mica-crypto-schnittstelle.md) | revised |
+| DORA & DSGVO im Zahlungsverkehr | [dora-dsgvo-zahlungsverkehr.md](docs/stufe-5-compliance/dora-dsgvo-zahlungsverkehr.md) | revised |
 
 ---
 
@@ -228,43 +228,43 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Open Banking & APIs (PSD2-Schnittstellen, Berlin Group) | [open-banking-apis.md](docs/stufe-6-modern/open-banking-apis.md) | draft |
-| Request to Pay (R2P) | [request-to-pay.md](docs/stufe-6-modern/request-to-pay.md) | draft |
-| Digitaler Euro (CBDC — Central Bank Digital Currency) | [digitaler-euro-cbdc.md](docs/stufe-6-modern/digitaler-euro-cbdc.md) | draft |
-| Wallet-Systeme (Apple Pay, Google Pay) — Technik | [wallet-systeme.md](docs/stufe-6-modern/wallet-systeme.md) | draft |
-| Buy Now Pay Later (BNPL) — Struktur & Regulierung | [bnpl-struktur.md](docs/stufe-6-modern/bnpl-struktur.md) | draft |
+| Open Banking & APIs (PSD2-Schnittstellen, Berlin Group) | [open-banking-apis.md](docs/stufe-6-modern/open-banking-apis.md) | revised |
+| Request to Pay (R2P) | [request-to-pay.md](docs/stufe-6-modern/request-to-pay.md) | revised |
+| Digitaler Euro (CBDC — Central Bank Digital Currency) | [digitaler-euro-cbdc.md](docs/stufe-6-modern/digitaler-euro-cbdc.md) | revised |
+| Wallet-Systeme (Apple Pay, Google Pay) — Technik | [wallet-systeme.md](docs/stufe-6-modern/wallet-systeme.md) | revised |
+| Buy Now Pay Later (BNPL) — Struktur & Regulierung | [bnpl-struktur.md](docs/stufe-6-modern/bnpl-struktur.md) | revised |
 
 ### Bitcoin & Lightning-Netzwerk
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Bitcoin als Zahlungsnetz | [bitcoin-zahlungsnetz.md](docs/stufe-6-modern/bitcoin-zahlungsnetz.md) | draft |
-| Lightning Network (Layer-2 Zahlungskanäle) | [lightning-network.md](docs/stufe-6-modern/lightning-network.md) | draft |
-| Taproot & Taproot Assets | [taproot-taproot-assets.md](docs/stufe-6-modern/taproot-taproot-assets.md) | draft |
+| Bitcoin als Zahlungsnetz | [bitcoin-zahlungsnetz.md](docs/stufe-6-modern/bitcoin-zahlungsnetz.md) | revised |
+| Lightning Network (Layer-2 Zahlungskanäle) | [lightning-network.md](docs/stufe-6-modern/lightning-network.md) | revised |
+| Taproot & Taproot Assets | [taproot-taproot-assets.md](docs/stufe-6-modern/taproot-taproot-assets.md) | revised |
 
 ### Krypto & DeFi-Schnittstelle
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Stablecoins als Zahlungsmittel | [stablecoins-als-zahlungsmittel.md](docs/stufe-6-modern/stablecoins-als-zahlungsmittel.md) | draft |
-| Blockchain-Settlement (Stellar, Ripple/XRP) | [blockchain-settlement.md](docs/stufe-6-modern/blockchain-settlement.md) | draft |
-| EVM & Smart Contract Payments | [evm-smart-contract-payments.md](docs/stufe-6-modern/evm-smart-contract-payments.md) | draft |
-| Layer-2 Skalierungslösungen (Optimism, Arbitrum, Base) | [layer2-skalierungsloesungen.md](docs/stufe-6-modern/layer2-skalierungsloesungen.md) | draft |
-| RWA-Tokenisierung im Zahlungsverkehr | [rwa-tokenisierung.md](docs/stufe-6-modern/rwa-tokenisierung.md) | draft |
+| Stablecoins als Zahlungsmittel | [stablecoins-als-zahlungsmittel.md](docs/stufe-6-modern/stablecoins-als-zahlungsmittel.md) | revised |
+| Blockchain-Settlement (Stellar, Ripple/XRP) | [blockchain-settlement.md](docs/stufe-6-modern/blockchain-settlement.md) | revised |
+| EVM & Smart Contract Payments | [evm-smart-contract-payments.md](docs/stufe-6-modern/evm-smart-contract-payments.md) | revised |
+| Layer-2 Skalierungslösungen (Optimism, Arbitrum, Base) | [layer2-skalierungsloesungen.md](docs/stufe-6-modern/layer2-skalierungsloesungen.md) | revised |
+| RWA-Tokenisierung im Zahlungsverkehr | [rwa-tokenisierung.md](docs/stufe-6-modern/rwa-tokenisierung.md) | revised |
 
 ### Institutionelle DLT & Tokenisierung
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Tokenisierte Bankeinlagen (JPMorgan Onyx, RLN) | [tokenisierte-bankeinlagen.md](docs/stufe-6-modern/tokenisierte-bankeinlagen.md) | draft |
-| Wholesale CBDC & DLT-Interbanken-Settlement | [wholesale-cbdc-dlt.md](docs/stufe-6-modern/wholesale-cbdc-dlt.md) | draft |
+| Tokenisierte Bankeinlagen (JPMorgan Onyx, RLN) | [tokenisierte-bankeinlagen.md](docs/stufe-6-modern/tokenisierte-bankeinlagen.md) | revised |
+| Wholesale CBDC & DLT-Interbanken-Settlement | [wholesale-cbdc-dlt.md](docs/stufe-6-modern/wholesale-cbdc-dlt.md) | revised |
 
 ### Technologie & Innovation
 
 | Thema | Dokument | Status |
 |---|---|---|
-| ISO 20022 — Vollmigration & Datenreichtum | [iso20022-vollmigration.md](docs/stufe-6-modern/iso20022-vollmigration.md) | draft |
-| KI im Fraud Detection & AML | [ai-fraud-detection.md](docs/stufe-6-modern/ai-fraud-detection.md) | draft |
+| ISO 20022 — Vollmigration & Datenreichtum | [iso20022-vollmigration.md](docs/stufe-6-modern/iso20022-vollmigration.md) | revised |
+| KI im Fraud Detection & AML | [ai-fraud-detection.md](docs/stufe-6-modern/ai-fraud-detection.md) | revised |
 
 ---
 
@@ -276,20 +276,20 @@ Compliance    →  Modern Tech    →  Experten-Level
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Intraday-Liquiditätsmanagement in RTGS-Systemen | [intraday-liquiditaet.md](docs/stufe-7-experten/intraday-liquiditaet.md) | draft |
-| Gridlock Resolution (Verklemmung im Netting) | [gridlock-resolution.md](docs/stufe-7-experten/gridlock-resolution.md) | draft |
-| Herstatt-Risiko & Abwicklungsrisiko (Geschichte & Gegenwart) | [herstatt-risiko.md](docs/stufe-7-experten/herstatt-risiko.md) | draft |
-| TARGET2-Salden — Wirtschaftspolitische Debatte | [target2-salden-politisch.md](docs/stufe-7-experten/target2-salden-politisch.md) | draft |
-| Zahlungsverkehrsstatistiken & BIS CPMI Red Book | [cpmi-red-book.md](docs/stufe-7-experten/cpmi-red-book.md) | draft |
+| Intraday-Liquiditätsmanagement in RTGS-Systemen | [intraday-liquiditaet.md](docs/stufe-7-experten/intraday-liquiditaet.md) | revised |
+| Gridlock Resolution (Verklemmung im Netting) | [gridlock-resolution.md](docs/stufe-7-experten/gridlock-resolution.md) | revised |
+| Herstatt-Risiko & Abwicklungsrisiko (Geschichte & Gegenwart) | [herstatt-risiko.md](docs/stufe-7-experten/herstatt-risiko.md) | revised |
+| TARGET2-Salden — Wirtschaftspolitische Debatte | [target2-salden-politisch.md](docs/stufe-7-experten/target2-salden-politisch.md) | revised |
+| Zahlungsverkehrsstatistiken & BIS CPMI Red Book | [cpmi-red-book.md](docs/stufe-7-experten/cpmi-red-book.md) | revised |
 
 ### Marktstruktur & Strategie
 
 | Thema | Dokument | Status |
 |---|---|---|
-| Payment-Strategie von Banken (Eigenleistung vs. Outsourcing) | [payment-strategie-banken.md](docs/stufe-7-experten/payment-strategie-banken.md) | draft |
-| Processing-Anbieter: Worldline, FIS, Nexi | [processing-anbieter.md](docs/stufe-7-experten/processing-anbieter.md) | draft |
-| Kartenorganisationen: Interchange, Vier-Parteien-Modell | [kartenorganisationen-interchange.md](docs/stufe-7-experten/kartenorganisationen-interchange.md) | draft |
-| Fintech-Geschäftsmodelle (Wise, Revolut, Stripe) | [fintech-geschaeftsmodelle.md](docs/stufe-7-experten/fintech-geschaeftsmodelle.md) | draft |
+| Payment-Strategie von Banken (Eigenleistung vs. Outsourcing) | [payment-strategie-banken.md](docs/stufe-7-experten/payment-strategie-banken.md) | revised |
+| Processing-Anbieter: Worldline, FIS, Nexi | [processing-anbieter.md](docs/stufe-7-experten/processing-anbieter.md) | revised |
+| Kartenorganisationen: Interchange, Vier-Parteien-Modell | [kartenorganisationen-interchange.md](docs/stufe-7-experten/kartenorganisationen-interchange.md) | revised |
+| Fintech-Geschäftsmodelle (Wise, Revolut, Stripe) | [fintech-geschaeftsmodelle.md](docs/stufe-7-experten/fintech-geschaeftsmodelle.md) | revised |
 
 ---
 
