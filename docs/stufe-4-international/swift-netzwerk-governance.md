@@ -2,8 +2,8 @@
 title: "SWIFT — Netzwerk und Governance"
 stufe: 4
 kategorie: "Internationaler Zahlungsverkehr"
-status: "draft"
-letzte_pruefung: "2026-03-20"
+status: "revised"
+letzte_pruefung: "2026-04-19"
 quellen:
   - "SWIFT Annual Review 2023"
   - "National Bank of Belgium: SWIFT Oversight"
@@ -18,144 +18,73 @@ verwandte_themen:
 
 ## Lernziel
 
-> - SWIFT als genossenschaftliche Organisation, ihre Governance und Oversight-Struktur erklären können.
-> - Die technischen Dienste von SWIFT (SWIFTNet, FIN, InterAct, FileAct) unterscheiden.
-> - Die Bedeutung von SWIFT als geopolitisches Instrument anhand von Sanktionsbeispielen einordnen.
-> - Den CBPR+-Migrationsprogramm und den aktuellen Status von SWIFT gpi kennen.
+> - SWIFT als belgische Genossenschaft, ihre Governance und Oversight-Struktur erklären.
+> - FIN, InterAct, FileAct als SWIFTNet-Dienste unterscheiden.
+> - SWIFT als geopolitisches Instrument anhand Iran 2012 / Russland 2022 einordnen.
 
 ## Einordnung
 
-SWIFT ist eine der kritischsten Finanzinfrastrukturen der Welt. Als faktisches Monopol für internationalen Interbank-Nachrichtenaustausch ist es sowohl technisches Fundament als auch geopolitisches Instrument. Das Verständnis von SWIFT ist Grundvoraussetzung für das Verständnis des internationalen Zahlungsverkehrs.
+SWIFT ist faktisches Monopol für internationalen Interbank-Nachrichtenaustausch — technisches Fundament und geopolitisches Instrument zugleich.
 
 ## Inhalt
 
-### Was ist SWIFT?
+### Grundstruktur
 
-**SWIFT (Society for Worldwide Interbank Financial Telecommunication)** ist:
-- Eine belgische Genossenschaft (cooperative society)
-- Sitz: La Hulpe, Belgien (Vorort von Brüssel)
-- Gegründet: 1973
-- Betrieb seit: 1977
-- Mitglieder: Über 11.000 Finanzinstitute in über 200 Ländern
+- **Rechtsform:** Belgische Genossenschaft (cooperative society), La Hulpe, gegründet 1973
+- **Mitglieder:** 11.000+ Finanzinstitute in 200+ Ländern
+- **Funktion:** Sicheres Nachrichtennetz — überträgt Zahlungsanweisungen, **kein Geld**
+- **Oversight:** National Bank of Belgium (Lead), G10-Zentralbanken (kooperativ)
 
-**Was SWIFT tut:**
-SWIFT ist ein **sicheres Nachrichtennetzwerk** für Finanzinstitute. Es überträgt Zahlungsanweisungen, Wertpapiergeschäfte, Devisenhandel und andere Finanznachrichten. SWIFT bewegt kein Geld — es überträgt nur Informationen.
+### SWIFTNet-Dienste
 
-### Governance und Eigentümerstruktur
-
-**Genossenschaftliche Struktur:**
-SWIFT gehört seinen Mitgliedsbanken. Die Aktionärsstruktur basiert auf dem Nachrichten-Volumen der Mitglieder — größere Nutzer haben mehr Stimmrechte.
-
-**SWIFT Board:**
-- Gewählt von den Mitgliedsbanken nach Regionen und Größe
-- CEO (aktuell): Javier Pérez-Tasso (2021–)
-
-**Governance-Regeln:**
-SWIFT hat klare Regeln für Aufnahme und Ausschluss von Mitgliedern, die politisch neutral sein sollen — was in der Praxis zu Spannungen führte (Sanktionen, s.u.).
-
-### Oversight
-
-**Lead Overseer:** National Bank of Belgium (NBB)
-**Cooperative Oversight:** G10-Zentralbanken (Fed, Bundesbank, EZB, Banque de France, etc.)
-
-Das NBB als Lead Overseer stellt sicher, dass SWIFT die BIS PFMIs und andere Sicherheitsstandards einhält. Die G10-Zentralbanken koordinieren die Aufsicht.
-
-**SWIFT als SIFMI:**
-SWIFT wurde von der BIS als "Systemically Important Financial Market Infrastructure" (SIFMI) klassifiziert — was die Aufsicht durch mehrere Zentralbanken begründet.
-
-### SWIFTNet — Das Netzwerk
-
-**SWIFTNet** ist das sichere IP-basierte Netzwerk (seit 2001, löste das ältere X.25-basierte Netz ab).
-
-**Dienste auf SWIFTNet:**
-
-**FIN (Financial Industry Network):**
-- Traditioneller Store-and-Forward-Nachrichtendienst
-- MT-Nachrichten (MT103, MT202 etc.) — standardisiertes Format
-- Nicht in Echtzeit; Nachrichten werden zwischengespeichert
-- Zuverlässigkeit: "guaranteed delivery within 20 minutes"
-
-**InterAct:**
-- Echtzeit-Request-Response-Protokoll
-- Für ISO 20022 MX-Nachrichten und gpi-Tracker-Abfragen
-- Verbindungsart: Store-and-Forward oder Real-Time
-- Zukunft: Ersatz für FIN
-
-**FileAct:**
-- Bulk-Dateiübertragung (z.B. große Zahlungsbatches, Kontoauszüge)
-- Für ISO 20022 pain.001, camt.053 etc.
-
-**Browse:**
-- Web-basierter Zugang zu SWIFT-Diensten (z.B. gpi Tracker, KYC Registry)
-
-### MT-Nachrichtenkategorien
-
-SWIFT MT-Nachrichten sind in Kategorien organisiert:
-
-| Kategorie | Bereich | Wichtige Nachrichten |
+| Dienst | Typ | Nachrichten |
 |---|---|---|
-| Category 0 | Systemnachrichten | Bestätigungen, Fehler |
-| Category 1 | Kundenzahlungen & Schecks | MT103, MT110 |
-| Category 2 | Bank-zu-Bank-Zahlungen | MT202, MT202 COV |
-| Category 3 | Devisenhandel | MT300 (FX Confirmation) |
-| Category 4 | Inkasso | MT400 |
-| Category 5 | Wertpapiere | MT540–599 |
-| Category 7 | Dokumenten-Akkreditive | MT700 |
-| Category 9 | Kontoauszüge | MT900, MT910, MT940, MT950 |
+| **FIN** | Store-and-Forward | MT103, MT202 (legacy) |
+| **InterAct** | Echtzeit Request/Response | MX (pacs.008), gpi-Tracker |
+| **FileAct** | Bulk-Dateiübertragung | pain.001, camt.053 Batches |
+| **Browse** | Web-Portal | gpi Tracker, KYC Registry |
 
-### SWIFT als geopolitisches Instrument
+### MT-Nachrichtenkategorien (Auswahl)
 
-**Iran-Sanktionen 2012:**
-Die EU und USA drängten SWIFT, iranische Banken vom Netzwerk auszuschließen. SWIFT widerstand zunächst (Neutralitätsprinzip), trat aber schließlich aufgrund des regulatorischen Drucks bei. Ergebnis: Iranische Banken vom internationalen Zahlungsverkehr weitgehend ausgeschlossen → erhebliche wirtschaftliche Wirkung.
+| Kategorie | Bereich | Wichtig |
+|---|---|---|
+| Cat. 1 | Kundenzahlungen | MT103 |
+| Cat. 2 | Bankzahlungen | MT202, MT202 COV |
+| Cat. 3 | Devisen | MT300 FX Confirmation |
+| Cat. 5 | Wertpapiere | MT540–599 |
+| Cat. 9 | Kontoauszüge | MT910, MT940, MT950 |
 
-**Russland-Sanktionen Februar 2022:**
-Nach dem russischen Angriff auf die Ukraine schloss SWIFT auf EU-Druck mehrere russische Banken aus (u.a. Sberbank, VTB). Andere russische Banken blieben verbunden (z.B. für Energiezahlungen).
+### Geopolitik und CBPR+
 
-**Implikationen:**
-- SWIFT-Ausschluss hat erhebliche wirtschaftliche Wirkung → als "finanzielle Nuklearoption" bezeichnet
-- Russland entwickelte SPFS als Alternative
-- China investiert in CIPS als eigenständiges Zahlungssystem
-- Debatte über Dollarisierung des internationalen Zahlungsverkehrs
+**Iran 2012:** EU/US-Druck → SWIFT schloss iranische Banken aus → erhebliche wirtschaftliche Wirkung (als „finanzielle Nuklearoption" bezeichnet).
 
-### CBPR+ und ISO 20022 Migration
+**Russland 2022:** Nach Ukraine-Invasion Ausschluss mehrerer russischer Banken (u.a. Sberbank, VTB). Russland entwickelte SPFS, China investiert in CIPS als Reaktion.
 
-**CBPR+ (Cross-Border Payments and Reporting Plus):**
-SWIFT-Programm zur Migration des grenzüberschreitenden Zahlungsverkehrs auf ISO 20022:
-- **November 2022:** Start der Coexistenz-Phase (MT und MX parallel)
-- **November 2025:** Ende der Coexistenz-Phase (nur noch MX)
-- **Stand 2026:** Vollständig auf MX migriert
-
-**SWIFT gpi (Global Payments Innovation):**
-Seit 2017: Schnellere, transparentere grenzüberschreitende Zahlungen mit End-to-End-Tracking via UETR.
-
-**SWIFT Go:**
-Vereinfachte gpi-Variante für kleinere Beträge (< 10.000 USD), mit festen Gebühren und garantierten Ausführungszeiten — zielt auf Remittance-Markt ab.
+**CBPR+ Timeline:**
+- Nov. 2022: Coexistenz-Phase (MT und MX parallel)
+- Nov. 2025: Ende Coexistenz — MX-Standard für grenzüberschreitende SWIFT-Zahlungen
 
 ## Ablauf / Prozess
 
 ```mermaid
 graph TD
-    subgraph SWIFT Governance
+    subgraph Governance
         NBB[National Bank of Belgium<br/>Lead Overseer]
         G10[G10 Zentralbanken<br/>Cooperative Oversight]
-        Board[SWIFT Board<br/>gewählt von Mitgliedsbanken]
-        CEO[SWIFT CEO]
+        Board[SWIFT Board]
     end
 
-    subgraph SWIFT Netzwerk
-        SWIFTNet[SWIFTNet IP-Netzwerk]
-        FIN[FIN Service<br/>MT-Nachrichten Store-and-Forward]
-        IA[InterAct<br/>Echtzeit MX-Nachrichten]
+    subgraph SWIFTNet
+        FIN[FIN<br/>MT Store-and-Forward]
+        IA[InterAct<br/>Echtzeit MX]
         FA[FileAct<br/>Bulk-Daten]
     end
 
     NBB --> Board
     G10 --> Board
-    Board --> CEO
-    CEO --> SWIFTNet
-    SWIFTNet --> FIN
-    SWIFTNet --> IA
-    SWIFTNet --> FA
+    Board --> FIN
+    Board --> IA
+    Board --> FA
 
     FIN --> MT103[MT103 Kundenzahlung]
     FIN --> MT202[MT202 Bankzahlung]
@@ -164,33 +93,25 @@ graph TD
 
 ## Häufige Missverständnisse
 
-**1. "SWIFT überweist Geld"**
-SWIFT ist ein Nachrichtenübermittlungssystem — es transferiert Informationen (Zahlungsanweisungen), kein Geld. Das eigentliche Geld bewegt sich über Korrespondenzbanken-Konten (Nostro/Vostro) und wird letztlich in lokalen RTGS-Systemen gebuhrt.
+**„SWIFT überweist Geld."** SWIFT überträgt nur Informationen. Geld bewegt sich über Korrespondenzbanken-Konten und wird in RTGS-Systemen (T2, Fedwire) final abgewickelt.
 
-**2. "SWIFT ist Teil der EU oder einer Regierung"**
-SWIFT ist eine private belgische Genossenschaft im Eigentum der Mitgliedsbanken. Es ist keine Regierungsbehörde, auch wenn es aus geopolitischen Gründen unter erheblichem Einfluss von Regierungen steht.
-
-**3. "SWIFT-Ausschluss ist vollständig reversibel"**
-SWIFT-Ausschlüsse können rückgängig gemacht werden (Iran nach JCPOA 2015), aber die wirtschaftliche Wirkung und der Vertrauensverlust bleiben. Außerdem entwickeln ausgeschlossene Länder Alternativen.
+**„SWIFT-Ausschluss ist vollständig reversibel."** Ausschlüsse können rückgängig gemacht werden (Iran nach JCPOA 2015), aber die wirtschaftliche Wirkung und entwickelte Alternativen bleiben.
 
 ## Querverweise
 
 - Voraussetzung: [Korrespondenzbanken](../stufe-1-fundamentals/korrespondenzbanken-nostro-vostro.md)
 - Vertiefung: [SWIFT MT-Nachrichten](swift-mt-nachrichten.md), [SWIFT gpi](swift-gpi.md)
-- Verwandte Themen: [ISO 20022 Vollmigration](../stufe-6-modern/iso20022-vollmigration.md), [Internationale Zahlungssysteme](internationale-zahlungssysteme-ueberblick.md)
+- Verwandte Themen: [Internationale Zahlungssysteme](internationale-zahlungssysteme-ueberblick.md)
 
 ## Quellen & Weiterführendes
 
 | Quelle | Typ | Bewertung |
 |---|---|---|
 | [SWIFT Annual Review](https://www.swift.com/about-us/annual-review) | Offizielle Publikation | ⭐⭐⭐⭐⭐ |
-| [SWIFT: History and Governance](https://www.swift.com/about-us/swift-history) | Offizielle Website | ⭐⭐⭐⭐⭐ |
-| [BIS CPMI: SWIFT Oversight Report](https://www.bis.org/cpmi/) | BIS-Aufsichtsbericht | ⭐⭐⭐⭐⭐ |
+| [BIS CPMI: SWIFT Oversight](https://www.bis.org/cpmi/) | BIS-Aufsichtsbericht | ⭐⭐⭐⭐⭐ |
 
 ## Verständnisfragen
 
-1. Was ist SWIFT rechtlich (Genossenschaft, Behörde, Privatunternehmen), und wer besitzt SWIFT?
-2. Erkläre den Unterschied zwischen FIN und InterAct als SWIFT-Dienste.
-3. Warum war der SWIFT-Ausschluss iranischer Banken 2012 so wirksam?
-4. Was ist der Unterschied zwischen SWIFT gpi und regulären SWIFT-Zahlungen?
-5. Beschreiben Sie den CBPR+-Zeitplan und was das Ende der Coexistenz-Phase bedeutet.
+1. Was ist SWIFT rechtlich, und was unterscheidet FIN von InterAct?
+2. Warum hatte der SWIFT-Ausschluss iranischer Banken 2012 so erhebliche wirtschaftliche Wirkung?
+3. Was bedeutet das Ende der CBPR+-Coexistenz-Phase (November 2025) für SWIFT-Banken?
