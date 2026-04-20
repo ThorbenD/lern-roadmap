@@ -2,8 +2,8 @@
 title: "ISO 20022 Grundprinzipien"
 stufe: 2
 kategorie: "Inlandszahlungsverkehr"
-status: "draft"
-letzte_pruefung: "2026-03-20"
+status: "revised"
+letzte_pruefung: "2026-04-19"
 quellen:
   - "ISO 20022 Organization: Introduction to ISO 20022"
   - "SWIFT: ISO 20022 for Dummies (special edition)"
@@ -18,152 +18,75 @@ verwandte_themen:
 
 ## Lernziel
 
-> - Die Entstehung und Architektur des ISO 20022-Standards (UML → Datenmodell → XML) erklären können.
-> - Die wichtigsten ISO 20022 Nachrichtenkategorien (pacs, pain, camt, acmt) und ihre Verwendung kennen.
-> - Die Vorteile von ISO 20022 gegenüber SWIFT MT-Formaten benennen.
-> - Das CBPR+-Programm und den Status der globalen ISO 20022-Migration einordnen.
+> - Drei-Schichten-Architektur von ISO 20022 (Business → UML → XML) erklären.
+> - Nachrichtenkategorien pain, pacs, camt kennen und einordnen.
+> - Vorteile gegenüber SWIFT MT benennen und CBPR+-Migrationsstatus einordnen.
 
 ## Einordnung
 
-ISO 20022 ist der Standard, der den globalen Zahlungsverkehr revolutioniert. Nach Jahrzehnten fragmentierter nationaler Formate und dem veralteten SWIFT MT-Standard ermöglicht ISO 20022 strukturierte, reichhaltige Daten, die maschinell verarbeitet, geclearet und für Compliance-Zwecke genutzt werden können. Das Verständnis der Architektur ist Grundlage für alle modernen Zahlungsverkehrs-IT-Projekte.
+ISO 20022 vereinheitlicht die fragmentierte Welt nationaler Zahlungsformate (DTAUS, CFONB, MT) durch ein gemeinsames Business-Datenmodell. Es ist heute der globale Standard für Zahlungsverkehrs-IT — von SEPA bis SWIFT CBPR+.
 
 ## Inhalt
 
-### Entstehung von ISO 20022
-
-ISO 20022 wurde entwickelt, um die fragmentierte Landschaft von Zahlungsverkehrsstandards zu vereinheitlichen:
-
-**Vor ISO 20022:**
-- Deutschland: DTAUS (Datenträger-Austauschverfahren) für Massenzahlungen
-- Frankreich: CFONB-Format
-- SWIFT: MT-Nachrichten (proprietäres Format, seit den 1970er Jahren)
-- UK: BACS-eigene Formate
-- Resultat: Keine durchgängige automatische Verarbeitung ohne Konvertierung
-
-**ISO 20022 als Lösung:**
-- Entwickelt von ISO TC68 (Financial Services)
-- Erste Version: 2004
-- Grundidee: Ein gemeinsames Business-Datenmodell → verschiedene physische Repräsentationen
-
 ### Drei-Schichten-Architektur
 
-ISO 20022 hat eine klare Schichten-Architektur:
+| Schicht | Inhalt | Beispiel |
+|---|---|---|
+| **Business Layer** | Geschäftsprozesse in natürlicher Sprache | „Zahlung hat Auftraggeber, Empfänger, Betrag" |
+| **Logical Layer** | UML-Klassendiagramme, technology-neutral | `CreditTransfer` mit Attributen Amount, Creditor |
+| **Physical Layer** | Konkrete Repräsentation (heute XML) | pacs.008.001.09 (XSD-Schema) |
 
-**Layer 1 — Business Layer (Geschäftslogik-Schicht):**
-- Beschreibt Geschäftsprozesse und -konzepte in natürlicher Sprache
-- Unabhängig von technischer Implementierung
-- Beispiel: "Eine Zahlung hat einen Auftraggeber, einen Empfänger, einen Betrag und einen Verwendungszweck"
+Vorteil: Wechsel des Physical Layers (XML → JSON) ändert das Datenmodell nicht.
 
-**Layer 2 — Logical Layer (Logisches Datenmodell):**
-- UML-Klassendiagramme beschreiben die Datenstruktur formell
-- Definiert Klassen, Attribute, Beziehungen
-- Technology-neutral
-- Beispiel: `CreditTransfer` hat Attribute `Amount`, `Creditor`, `Debtor`
-
-**Layer 3 — Physical Layer (Physische Repräsentation):**
-- Konkrete technische Implementierung des Datenmodells
-- Aktuell: **XML** (Hauptformat)
-- Weitere mögliche Formate: JSON (in Entwicklung), FIX
-- XSD-Schema definiert die exakte XML-Struktur
-
-**Vorteil dieser Architektur:**
-Wenn das physische Format wechselt (z.B. von XML zu JSON), bleibt das Datenmodell unverändert. Systeme, die das Datenmodell verstehen, können mit unterschiedlichen physischen Formaten umgehen.
-
-### Nachrichtenklassen und Taxonomie
-
-ISO 20022 organisiert Nachrichten in Klassen ("Business Domains"):
-
-**Für Zahlungsverkehr relevante Klassen:**
+### Nachrichtenklassen
 
 | Klasse | Beschreibung | Beispiele |
 |---|---|---|
-| **pain** | Payments Initiation | pain.001 (SCT), pain.008 (SDD) |
-| **pacs** | Payments Clearing and Settlement | pacs.008 (FI-to-FI CT), pacs.009 (Bank-to-Bank) |
-| **camt** | Cash Management | camt.052, camt.053, camt.054, camt.056 |
-| **acmt** | Account Management | acmt.009 (Kontoeröffnung) |
-| **auth** | Authorities (Regulierungsmeldungen) | auth.001 (Zahlungsstatistik) |
-| **reda** | Reference Data | reda.001 (Partei-Registrierung) |
-| **colr** | Collateral | colr.001 (Sicherheiten) |
+| **pain** | Payments Initiation (Kunde → Bank) | pain.001 (SCT), pain.008 (SDD) |
+| **pacs** | Clearing & Settlement (Bank → Bank) | pacs.008 (FI-to-FI CT), pacs.004 (Return) |
+| **camt** | Cash Management (Kontoberichte) | camt.052, camt.053, camt.054, camt.056 |
 
-**Namenskonvention:**
-`[Klasse].[Dreistellige-Nummer].[Versionsnummer]`
+**Namenskonvention:** `pacs.008.001.09` = Klasse pacs, Typ 008, historisch 001, Version 9.
 
-Beispiel: `pacs.008.001.09`
-- pacs = Klasse (Payments Clearing and Settlement)
-- 008 = Nachrichtentyp (FI-to-FI Customer Credit Transfer)
-- 001 = immer 001 (historische Konvention)
-- 09 = Version 9
+### ISO 20022 vs. SWIFT MT
 
-### Vorteile gegenüber SWIFT MT-Format
-
-| Aspekt | SWIFT MT (alt) | ISO 20022 (neu) |
+| Aspekt | SWIFT MT | ISO 20022 |
 |---|---|---|
-| Datenstruktur | Freitext-Felder | Strukturierte, typisierte Felder |
-| Zeichensatz | SWIFT Character Set (eingeschränkt) | UTF-8 (voller Unicode) |
-| Datenmenge | Begrenzt (max. 140 Zeichen Verwendungszweck) | Erweitert (bis zu 9.000 Zeichen Remittance) |
-| Adressformat | Freitext | Strukturiert (Straße, Stadt, Land, PLZ) |
-| Maschinenlesbarkeit | Eingeschränkt (Parsing erforderlich) | Nativ maschinenlesbar |
-| ML/AI-Fähigkeit | Schwierig | Optimal für Machine Learning |
-| LEI-Unterstützung | Kein nativer Support | Dediziertes Feld für Legal Entity Identifier |
-| Compliance-Daten | Eingeschränkt | Vollständige strukturierte Counterpart-Daten |
+| Datenstruktur | Freitext-Felder | Strukturiert, typisiert |
+| Zeichensatz | SWIFT-eingeschränkt | UTF-8 (voller Unicode) |
+| Verwendungszweck | max. 140 Zeichen | bis 9.000 Zeichen |
+| Maschinenlesbarkeit | Parsing erforderlich | Nativ maschinenlesbar |
+| Compliance-Daten | Eingeschränkt | Vollständige Counterpart-Daten |
 
-### CBPR+ — Cross-Border Payments and Reporting Plus
+### CBPR+-Migration (SWIFT)
 
-**CBPR+** ist das SWIFT-Programm zur Migration des grenzüberschreitenden Zahlungsverkehrs von MT-Nachrichten auf ISO 20022 MX-Nachrichten.
+| Meilenstein | Datum |
+|---|---|
+| Coexistenzphase Start (MT + MX parallel) | November 2022 |
+| Ende Coexistenzphase (nur noch MX) | November 2025 |
+| Status | Abgeschlossen |
 
-**Zeitplan:**
-- **November 2022:** Beginn der Coexistenzphase (MT und MX parallel)
-- **November 2025:** Ende der Coexistenzphase → nur noch MX
-- **Stand 2026:** Migration abgeschlossen
-
-**Was bedeutete die Coexistenzphase?**
-In der Coexistenzphase mussten Banken beide Formate unterstützen (senden und empfangen). Nachrichten von MX-Banken mussten bei MT-Banken konvertiert werden und umgekehrt. Dies führte zum "Truncation-Problem" (strukturierte Daten gehen bei MT-Konvertierung verloren).
-
-**CBPR+ Mindestdatenfelder:**
-CBPR+ definiert Mindestdatenfelder, die bei der Migration von MT auf MX zu befüllen sind — um Daten nicht zu verlieren und Interoperabilität sicherzustellen.
-
-### ISO 20022 in verschiedenen Systemen
-
-| System | Umstellung auf ISO 20022 | Status |
-|---|---|---|
-| SEPA (EPC) | Von Anfang an | Aktiv seit 2008 |
-| TARGET2/T2 | März 2023 | Abgeschlossen |
-| CHAPS (UK) | November 2023 | Abgeschlossen |
-| Fedwire (USA) | In Planung | In Vorbereitung |
-| CBPR+ (SWIFT) | November 2022–2025 | Abgeschlossen |
-| CHIPS (USA) | Teilweise | In Bearbeitung |
+**Truncation-Problem:** Bei MT-zu-MX-Konvertierung gehen strukturierte ISO-20022-Daten verloren — ein Kernproblem der Übergangsphase.
 
 ## Ablauf / Prozess
 
 ```mermaid
 graph TD
-    A[Business Process<br/>Geschäftsprozess auf Englisch] --> B[UML-Datenmodell<br/>Klassen, Attribute, Beziehungen]
+    A[Business Process<br/>Geschäftsprozess in natürl. Sprache] --> B[UML-Datenmodell<br/>Klassen + Attribute]
     B --> C[XSD-Schema<br/>XML Schema Definition]
-    C --> D[XML-Nachricht<br/>pain.001, pacs.008 etc.]
-
-    subgraph Verwendung der Nachrichten
-        D --> E[pain.001<br/>Kunde → Bank]
-        D --> F[pacs.008<br/>Bank → Bank via STEP2]
-        D --> G[camt.053<br/>Bank → Kunde Kontoauszug]
-    end
+    C --> D1[pain.001<br/>Kunde → Bank]
+    C --> D2[pacs.008<br/>Bank → Bank via STEP2]
+    C --> D3[camt.053<br/>Bank → Kunde Kontoauszug]
 
     style A fill:#E8F4FD
-    style D fill:#90EE90
+    style C fill:#90EE90
 ```
 
 ## Häufige Missverständnisse
 
-**1. "ISO 20022 ist nur ein XML-Format"**
-ISO 20022 ist ein Standards-Framework mit einem business-level Datenmodell. XML ist die aktuelle physische Repräsentation. Das Datenmodell könnte auch in JSON oder anderen Formaten repräsentiert werden.
+**„ISO 20022 ist nur ein XML-Format."** ISO 20022 ist ein Standards-Framework mit Business-Datenmodell. XML ist die aktuelle physische Repräsentation — JSON wäre ein alternativer Physical Layer bei unverändertem Datenmodell.
 
-**2. "Alle Banken sind seit 2025 vollständig auf ISO 20022 migriert"**
-Die CBPR+ Coexistenzphase endete November 2025, aber vollständige Implementierung ist ein fortlaufender Prozess. Einige Systeme (z.B. US Fedwire) sind noch in der Übergangsphase.
-
-**3. "ISO 20022 und SWIFT MX sind identisch"**
-ISO 20022 ist der globale Standard. SWIFT MX ist die Anwendung von ISO 20022 im SWIFT-Netzwerk (mit SWIFT-spezifischen Ergänzungen wie UETR). Es gibt auch nicht-SWIFT ISO 20022 Implementierungen (z.B. SEPA).
-
-**4. "Mit ISO 20022 sind alle Compliance-Probleme gelöst"**
-ISO 20022 verbessert die Datenqualität erheblich. Aber Compliance bleibt ein Prozess — bessere Daten verbessern Screening und AML-Analysen, ersetzen sie aber nicht.
+**„Mit CBPR+-Migration ist alles global abgeschlossen."** Die Phase endete November 2025, aber z. B. US Fedwire ist noch in der Übergangsphase. Vollständige globale Implementierung ist ein fortlaufender Prozess.
 
 ## Querverweise
 
@@ -176,13 +99,10 @@ ISO 20022 verbessert die Datenqualität erheblich. Aber Compliance bleibt ein Pr
 | Quelle | Typ | Bewertung |
 |---|---|---|
 | [ISO 20022 Website](https://www.iso20022.org) | Offizielle Standard-Website | ⭐⭐⭐⭐⭐ |
-| [SWIFT: CBPR+ Documentation](https://www.swift.com/standards/iso-20022) | SWIFT Migrations-Dokumentation | ⭐⭐⭐⭐⭐ |
-| [BIS CPMI: Nexus: Enabling instant cross-border payments (2021)](https://www.bis.org/cpmi/publ/d193.htm) | BIS Forschungspapier | ⭐⭐⭐⭐ |
+| [SWIFT: CBPR+ Documentation](https://www.swift.com/standards/iso-20022) | SWIFT Dokumentation | ⭐⭐⭐⭐⭐ |
 
 ## Verständnisfragen
 
-1. Erklären Sie die drei Schichten der ISO 20022-Architektur (Business, Logical, Physical Layer).
-2. Was ist der Unterschied zwischen pain-Nachrichten und pacs-Nachrichten, und wann wird jeweils welche verwendet?
-3. Nennen Sie drei konkrete Vorteile von ISO 20022 gegenüber dem SWIFT MT-Format.
-4. Was war die CBPR+ Coexistenzphase und warum war sie notwendig?
-5. Warum entsteht ein "Truncation-Problem", wenn MX-Daten in MT-Nachrichten konvertiert werden müssen?
+1. Erklären Sie die drei Schichten der ISO 20022-Architektur und warum diese Trennung vorteilhaft ist.
+2. Was ist der Unterschied zwischen pain- und pacs-Nachrichten?
+3. Was war das Truncation-Problem in der CBPR+-Coexistenzphase, und wie entsteht es?
