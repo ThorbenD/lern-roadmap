@@ -2,8 +2,8 @@
 title: "TARGET2 / T2 — Vertieft"
 stufe: 3
 kategorie: "Europäischer Zahlungsverkehr"
-status: "draft"
-letzte_pruefung: "2026-03-20"
+status: "revised"
+letzte_pruefung: "2026-04-19"
 quellen:
   - "EZB: T2 User Detailed Functional Specifications (2023)"
   - "EZB: TARGET2 Annual Report"
@@ -18,149 +18,88 @@ verwandte_themen:
 
 ## Lernziel
 
-> - Die Entstehungsgeschichte von TARGET → TARGET2 → T2 und die technische Architektur erläutern.
-> - Teilnehmertypen (Direct, Indirect, Addressable BIC) und ihre Unterschiede kennen.
-> - Das Intraday-Liquiditäts-Management in T2 mit Innertageskrediten erklären.
-> - Die TARGET2-Konsolidierung (März 2023) und ihre Neuerungen verstehen.
+> - Entwicklung TARGET → TARGET2 → T2 und T2-Architektur (CLM, PM, TIPS, T2S) erläutern.
+> - Teilnehmertypen (Direct, Indirect, Addressable BIC) unterscheiden.
+> - Intraday-Kredit und Öffnungszeiten kennen.
 
 ## Einordnung
 
-TARGET2 (seit März 2023: T2) ist das Herzstück des europäischen Zahlungsverkehrssystems. Als RTGS-System für Euro-Großbetragszahlungen ist es systemkritisch für den Euroraum. Seine Entstehung, Architektur und Funktionsweise zu kennen, ist Voraussetzung für das Verständnis der europäischen Zahlungsinfrastruktur.
+T2 (seit März 2023, früher TARGET2) ist das RTGS-System des Eurosystems für Euro-Großbetragszahlungen und der Kern der europäischen Zahlungsinfrastruktur. Als Single Shared Platform technisch zentral betrieben, löst es das frühere dezentrale TARGET ab.
 
 ## Inhalt
 
-### Historische Entwicklung
+### Entwicklungslinie
 
-**TARGET (1999):**
-TARGET (Trans-European Automated Real-time Gross settlement Express Transfer) startete am 1. Januar 1999 — dem Tag der Euro-Einführung. Es war ein dezentrales System: Jede nationale Zentralbank betrieb ihr eigenes RTGS-System; diese wurden durch Interlinking-Verbindungen verbunden. Nachteil: Unterschiedliche Plattformen, inkonsistente Dienste, hohe Betriebskosten.
+| System | Jahr | Innovation |
+|---|---|---|
+| TARGET | 1999 | Dezentral: NZBs mit Interlinking |
+| TARGET2 | 2007 | Single Shared Platform (SSP, Banca d'Italia + Banque de France) |
+| T2 | März 2023 | Konsolidierung T2/T2S/TIPS + natives ISO 20022 |
 
-**TARGET2 (2007):**
-TARGET2 löste TARGET ab. Die zentrale Innovation: Eine **Single Shared Platform (SSP)**, die gemeinsam von der Banca d'Italia und der Banque de France betrieben wurde. Alle nationalen Zentralbanken migrierten auf diese Plattform. Vorteile: Einheitliche Dienste, vereinfachte Teilnahme, zentrale Liquiditätsverwaltung.
+### T2-Architektur (seit März 2023)
 
-**T2 (März 2023):**
-Die Konsolidierung von TARGET2 + T2S + TIPS auf einer neuen technischen Plattform. Gleichzeitig wurde ISO 20022 als natives Nachrichtenformat eingeführt (ersetzt SWIFT MT).
-
-### T2-Architektur
-
-**Komponenten von T2 (seit März 2023):**
-
-**CLM (Central Liquidity Management):**
-- Zentrales Liquiditätsmanagement-Modul
-- Führt die Hauptkonten (MCA = Main Cash Account) jeder Bank
-- Verbindet PM, TIPS und T2S im Liquiditätsfluss
-- Verwaltet Innertageskredite (Intraday Credit)
-
-**PM (Payments Module):**
-- Zahlungsverarbeitungsmodul für Großbetragszahlungen
-- Nachfolger des alten TARGET2-Kernmoduls
-- Führt PM-Accounts (Payment Module Accounts) für Direktteilnehmer
-
-**T2S (TARGET2-Securities):**
-- Wertpapierabwicklungsplattform (seit 2015, integriert in T2)
-
-**TIPS (TARGET Instant Payment Settlement):**
-- Instant-Payment-Settlement (seit 2018, integriert in T2)
+- **CLM (Central Liquidity Management):** Zentrales Liquiditätsmanagement, Innertageskredite
+- **PM (Payments Module):** RTGS-Großbetragszahlungen, PM-Accounts der Direktteilnehmer
+- **TIPS:** Instant-Payment-Settlement 24/7 (integriert)
+- **T2S:** Wertpapierabwicklung (integriert)
 
 ### Teilnehmertypen
 
-**Direct Participant:**
-- Hält PM-Account direkt bei einer nationalen Zentralbank
-- Kann Zahlungen direkt initiieren und empfangen
-- Muss alle technischen und regulatorischen Anforderungen erfüllen (ISO 20022, BIC, SWIFT-Verbindung)
-- Ca. 40 direkte Teilnehmer in Deutschland (Deutsche Bank, Commerzbank, Landesbanken etc.)
+| Typ | PM-Account | Zahlungen initiieren |
+|---|---|---|
+| **Direct Participant** | Ja, direkt bei NZB | Ja, direkt |
+| **Indirect Participant** | Nein (über Sponsor) | Über Sponsor |
+| **Addressable BIC** | Nein | Nein (nur empfangen) |
 
-**Indirect Participant:**
-- Nutzt einen Direct Participant als "Sponsor" für T2-Zahlungen
-- Kann keine Zahlungen direkt initiieren — läuft immer über den Direct Participant
-- Technisch weniger aufwendig, aber Abhängigkeit vom Sponsor
-- Ca. 90% aller deutschen Banken sind indirekte Teilnehmer
+Ca. 90 % aller deutschen Banken sind indirekte Teilnehmer.
 
-**Addressable BIC:**
-- Eine Bank mit BIC, die über einen Direct Participant erreichbar ist
-- Kann Zahlungen empfangen (an ihre BIC), aber keine Zahlungen selbst initiieren
-- Im T2-System nicht formal registriert — nur im SWIFT-Netzwerk erreichbar
+### Intraday-Kredit (Innertagskredit)
 
-### Intraday-Liquidität und Innertageskredite
-
-**Intraday Credit (Innertagskredit):**
-Die EZB stellt Direktteilnehmern kostenfreie Innertageskredite bereit, wenn nicht genug Eigenkapital auf dem PM-Account ist:
-
-1. Bank hinterlegt Sicherheiten (Collateral) beim ESCB (Staatanleihen, Pfandbriefe etc.)
-2. Bundesbank (als NZB) gewährt Credit-Line in Höhe der bewerteten Sicherheiten (abzüglich Haircuts)
-3. Bank kann Zahlungen ausführen, auch wenn PM-Account nicht vollständig gedeckt ist
-4. Bis Tagesende muss der Intraday-Kredit durch eingehende Zahlungen oder explizite Repayment gedeckt sein
-
-**Konsequenz bei Nicht-Rückzahlung:**
-Nicht zurückgezahlte Innertageskredite werden in **Marginal Lending Facility (MLF)** umgewandelt — ein Übernacht-Repo-Kredit zu höherem Zins (EZB-Leitzins + Aufschlag, typisch +0,25%).
-
-### Algorithmen 1–6 (vereinfacht)
-
-TARGET2 nutzt sechs Algorithmen zur Zahlungsoptimierung in der Warteschlange:
-
-| Algorithmus | Beschreibung |
-|---|---|
-| Algo 1 | FIFO-Verarbeitung (Standardmodus) |
-| Algo 2 | Bilateral Offsetting: A wartet auf B, B auf A → gleichzeitige Ausführung |
-| Algo 3 | Partial Settlement: Teilweise Ausführung wenn nicht voll gedeckt |
-| Algo 4 | Multilateral Offsetting: Mehrere Banken gleichzeitig |
-| Algo 5 | Erweitertes multilaterales Offsetting |
-| Algo 6 | Gridlock Resolution: Auflösung zirkulärer Abhängigkeiten |
-
-### Mindestreserve-Konten
-
-Kreditinstitute müssen Mindestreserven bei ihrer nationalen Zentralbank halten (EZB-Satz: aktuell 1% relevanter Verbindlichkeiten, unverzinst). Diese werden auf separaten Reservekonten (Reserve Maintenance Accounts) geführt, die mit dem PM-Account verknüpft sind.
+Banken können nicht alle Tagesausgaben vorab finanzieren. Die EZB gewährt **kostenfreie** Innertageskredite:
+1. Bank hinterlegt ESCB-Sicherheiten (Staatsanleihen, Pfandbriefe) beim CLM
+2. Credit Line bis zur Höhe der bewerteten Sicherheiten
+3. Bis **19:00 Uhr** obligatorische Rückzahlung
+4. Nicht zurückgezahlte Beträge → **Marginal Lending Facility (MLF)** zu höherem Zins
 
 ### Öffnungszeiten T2
 
-T2 öffnet täglich (außer TARGET2-Feiertagen):
-- **00:00 Uhr:** Overnight Batch-Verarbeitung beginnt
-- **06:45 Uhr:** Start Tagesbetrieb
-- **18:00 Uhr:** Buchungsschluss für Kundenzahlungen
-- **18:45 Uhr:** Buchungsschluss für Interbank-Zahlungen
-- **19:00 Uhr:** Tagesabschluss, Intraday-Kredit-Rückzahlung obligatorisch
-- **19:30 Uhr:** Nachverarbeitung beginnt
+| Zeit | Ereignis |
+|---|---|
+| 06:45 | Start Tagesbetrieb |
+| 18:00 | Buchungsschluss Kundenzahlungen |
+| 18:45 | Buchungsschluss Interbank-Zahlungen |
+| 19:00 | Tagesabschluss, Intraday-Kredit Rückzahlung |
 
-**TARGET2-Feiertage:** Nur Weihnachten (25./26. Dezember) und Neujahr (1. Januar) geschlossen — kein Ostern, keine nationalen Feiertage.
+T2-Feiertage: nur 25./26. Dezember und 1. Januar.
 
 ## Ablauf / Prozess
 
 ```mermaid
 sequenceDiagram
-    participant BA as Deutsche Bank (Direct Participant)
-    participant CLM as CLM (Liquiditätsmanagement)
-    participant PM as PM (Payments Module)
-    participant BB as Commerzbank (Direct Participant)
+    participant BA as Deutsche Bank (Direct)
+    participant CLM as CLM (Liquidität)
+    participant PM as PM (Zahlung)
+    participant BB as Commerzbank (Direct)
 
-    Note over BA: Eingehende Zahlungsanweisung
+    BA->>PM: pacs.009 Zahlungsauftrag
+    Note over PM: PM-Account gedeckt?
 
-    BA->>PM: Zahlungsauftrag (ISO 20022 pacs.009)
-    Note over PM: Prüfung:<br/>Deckung auf PM-Account?<br/>Ja → sofort<br/>Nein → Queue
-
-    alt PM-Account gedeckt
-        PM->>PM: Belastung DB-Account<br/>Gutschrift CB-Account
-        PM->>BB: Benachrichtigung (pacs.002)
-        Note over PM: FINAL und UNWIDERRUFLICH
-    else Intraday-Kredit benötigt
-        PM->>CLM: Anfrage Intraday-Kredit
+    alt Gedeckt
+        PM->>PM: Belastung DB / Gutschrift CB
+        PM->>BB: Bestätigung (FINAL)
+    else Intraday-Kredit nötig
+        PM->>CLM: Kreditanfrage
         CLM->>PM: Kredit gewährt (Collateral vorhanden)
         PM->>PM: Settlement mit Kredit
-        Note over CLM: Kredit bis 19:00 Uhr<br/>zurückzuzahlen
+        Note over CLM: Rückzahlung bis 19:00 Uhr
     end
 ```
 
 ## Häufige Missverständnisse
 
-**1. "TARGET2 und T2 sind verschiedene Systeme"**
-T2 ist das neue (März 2023) System, das TARGET2 ersetzt und erweitert. In der Fachwelt werden beide Namen synonym verwendet. Die Kernfunktionalität (RTGS für Euro-Großbeträge) ist erhalten.
+**„TARGET2 und T2 sind verschiedene Systeme."** T2 ist das neue System (März 2023), das TARGET2 ersetzt. In der Fachwelt werden beide Namen synonym verwendet.
 
-**2. "Alle Banken sind direkte T2-Teilnehmer"**
-Ca. 90% aller deutschen Banken sind indirekte Teilnehmer — sie nutzen einen Direct Participant als Sponsor. Direkte Teilnahme ist technisch und regulatorisch aufwendig.
-
-**3. "T2 ist immer geöffnet"**
-T2 hat definierte Öffnungszeiten (6:45–19:00 Uhr). SCT Inst. über TIPS funktioniert 24/7, aber RTGS-Zahlungen über PM nur während der Öffnungszeiten.
-
-**4. "Intraday-Kredite sind riskant für die Zentralbank"**
-Intraday-Kredite in T2 sind vollständig besichert (ESCB-Sicherheitenrahmen). Das Ausfallrisiko für die Bundesbank ist minimal.
+**„T2 ist immer geöffnet."** T2-PM hat definierte Öffnungszeiten (6:45–19:00 Uhr). TIPS hingegen ist 24/7 offen.
 
 ## Querverweise
 
@@ -172,14 +111,11 @@ Intraday-Kredite in T2 sind vollständig besichert (ESCB-Sicherheitenrahmen). Da
 
 | Quelle | Typ | Bewertung |
 |---|---|---|
-| [EZB: T2 UDFS (User Detailed Functional Specifications)](https://www.ecb.europa.eu/paym/target/t2/html/index.en.html) | Technische Dokumentation | ⭐⭐⭐⭐⭐ |
-| [EZB: TARGET Annual Report](https://www.ecb.europa.eu/paym/target/html/index.en.html) | Statistik/Jahresbericht | ⭐⭐⭐⭐⭐ |
+| [EZB: T2 UDFS](https://www.ecb.europa.eu/paym/target/t2/html/index.en.html) | Technische Dokumentation | ⭐⭐⭐⭐⭐ |
 | [Bundesbank: TARGET2 / T2](https://www.bundesbank.de/de/aufgaben/zahlungsverkehr/target2) | Bundesbank-Information | ⭐⭐⭐⭐⭐ |
 
 ## Verständnisfragen
 
 1. Was änderte sich bei der Migration von TARGET2 auf T2 im März 2023?
 2. Was ist der Unterschied zwischen einem Direct Participant und einem Indirect Participant in T2?
-3. Erklären Sie, wie Intraday-Kredite in T2 funktionieren und was passiert, wenn sie nicht zurückgezahlt werden.
-4. Was ist die SSP (Single Shared Platform) und von welchen Zentralbanken wird sie betrieben?
-5. Welche Öffnungszeiten hat T2 und warum ist das für Banken operativ relevant?
+3. Erklären Sie, wie Intraday-Kredite funktionieren und was passiert, wenn sie nicht bis 19:00 Uhr zurückgezahlt werden.

@@ -2,8 +2,8 @@
 title: "Rolle von EZB und EBA im Zahlungsverkehr"
 stufe: 3
 kategorie: "Europäischer Zahlungsverkehr"
-status: "draft"
-letzte_pruefung: "2026-03-20"
+status: "revised"
+letzte_pruefung: "2026-04-19"
 quellen:
   - "EZB: Oversight Framework für Zahlungssysteme"
   - "EBA: Regulatory role in payment services"
@@ -18,104 +18,68 @@ verwandte_themen:
 
 ## Lernziel
 
-> - Die Doppelrolle der EZB als Betreiberin und Aufseherin von Zahlungsinfrastrukturen präzise erläutern.
+> - Doppelrolle der EZB (Betreiberin + Aufseherin) präzise erläutern.
 > - EBA (EU-Behörde) klar von EBA Clearing (privatrechtlich) abgrenzen.
-> - Den CPSS/IOSCO-Rahmen (PFMIs) für die Überwachung von Finanzmarktinfrastrukturen kennen.
-> - Das Zusammenspiel EZB – EBA – BaFin bei der PSD2-Regulierung und -Umsetzung verstehen.
+> - Zusammenspiel EZB – EBA – BaFin bei PSD2 erklären.
 
 ## Einordnung
 
-Die Abgrenzung zwischen EZB, EBA und EBA Clearing führt in der Praxis zu erheblicher Verwirrung. Dieses Dokument klärt die jeweiligen Rollen, Kompetenzen und das Zusammenspiel der verschiedenen Institutionen im europäischen Zahlungsverkehr.
+Die Verwechslung von EZB, EBA und EBA Clearing ist in der Praxis häufig. Dieses Dokument klärt die Rollen, Kompetenzen und das Zusammenspiel der Institutionen.
 
 ## Inhalt
 
-### EZB — Doppelrolle im Zahlungsverkehr
+### Institutionenüberblick
 
-**1. Betreiberin von Zahlungsinfrastrukturen:**
-Die EZB betreibt im Rahmen des Eurosystems kritische Zahlungsinfrastruktur:
-- **T2 (ehemals TARGET2):** RTGS für Euro-Großbetragszahlungen
-- **TIPS:** Instant-Payment-Settlement 24/7
-- **T2S:** Wertpapierabwicklung
-- **ECMS:** Collateral Management
+```mermaid
+graph TD
+    EZB[EZB / Eurosystem<br/>Zentralbank] --> B1[Betreibt T2, TIPS, T2S]
+    EZB --> B2[Beaufsichtigt EURO1, STEP2, MasterCard<br/>Eurosystem Oversight Framework]
 
-**2. Aufseherin über Zahlungssysteme (Oversight):**
-Die EZB beaufsichtigt systemrelevante Zahlungssysteme nach dem Eurosystem Oversight Framework:
-- **Direkte Aufsicht:** EURO1 (EBA Clearing), STEP2, CORE (Frankreich), MasterCard
+    EBA[EBA — European Banking Authority<br/>EU-Regulierungsbehörde, Paris] --> C1[Entwickelt RTS für PSD2<br/>z.B. SCA-RTS EU 2018/389]
+    EBA --> C2[Führt EU-Register Zahlungslizenzen<br/>Q&A zu PSD2]
+
+    EBA_CL[EBA Clearing S.A.S.<br/>Privatunternehmen der Banken] --> D1[Betreibt STEP2, EURO1, RT1]
+
+    BaFin[BaFin<br/>Deutsche NCA] --> E1[Erteilt Zahlungslizenzen ZAG<br/>Beaufsichtigt deutsche Institute]
+```
+
+### EZB — Doppelrolle
+
+**1. Betreiberin:** T2 (RTGS), TIPS (Instant), T2S (Wertpapiere), ECMS (Collateral)
+
+**2. Aufseherin (Oversight):**
+- **Direkte Aufsicht:** EURO1, STEP2, CORE (FR), MasterCard
 - **Kooperative Aufsicht:** Visa, SWIFT (gemeinsam mit G10-Zentralbanken)
-- **Selbstaufsicht:** T2, TIPS, T2S (EZB beaufsichtigt die von ihr selbst betriebenen Systeme)
+- **Selbstaufsicht:** T2, TIPS, T2S (konzeptionelles Spannungsfeld)
 
-**Rechtliche Grundlage des Oversight:**
-- AEUV Art. 127(2): "Förderung des reibungslosen Funktionierens der Zahlungssysteme"
-- EZB-Leitlinie EZB/2022/8: TARGET-Leitlinie
-- Eurosystem Oversight Framework for Payment Instruments, Schemes and Arrangements (PISA)
+Rechtsgrundlage: AEUV Art. 127(2), Eurosystem PISA Framework, BIS PFMIs (24 Prinzipien).
 
-**CPSS/IOSCO Prinzipien (PFMIs):**
-Die BIS PFMIs (Principles for Financial Market Infrastructures, 2012) sind der internationale Standard für das Oversight. 24 Prinzipien decken ab: Governance, Credit Risk, Liquidity Risk, Settlement Finality, Default Management, etc. Die EZB wendet diese Prinzipien auf alle beaufsichtigten Systeme an.
+### EBA vs. EBA Clearing
 
-### EBA — European Banking Authority
+| Merkmal | EBA (European Banking Authority) | EBA Clearing S.A.S. |
+|---|---|---|
+| Art | EU-Regulierungsbehörde | Privatrechtlich |
+| Sitz | Paris | Paris |
+| Eigentümer | EU | ~50 europäische Großbanken |
+| Funktion | Macht Regeln (RTS, Guidelines) | Verarbeitet Zahlungen |
+| Zahlungssysteme | Keine | STEP2, EURO1, RT1 |
 
-**Was ist die EBA?**
-Die **European Banking Authority** ist eine EU-Aufsichtsbehörde mit Sitz in Paris, gegründet durch EU-Verordnung 1093/2010. Sie gehört zum Europäischen Finanzaufsichtssystem (ESFS) zusammen mit ESMA (Wertpapiere) und EIOPA (Versicherungen).
-
-**Aufgaben der EBA im Zahlungsverkehr:**
-- **Regulatory Technical Standards (RTS):** Entwicklung bindender technischer Standards für PSD2 (z.B. SCA-RTS EU 2018/389)
-- **Guidelines:** Nicht-bindende, aber "comply or explain"-Leitlinien (z.B. zur AML in Zahlungsdienstleistungen)
-- **Q&A:** Interpretation von PSD2-Anforderungen
-- **Register:** Führung des EBA-Registers zugelassener Zahlungs- und E-Geld-Institute in der EU
-- **SREP für grenzüberschreitend tätige Institute:** EBA koordiniert SREP-Prozesse
-
-**Was die EBA NICHT macht:**
-- Betreibt keine Zahlungssysteme
-- Beaufsichtigt keine einzelnen Zahlungsinstitute direkt (das machen die NCA = National Competent Authorities wie BaFin)
-- Erteilt keine Zahlungslizenzen (das macht die BaFin)
-
-### EBA Clearing — NICHT die EBA
-
-**EBA CLEARING S.A.S.** ist eine **private Clearinggesellschaft** im Eigentum europäischer Banken:
-- Betreibt STEP2, EURO1, RT1
-- Keine Regulierungsfunktion
-- Keine Verbindung zur EU-Behörde EBA
-- Der Name entstand historisch aus dem "Euro Banking Association" (Gründerorganisation)
-
-**Merkhilfe:**
-- **EBA** = EU-Regulierungsbehörde (European Banking Authority) — macht Regeln
-- **EBA Clearing** = Privatunternehmen — verarbeitet Zahlungen
+Der Name „EBA Clearing" stammt historisch von der Gründerorganisation „Euro Banking Association".
 
 ### Zusammenspiel bei PSD2
 
-**Gesetzgebungsprozess PSD2:**
-1. EU-Kommission: Entwurf der PSD2-Richtlinie
-2. EU-Parlament + Rat: Verabschiedung
-3. EBA: Entwicklung der RTS (z.B. SCA-RTS)
-4. EU-Kommission: Formelle Verabschiedung der RTS als EU-Verordnung
-5. Mitgliedsstaaten: Umsetzung PSD2 in nationales Recht (Deutschland: ZAG)
-6. Nationale Aufsicht (BaFin): Lizenzierung und Aufsicht nationaler Institute
-
-**BaFin im Kontext:**
-- BaFin ist die deutsche NCA (National Competent Authority) für PSD2
-- Erteilt Zahlungslizenzen nach ZAG (Umsetzung PSD2)
-- Beaufsichtigt laufend Zahlungsinstitute in Deutschland
-- Beteiligt sich an EBA-Verfahren (Q&A, Guideline-Entwicklung)
-
-### Joint Committee und Koordination
-
-Die drei EU-Finanzaufsichtsbehörden (EBA, ESMA, EIOPA) koordinieren sich im **Joint Committee**:
-- Gemeinsame Themen: Fintech-Regulierung, Cyber-Risiken, AML
-- Austausch zu sektorübergreifenden Zahlungsverkehrsthemen
+1. EU-Kommission → Entwurf PSD2
+2. EU-Parlament + Rat → Verabschiedung
+3. **EBA** → entwickelt bindende RTS (SCA, API-Standards)
+4. EU-Kommission → formelle Verabschiedung der RTS
+5. Mitgliedsstaaten → Umsetzung (Deutschland: ZAG)
+6. **BaFin** → Lizenzierung und laufende Aufsicht nationaler Institute
 
 ## Häufige Missverständnisse
 
-**1. "Die EBA beaufsichtigt TARGET2"**
-TARGET2/T2 wird von der EZB betrieben und von der EZB selbst im Rahmen des Eurosystem Oversight beaufsichtigt. Die EBA hat keine Aufsichtsfunktion über T2.
+**„Die EBA beaufsichtigt TARGET2."** T2/TARGET2 wird von der EZB betrieben und selbst beaufsichtigt. Die EBA hat keine Aufsichtsfunktion über T2.
 
-**2. "EBA Clearing ist eine EU-Behörde"**
-EBA Clearing ist ein Privatunternehmen. Der ähnliche Name ist historisch bedingt.
-
-**3. "Die EBA erlässt PSD2-Lizenzen"**
-Die EBA führt nur ein Register aller national erteilten Lizenzen. Die Lizenzerteilung liegt bei den nationalen Behörden (BaFin für Deutschland).
-
-**4. "Die EZB beaufsichtigt alle Banken in der EU"**
-Im Rahmen des SSM (Single Supervisory Mechanism) beaufsichtigt die EZB direkt nur die "bedeutenden" Kreditinstitute (ca. 115 Banken in der Euro-Zone). Kleinere Banken werden von nationalen Behörden (BaFin) beaufsichtigt.
+**„Die EBA erlässt Zahlungslizenzen."** Die EBA führt nur ein Register aller national erteilten Lizenzen. Die Lizenzerteilung liegt bei den nationalen Behörden — in Deutschland bei der BaFin.
 
 ## Querverweise
 
@@ -128,13 +92,10 @@ Im Rahmen des SSM (Single Supervisory Mechanism) beaufsichtigt die EZB direkt nu
 | Quelle | Typ | Bewertung |
 |---|---|---|
 | [EZB: Eurosystem Oversight Framework](https://www.ecb.europa.eu/paym/pol/oversight/html/index.en.html) | EZB-Dokumentation | ⭐⭐⭐⭐⭐ |
-| [EBA: About the EBA](https://www.eba.europa.eu/about-us) | EBA-Website | ⭐⭐⭐⭐⭐ |
 | [BIS PFMIs](https://www.bis.org/cpmi/publ/d101a.htm) | Internationaler Standard | ⭐⭐⭐⭐⭐ |
 
 ## Verständnisfragen
 
-1. Erklären Sie die Doppelrolle der EZB als Betreiberin und Aufseherin — und das konzeptionelle Spannungsfeld dabei.
+1. Erklären Sie die Doppelrolle der EZB als Betreiberin und Aufseherin — welches konzeptionelle Spannungsfeld entsteht?
 2. Was ist der Unterschied zwischen EBA (European Banking Authority) und EBA Clearing?
 3. Welche Rolle spielt die EBA bei der PSD2-Regulierung, und was macht die BaFin?
-4. Was sind die BIS PFMIs, und wie werden sie bei der Aufsicht über europäische Zahlungssysteme angewendet?
-5. Wer erteilt in Deutschland eine Zahlungsinstitut-Lizenz nach ZAG?
