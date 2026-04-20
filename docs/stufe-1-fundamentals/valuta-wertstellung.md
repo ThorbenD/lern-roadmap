@@ -3,7 +3,7 @@ title: "Valuta und Wertstellung"
 stufe: 1
 kategorie: "Grundlagen Geldwesen"
 status: "draft"
-letzte_pruefung: "2026-03-20"
+letzte_pruefung: "2026-04-19"
 quellen:
   - "PSD2 Art. 83 (EU 2015/2366): Wertstellung und Verfügbarkeit"
   - "ZAG § 67: Ausführungsfrist"
@@ -19,136 +19,77 @@ verwandte_themen:
 ## Lernziel
 
 > - Buchungstag, Wertstellung (Valuta) und Verfügbarkeit als drei unterschiedliche Konzepte definieren.
-> - Die PSD2-Anforderungen zur Wertstellung von Zahlungsgutschriften erläutern.
-> - Die historische Praxis des Float-Missbrauchs durch Banken beschreiben und die Regulierungsreaktion einordnen.
-> - Die SEPA-Ausführungsfristen kennen und anwenden können.
+> - PSD2-Anforderungen zur Wertstellung und SEPA-Ausführungsfristen anwenden.
+> - Den historischen Float-Missbrauch und die Regulierungsreaktion einordnen.
 
 ## Einordnung
 
-Die Begriffe Buchungstag, Wertstellung und Valuta werden im Alltag — auch von Bankern — oft undifferenziert verwendet. Dabei sind sie drei unterschiedliche Konzepte mit je eigenen rechtlichen Anforderungen. PSD2 hat die Bankenpraxis beim Float-Management weitgehend beendet.
+Buchungstag, Wertstellung und Valuta werden im Alltag oft undifferenziert verwendet — dabei sind es drei Konzepte mit je eigenen rechtlichen Anforderungen. PSD2 hat den Float-Missbrauch durch Banken weitgehend beendet.
 
 ## Inhalt
 
-### Buchungstag (Posting Date / Booking Date)
+### Drei Konzepte im Überblick
 
-Der **Buchungstag** ist das Datum, an dem eine Zahlung in den Büchern der Bank **erfasst** wird. Er erscheint im Kontoauszug als Buchungsdatum.
+| Begriff | Definition | Relevanz |
+|---|---|---|
+| **Buchungstag** | Tag der buchhalterischen Erfassung | Kontoauszug-Datum, noch keine Zinswirkung |
+| **Wertstellung (Valuta)** | Datum für Zinsberechnung | Verzinsung von Guthaben/Schulden |
+| **Verfügbarkeit** | Ab wann der Betrag für neue Zahlungen nutzbar ist | Praktische Nutzbarkeit |
 
-**Charakteristika:**
-- Rein buchhalterisches Datum
-- Sagt noch nichts über Zinswirkung oder Verfügbarkeit
-- Wird vom Kontoauszug angezeigt
-- Kann von Verfügbarkeit und Wertstellung abweichen (historisch; heute stark eingeschränkt)
+### Float — historische Praxis (vor PSD2)
 
-**Praxisbeispiel:**
-Eine Überweisung geht um 23:45 Uhr am Montag bei der Bank ein. Die Bank kann diese erst am Dienstagmorgen buchen → **Buchungstag = Dienstag**, obwohl die Zahlung technisch Montag ankam.
+Banken nutzten die Differenz zwischen Buchungs- und Wertstellungsdatum:
+- Eingehende Überweisung: Buchung Dienstag, Wertstellung Donnerstag → Bank verdient 2 Tage Zinsen
+- Ausgehende Überweisung: Wertstellung bereits Montag, Buchung erst Dienstag → doppelte Zinsbelastung des Kunden
 
-### Wertstellung (Value Date / Valuta)
+### PSD2-Anforderung (Art. 83)
 
-Die **Wertstellung** ist das Datum, ab dem:
-- **Gutschriften verzinst** werden (bei verzinslichen Konten/Sparkonten)
-- Der Saldo für **Zinsberechnungen** verwendet wird
-- Historisch: Zeitpunkt der Verfügbarkeit wurde damit gesteuert
+*„Der Wertstellungstag einer Gutschrift ist spätestens der Geschäftstag, an dem der Betrag dem Konto des Zahlungsdienstleisters des Empfängers gutgeschrieben wurde."*
 
-**Unterschied Buchungstag vs. Wertstellung:**
-Ein Betrag kann am Montag gebucht, aber erst ab Mittwoch wertgestellt sein → zwei Tage "Float" für die Bank.
-
-**Historische Bankpraxis (vor PSD2):**
-Banken nutzten die Differenz zwischen Buchungs- und Wertstellungsdatum strategisch:
-- Eingehende Überweisung: Buchung am Dienstag, Wertstellung erst Donnerstag → Bank verdient 2 Tage Zinsen
-- Ausgehende Überweisung: Wertstellung bereits Montag, obwohl Buchung erst Dienstag → Doppelte Belastung des Kunden
-
-Diese Praxis war rechtlich zulässig, ökonomisch aber eine versteckte Gebühr.
-
-### Verfügbarkeit (Availability)
-
-Die **Verfügbarkeit** ist der Zeitpunkt, ab dem ein gutgeschriebener Betrag tatsächlich **für neue Zahlungen verfügbar** ist (Überweisungen, Abhebungen, Kartenzahlungen).
-
-**Drei mögliche Szenarien:**
-1. **Buchungstag = Wertstellung = Verfügbarkeit** (der heutige Normalfall nach PSD2)
-2. **Buchungstag ≠ Wertstellung** (Float, historisch; heute regulatorisch eingeschränkt)
-3. **Buchungstag = Wertstellung, aber Verfügbarkeit später** (z.B. bei Scheck-Clearing oder Fremdwährungseinzahlungen)
-
-### PSD2-Anforderungen zur Wertstellung
-
-**Artikel 83 PSD2 (EU 2015/2366):**
-
-"Der Wertstellungstag einer dem Zahlungskonto des Zahlungsempfängers gutgeschriebenen Zahlung **ist spätestens der Geschäftstag**, an dem der Betrag dem Konto des Zahlungsdienstleisters des Zahlungsempfängers gutgeschrieben wurde."
-
-**Konsequenz:**
-- Banken dürfen Gutschriften **nicht mehr auf Folgetage zurückdatieren** in Bezug auf Wertstellung
-- Wenn die Commerzbank Geld erhält, muss das Konto des Empfängers **noch am gleichen Tag** wertgestellt werden
-
-**Ausnahmen:**
-- Fremdwährungszahlungen außerhalb des SEPA-Raums (PSD2 gilt nicht für alle Währungen)
-- Schecks (separate Regelung)
-- Technische Ausnahmen für T+0-Gutschriften nach Buchungsschluss
-
-**Für Belastungen (Ausgangsüberweisungen):**
-PSD2 schreibt vor, dass die Wertstellung einer Belastung nicht früher sein darf als der tatsächliche Buchungstag.
+→ Banken dürfen Gutschriften nicht mehr auf Folgetage zurückdatieren.
 
 ### SEPA-Ausführungsfristen
 
-**Definition Ausführungsfrist:** Die Zeit zwischen Auftragsannahme durch die Auftraggeber-Bank und Verfügbarkeit des Betrags beim Zahlungsempfänger.
+| Instrument | Frist | Besonderheit |
+|---|---|---|
+| SCT (SEPA Credit Transfer) | max. **D+1** Bankarbeitstag | D = Tag der Auftragsannahme |
+| SCT Inst. (Instant) | max. **10 Sekunden** | 24/7/365 |
+| SDD Core (first/one-off) | Präsentation **D−5** | 5 Bankarbeitstage vor Fälligkeit |
+| SDD Core (recurrent) | Präsentation **D−2** | 2 Bankarbeitstage vor Fälligkeit |
 
-**SCT (SEPA Credit Transfer):**
-- Auftragsannahme bis Wertstellung beim Empfänger: **max. 1 Bankarbeitstag (D+1)**
-- "D" = Tag der Auftragsannahme (i.d.R. bis Buchungsschluss)
-- Samstag, Sonntag und Feiertage sind keine Bankarbeitstage
+## Ablauf / Prozess
 
-**SCT Inst. (SEPA Instant Credit Transfer):**
-- Auftragsannahme bis Wertstellung beim Empfänger: **max. 10 Sekunden**
-- 24 Stunden, 7 Tage, 365 Tage
+```mermaid
+gantt
+    title Buchungstag → Wertstellung → Verfügbarkeit (SCT-Überweisung)
+    dateFormat  YYYY-MM-DD
+    axisFormat  %a
 
-**SDD (SEPA Direct Debit) — Einreichefristen:**
-- SDD Core (first/one-off): **D-5** (5 Bankarbeitstage vor Fälligkeit)
-- SDD Core (recurrent): **D-2** (2 Bankarbeitstage vor Fälligkeit)
-- SDD B2B: **D-1** (1 Bankarbeitstag vor Fälligkeit)
+    section Sender
+    Auftragsannahme (Montag D)     :milestone, m1, 2026-04-20, 0d
+    Buchungstag Sender             :active, 2026-04-20, 1d
 
-**Praxisbeispiel Ausführungsfrist:**
-Kunde gibt Überweisung am Montag, 12:00 Uhr, ab. Buchungsschluss der Bank ist 14:00 Uhr.
-- Auftragsannahme: Montag
-- D+1 = Dienstag
-- Empfänger muss Dienstag wertgestellt sein
+    section Clearing & Settlement
+    STEP2 / TARGET2 Settlement     :crit, 2026-04-21, 1d
 
-Kunde gibt Überweisung am Montag, 17:00 Uhr, ab (nach Buchungsschluss 14:00 Uhr).
-- Auftragsannahme: Dienstag (nächster Bankarbeitstag)
-- D+1 = Mittwoch
-- Empfänger muss Mittwoch wertgestellt sein
-
-### Zinswertigkeit und Float in der Geschichte
-
-**Float:** Die zeitliche Differenz zwischen Kontobelastung (Wertstellung beim Sender) und Kontogutschtrift (Wertstellung beim Empfänger). Historisch mehrere Tage.
-
-**Wert des Float:**
-Bei einem täglichen Überweisungsvolumen von z.B. 1 Milliarde EUR und 2 Tagen Float bedeutet das, dass die Bankensystem permanent 2 Milliarden EUR "in der Luft" hält — und darauf Zinsen verdient (oder vermeidet).
-
-**Regulatorische Entwicklung:**
-- 1997: EU-Überweisungsrichtlinie 97/5/EG schränkte Float erstmals ein
-- 2002: E-Commerce-Richtlinie
-- 2007: PSD1 (erste Zahlungsdiensterichtlinie)
-- 2009/2018: PSD2-Umsetzung in deutsches Recht (ZAG)
-
-Mit PSD2 ist der legale Float für Verbraucher weitgehend eliminiert.
+    section Empfänger
+    Buchungstag Empfänger (D+1)    :active, 2026-04-21, 1d
+    Wertstellung Empfänger (PSD2)  :milestone, m2, 2026-04-21, 0d
+    Verfügbarkeit                  :milestone, m3, 2026-04-21, 0d
+```
 
 ## Häufige Missverständnisse
 
-**1. "Buchungstag, Wertstellung und Verfügbarkeit sind immer identisch"**
-Nach PSD2 sollte für Gutschriften Buchungstag = Wertstellung gelten. Aber Verfügbarkeit kann technisch davon abweichen (z.B. bei Kartentransaktionen, die zunächst autorisiert und später gecleart werden).
+**„D+1 bedeutet, die Zahlung ist morgen da."**
+D+1 gilt ab **Auftragsannahme**, nicht ab Eingang. Wer nach dem Buchungsschluss überweist, hat Auftragsannahme erst am nächsten Bankarbeitstag → D+1 ist dann übermorgen.
 
-**2. "D+1 bedeutet, die Zahlung ist morgen da"**
-D+1 bedeutet ein Bankarbeitstag nach Auftragsannahme — nicht nach Auftragseingabe. Wer nach dem Buchungsschluss überweist, hat Auftragsannahme erst am nächsten Tag.
-
-**3. "Float ist bei SEPA völlig abgeschafft"**
-Für regulierte Zahlungen innerhalb des SEPA-Raums ist der Float für Privatkunden stark eingeschränkt. Für grenzüberschreitende Zahlungen außerhalb des SEPA-Raums und bei bestimmten Instrumenten (z.B. Schecks in einigen Ländern) besteht Float weiterhin.
-
-**4. "Wertstellung und Zinsgutschrift sind identisch"**
-Wertstellung ist der Ausgangspunkt für Zinsgutschriften, aber auf Girokonten ohne Verzinsung hat die Wertstellung keine Zinswirkung. Die praktische Bedeutung der Wertstellung für Zinsen liegt hauptsächlich bei Sparkonten und Tagesgeldkonten.
+**„Float ist bei SEPA völlig abgeschafft."**
+Für regulierte SEPA-Zahlungen stark eingeschränkt. Bei grenzüberschreitenden Non-SEPA-Zahlungen und bestimmten Instrumenten (z. B. Schecks) besteht Float weiterhin.
 
 ## Querverweise
 
 - Voraussetzung: [Konten und Buchungslogik](konten-buchungslogik.md)
 - Vertiefung: [SEPA-Überweisung und Dauerauftrag](../stufe-2-inland/ueberweisung-dauerauftrag.md), [SEPA Instant Credit Transfer](../stufe-2-inland/sepa-instant-credit-transfer.md)
-- Verwandte Themen: [PSD2 und PSD3](../stufe-3-europa/psd2-psd3.md)
 
 ## Quellen & Weiterführendes
 
@@ -156,12 +97,9 @@ Wertstellung ist der Ausgangspunkt für Zinsgutschriften, aber auf Girokonten oh
 |---|---|---|
 | [PSD2 Art. 83 (EU 2015/2366)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015L2366) | EU-Richtlinie | ⭐⭐⭐⭐⭐ |
 | [ZAG § 67 — Ausführungsfristen](https://www.gesetze-im-internet.de/zag_2018/__67.html) | Deutsches Recht | ⭐⭐⭐⭐⭐ |
-| [EPC: SEPA Credit Transfer Rulebook](https://www.europeanpaymentscouncil.eu/document-library/rulebooks/sepa-credit-transfer-rulebook) | EPC-Regelwerk | ⭐⭐⭐⭐⭐ |
 
 ## Verständnisfragen
 
 1. Was ist der Unterschied zwischen Buchungstag, Wertstellung und Verfügbarkeit?
-2. Welche PSD2-Anforderung gilt für die Wertstellung von Gutschriften, und warum ist sie für Kunden vorteilhaft?
-3. Was versteht man unter "Float" und wie nutzten Banken ihn historisch?
-4. Bis wann muss eine SEPA-Überweisung, die am Montag um 12:00 Uhr beauftragt wird, beim Empfänger wertgestellt sein?
-5. Warum haben SCT Inst. (Instant Payments) aus Kundensicht bei der Wertstellung keine Mehrwert gegenüber regulären SCT?
+2. Welche PSD2-Anforderung gilt für die Wertstellung von Gutschriften, und was war die frühere Bankpraxis?
+3. Bis wann muss eine SEPA-Überweisung, die am Montag um 12:00 Uhr (vor Buchungsschluss) beauftragt wird, beim Empfänger wertgestellt sein?
