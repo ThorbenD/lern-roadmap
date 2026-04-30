@@ -1,543 +1,276 @@
-/* =============================================================================
-   Zahlungsverkehr Lern-Roadmap – Stylesheet
-   CI: Cofinpro AG (#fd6202 orange)
-   Visual reference: roadmap.sh (light background, node boxes, connecting lines)
-   ============================================================================= */
-
-/* ---------------------------------------------------------------------------
-   Custom properties
-   --------------------------------------------------------------------------- */
-:root {
-  /* --- Cofinpro brand --- */
-  --cofinpro-orange:      #fd6202;
-  --cofinpro-orange-dark: #d95200;
-  --cofinpro-orange-bg:   rgba(253, 98, 2, 0.07);
-
-  /* --- Level accent colours (visible on white) --- */
-  --color-level-1: #1a7f37;   /* green       — Fundamentals */
-  --color-level-2: #0969da;   /* blue        — Inland */
-  --color-level-3: #e36209;   /* amber       — Europa */
-  --color-level-4: #8250df;   /* purple      — International */
-  --color-level-5: #cf222e;   /* red         — Compliance */
-  --color-level-6: #0550ae;   /* deep blue   — Modern */
-  --color-level-7: #57606a;   /* grey        — Experten */
-
-  /* --- Base palette (light, GitHub-inspired) --- */
-  --bg:              #f6f8fa;
-  --surface:         #ffffff;
-  --border:          #d0d7de;
-  --border-subtle:   #eaecef;
-  --text:            #1f2328;
-  --text-muted:      #57606a;
-  --text-link:       #0969da;
-
-  /* --- Spacing --- */
-  --sp-xs:  0.25rem;
-  --sp-sm:  0.5rem;
-  --sp-md:  1rem;
-  --sp-lg:  1.5rem;
-  --sp-xl:  2rem;
-  --sp-2xl: 3rem;
-
-  /* --- Typography --- */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  --fs-xs:   0.6875rem;
-  --fs-sm:   0.8125rem;
-  --fs-base: 0.9375rem;
-  --fs-lg:   1.125rem;
-  --fs-xl:   1.375rem;
-
-  /* --- Motion & shape --- */
-  --ease:      180ms ease;
-  --ease-fast: 100ms ease;
-  --radius-sm: 4px;
-  --radius:    6px;
-  --radius-lg: 10px;
-  --shadow:    0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
-  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
-}
-
-/* ---------------------------------------------------------------------------
-   Reset
-   --------------------------------------------------------------------------- */
+/* ─── Reset / Base ─── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ---------------------------------------------------------------------------
-   Base
-   --------------------------------------------------------------------------- */
-html { font-size: 16px; scroll-behavior: smooth; overflow-x: hidden; }
-
 body {
-  font-family: var(--font-sans);
-  font-size: var(--fs-base);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg, #fff);
+  color: var(--text, #111827);
   min-height: 100vh;
 }
 
-a { color: var(--text-link); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* ---------------------------------------------------------------------------
-   Site header  — Cofinpro orange background
-   --------------------------------------------------------------------------- */
+/* ─── Hero / Header ─── */
 .site-header {
-  background: var(--cofinpro-orange);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,.18);
-  transition: transform 0.3s ease;
-}
-.site-header--hidden {
-  transform: translateY(-100%);
+  background: linear-gradient(160deg, var(--hero-start, #fff) 0%, var(--hero-end, #f1f5f9) 100%);
+  border-bottom: 3px solid var(--brand, #fd6202);
+  padding: 20px 28px 22px;
+  position: relative;
+  overflow: hidden;
 }
 
-.site-header__inner {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: var(--sp-lg) var(--sp-xl);
+.site-header::before,
+.site-header::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.site-header::before {
+  width: 280px; height: 280px;
+  background: rgba(253,98,2,0.05);
+  top: -80px; right: -60px;
+}
+.site-header::after {
+  width: 180px; height: 180px;
+  background: rgba(253,98,2,0.035);
+  top: 80px; right: 60px;
+}
+
+.site-header__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sp-lg);
+  margin-bottom: 16px;
 }
-
-/* Brand: C-signet + wordmark + title */
-.site-header__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-md);
-  text-decoration: none;
-  flex-shrink: 0;
-}
-.site-header__brand:hover { text-decoration: none; opacity: 0.88; }
-
-/* The Cofinpro C-signet SVG — white stroke on orange bg */
-.site-header__signet {
-  height: 32px;
-  width: auto;
-  flex-shrink: 0;
-}
-.site-header__signet path { stroke: #ffffff; }
 
 .site-header__wordmark {
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ffffff;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Title is the only dark element on the orange header */
-.site-header__title {
-  font-size: var(--fs-lg);
+.site-header__logo-mark {
+  width: 28px; height: 28px;
+  background: var(--brand, #fd6202);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-header__logo-mark span {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.site-header__brand {
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #1a1a1a;
+  color: var(--text, #111827);
+}
+
+.site-header__brand-sub {
+  font-size: 11px;
+  color: var(--text-muted, #9ca3af);
+  margin-left: 2px;
+}
+
+.site-header__search {
+  position: relative;
+}
+
+.site-header__search input {
+  height: 34px;
+  padding: 0 12px 0 32px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 999px;
+  font-size: 12px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text, #111827);
+  width: 200px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.site-header__search input:focus {
+  border-color: var(--brand, #fd6202);
+  box-shadow: 0 0 0 3px rgba(253,98,2,0.1);
+}
+
+.site-header__search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted, #9ca3af);
+  pointer-events: none;
+}
+
+.site-header__title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text, #111827);
   line-height: 1.2;
+  margin-bottom: 4px;
 }
 
 .site-header__subtitle {
-  font-size: var(--fs-xs);
-  color: rgba(255,255,255,.75);
-  margin-top: 3px;
+  font-size: 13px;
+  color: var(--text-secondary, #6b7280);
+  margin-bottom: 14px;
 }
 
-/* Controls — plain, no wrapping box, white labels & inputs */
-.site-header__controls {
+.site-header__chips {
   display: flex;
-  gap: var(--sp-md);
-  align-items: flex-end;
-  flex-shrink: 0;
   flex-wrap: wrap;
+  gap: 6px;
 }
 
-/* ---------------------------------------------------------------------------
-   Form controls
-   --------------------------------------------------------------------------- */
-.control {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+.path-chip {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #fff;
+  color: var(--text, #111827);
+  cursor: pointer;
+  transition: all .15s;
 }
 
-.control__label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: rgba(255,255,255,.8);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+.path-chip:hover {
+  border-color: var(--brand, #fd6202);
+  color: var(--brand, #fd6202);
 }
 
-.control__input {
-  background: rgba(255,255,255,.2);
-  border: 1px solid rgba(255,255,255,.35);
-  border-radius: var(--radius);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  padding: 0 var(--sp-md);
-  height: 32px;
-  min-width: 160px;
-  transition: border-color var(--ease-fast), background var(--ease-fast);
-  appearance: none;
-  -webkit-appearance: none;
+.path-chip--active {
+  background: var(--brand, #fd6202);
+  border-color: var(--brand, #fd6202);
+  color: #fff;
 }
 
-.control__input::placeholder { color: rgba(255,255,255,.5); }
-.control__input option        { background: #fff; color: #1a1a1a; }
-
-.control__input:focus {
-  outline: none;
-  background: rgba(255,255,255,.28);
-  border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(255,255,255,.25);
-}
-
-.control__input--select { cursor: pointer; }
-
-/* ---------------------------------------------------------------------------
-   Roadmap container
-   --------------------------------------------------------------------------- */
+/* ─── Roadmap container ─── */
 .roadmap {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: var(--sp-2xl) var(--sp-xl);
-  display: flex;
-  flex-direction: column;
+  max-width: 780px;
+  margin: 32px auto;
+  padding: 0 24px 48px;
 }
 
-/* ---------------------------------------------------------------------------
-   Level connector  — the ↓ arrow between levels
-   --------------------------------------------------------------------------- */
+/* ─── Connector between stages ─── */
 .connector {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--sp-xs) 0;
-  gap: 0;
-  user-select: none;
-  color: var(--cofinpro-orange);
-}
-
-.connector::before {
-  content: '';
-  display: block;
-  width: 2px;
-  height: 1.5rem;
-  background: linear-gradient(to bottom, var(--border), var(--cofinpro-orange));
-}
-
-.connector__arrow {
-  font-size: 1.125rem;
-  color: var(--cofinpro-orange);
-  line-height: 1;
-}
-
-.connector::after {
-  content: '';
-  display: block;
-  width: 2px;
-  height: 1.5rem;
-  background: linear-gradient(to bottom, var(--cofinpro-orange), var(--border));
-}
-
-/* ---------------------------------------------------------------------------
-   Level section
-   --------------------------------------------------------------------------- */
-.level {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  /* Top accent bar in the level colour */
-  border-top: 4px solid var(--level-color, var(--cofinpro-orange));
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  transition: opacity var(--ease);
-}
-
-.level--dimmed { opacity: 0.25; }
-
-/* ---- Level header ---- */
-.level__header {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-md);
-  padding: var(--sp-md) var(--sp-xl);
-  border-bottom: 1px solid var(--border-subtle);
-  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 5%, var(--surface));
-}
-
-.level__badge {
-  display: flex;
-  align-items: center;
+  height: 32px;
   justify-content: center;
-  flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
+  gap: 2px;
+}
+
+.connector__line {
+  width: 2px;
+  height: 11px;
+  background: var(--border, #e5e7eb);
+}
+
+.connector__dot {
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  border: 2px solid var(--level-color, var(--cofinpro-orange));
-  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 12%, transparent);
-  color: var(--level-color, var(--cofinpro-orange));
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 700;
+  background: var(--border, #e5e7eb);
 }
 
-.level__title-group { flex: 1; min-width: 0; }
-
-.level__subtitle {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.01em;
-  word-break: break-word;
-  overflow-wrap: break-word;
+/* ─── Stage Card ─── */
+.level-card {
+  background: var(--stage-tint, #fff);
+  border: 1px solid var(--stage-border, var(--border, #e5e7eb));
+  border-radius: 12px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  padding: 18px 20px 16px;
 }
 
-.level__tagline {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  margin-top: 1px;
-  font-style: italic;
-}
-
-.level__stats {
-  flex-shrink: 0;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--level-color, var(--text-muted));
-  background: color-mix(in srgb, var(--level-color, var(--text-muted)) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--level-color, var(--text-muted)) 25%, transparent);
-  padding: 2px 8px;
-  border-radius: 2rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Quiz entry-point button in the level header */
-.level__quiz-btn {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  padding: 3px 10px;
-  border-radius: 2rem;
-  border: 1px solid color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 40%, transparent);
-  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 8%, transparent);
-  color: var(--level-color, var(--cofinpro-orange));
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 120ms ease, border-color 120ms ease;
-  white-space: nowrap;
-}
-.level__quiz-btn:hover {
-  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 18%, transparent);
-  border-color: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 60%, transparent);
-  text-decoration: none;
-}
-
-/* ---- Category grid ---- */
-.level__categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-  /* 1px gap filled with border-subtle background = visual dividers */
-  gap: 1px;
-  background: var(--border-subtle);
-}
-
-/* ---------------------------------------------------------------------------
-   Category column  — like a roadmap.sh section
-   --------------------------------------------------------------------------- */
-.category {
-  background: var(--surface);
-  padding: var(--sp-lg) var(--sp-xl);
+.level-card__header {
   display: flex;
-  flex-direction: column;
-  gap: var(--sp-sm);
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
-.category--empty { display: none; }
-
-/* Category label badge — coloured, like roadmap.sh section headers */
-.category__title {
-  display: inline-block;
-  align-self: flex-start;
-  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 12%, transparent);
-  color: var(--level-color, var(--cofinpro-orange));
-  border: 1px solid color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 30%, transparent);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  padding: 3px 10px;
-  border-radius: 3px;
-  margin-bottom: var(--sp-xs);
-}
-
-/* Topic list */
-.category__topics {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  /* No gap — the connector lines go in the gap between items */
-}
-
-/* ---------------------------------------------------------------------------
-   Topic node  — the clickable box, roadmap.sh style
-   --------------------------------------------------------------------------- */
-
-/* Container li holds the node AND the connector line below it */
-.category__topics li {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-/* Connecting line between consecutive nodes */
-.category__topics li:not(:last-child)::after {
-  content: '';
-  display: block;
-  width: 2px;
-  height: 10px;
-  /* Inherits level color via CSS variable from the .level ancestor */
-  background: color-mix(in srgb, var(--level-color, var(--border)) 35%, var(--border));
-  margin: 0 auto;
-}
-
-/* The node itself */
-.topic-link {
+.level-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--stage-badge, #6b7280);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 9px 14px;
-  color: var(--text);
-  font-size: var(--fs-sm);
-  line-height: 1.35;
-  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.level-card__meta {
+  flex: 1;
+}
+
+.level-card__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--stage-text, var(--text, #111827));
+  line-height: 1.3;
+}
+
+.level-card__count {
+  font-size: 10px;
+  color: var(--text-muted, #9ca3af);
+  margin-top: 1px;
+}
+
+.level-card__quiz-btn {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--brand, #fd6202);
+  color: #fff;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
-  transition:
-    background  var(--ease-fast),
-    border-color var(--ease-fast),
-    box-shadow  var(--ease-fast),
-    transform   var(--ease-fast);
-  /* Left colour stripe — the roadmap.sh "type" indicator */
-  border-left: 3px solid var(--level-color, var(--border));
+  flex-shrink: 0;
+  transition: background .15s;
 }
 
-.topic-link:hover {
-  background: color-mix(in srgb, var(--level-color, var(--cofinpro-orange)) 6%, var(--surface));
-  border-color: var(--level-color, var(--cofinpro-orange));
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-  color: var(--text);
-  text-decoration: none;
+.level-card__quiz-btn:hover {
+  background: var(--brand-dark, #c2410c);
 }
 
-.topic-link:focus-visible {
-  outline: 2px solid var(--level-color, var(--cofinpro-orange));
-  outline-offset: 2px;
-}
-
-.topic-link--hidden { display: none; }
-
-/* Hide the connector after a hidden item too */
-.topic-link--hidden + * { display: none; }
-
-/* ---------------------------------------------------------------------------
-   "No results" feedback
-   --------------------------------------------------------------------------- */
-.search-feedback {
-  display: none;
-  text-align: center;
-  padding: var(--sp-2xl) var(--sp-xl);
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
-.search-feedback--visible { display: block; }
-
-/* ---------------------------------------------------------------------------
-   Site footer
-   --------------------------------------------------------------------------- */
-.site-footer {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: var(--sp-lg) var(--sp-xl) var(--sp-2xl);
-  border-top: 1px solid var(--border);
+/* ─── Topics (flat tag list via display:contents) ─── */
+.topics-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-sm) var(--sp-xl);
-  justify-content: space-between;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
+  gap: 5px;
 }
 
-.site-footer a { color: var(--text-muted); }
-.site-footer a:hover { color: var(--cofinpro-orange); text-decoration: none; }
+.category { display: contents; }
+.category__title { display: none; }
+.category__topics { display: contents; }
 
-/* ---------------------------------------------------------------------------
-   Responsive
-   --------------------------------------------------------------------------- */
-
-/* --- Tablet / large mobile (≤ 900 px) --- */
-@media (max-width: 900px) {
-  .site-header__inner {
-    height: auto;
-    padding: var(--sp-md);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--sp-sm);
-  }
-  /* Controls always fill the full header width on wrapped layout */
-  .site-header__controls {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-  .control          { flex: 1 1 160px; }
-  .control__input   { min-width: 0; width: 100%; }
-
-  .roadmap           { padding: var(--sp-lg) var(--sp-md); }
-  .level__categories { grid-template-columns: 1fr; }
-  .level__header     { flex-wrap: wrap; padding: var(--sp-md); }
-  .category          { padding: var(--sp-md); }
+.topic-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  background: rgba(255,255,255,0.65);
+  border: 1px solid var(--stage-border, var(--border, #e5e7eb));
+  color: var(--stage-text, var(--text, #111827));
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity .15s;
 }
 
-/* --- Small phones (≤ 640 px) --- */
-@media (max-width: 640px) {
-  .roadmap      { padding: var(--sp-md) var(--sp-sm); }
-  .level__header { padding: var(--sp-sm) var(--sp-md); }
-  .category     { padding: var(--sp-sm) var(--sp-md); }
-
-  /* Footer: tighten gap and padding so links wrap neatly */
-  .site-footer {
-    padding: var(--sp-md);
-    gap: var(--sp-xs) var(--sp-md);
-    flex-direction: column;
-  }
-
-  /* Search feedback: less vertical whitespace */
-  .search-feedback { padding: var(--sp-xl) var(--sp-md); }
-}
-
-/* --- Very small phones (≤ 480 px) --- */
-@media (max-width: 480px) {
-  .site-header__inner { padding: var(--sp-sm) var(--sp-md); }
-  /* Subtitle takes too much vertical space on tiny screens */
-  .site-header__subtitle { display: none; }
-  .site-header__title    { font-size: var(--fs-base); }
-
-  /* Each control stacks vertically and fills the row */
-  .site-header__controls { flex-direction: column; }
-  .control               { flex: 1 1 100%; }
-}
+.topic-tag:hover { opacity: 0.8; }
+.topic-tag--hidden { display: none; }
