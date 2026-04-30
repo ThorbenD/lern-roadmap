@@ -17,7 +17,10 @@ body {
   gap: 16px;
   position: relative;
   overflow: hidden;
+  transition: transform 0.3s ease;
 }
+
+.viewer-header--hidden { transform: translateY(-100%); }
 
 .viewer-header::before {
   content: '';

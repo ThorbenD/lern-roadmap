@@ -189,9 +189,9 @@
       window.addEventListener('scroll', () => {
         const y = window.scrollY;
         if (y > lastY && y > 80) {
-          header.classList.add('site-header--hidden');
+          header.classList.add('viewer-header--hidden');
         } else {
-          header.classList.remove('site-header--hidden');
+          header.classList.remove('viewer-header--hidden');
         }
         lastY = y;
       }, { passive: true });
