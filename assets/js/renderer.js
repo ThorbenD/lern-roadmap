@@ -85,7 +85,7 @@ function renderLevelHeader(level) {
   // Badge
   const badge = document.createElement('div');
   badge.className = 'level__badge';
-  badge.textContent = `S${level.level}`;
+  badge.textContent = String(level.level);
   badge.setAttribute('aria-label', level.title);
 
   // Title group
@@ -112,7 +112,7 @@ function renderLevelHeader(level) {
   const quizBtn = document.createElement('a');
   quizBtn.className = 'level__quiz-btn';
   quizBtn.href      = `quiz.html?stufe=${level.level}`;
-  quizBtn.textContent = '🎓 Quiz';
+  quizBtn.textContent = 'Quiz →';
   quizBtn.setAttribute('aria-label', `Quiz für ${level.title} starten`);
 
   header.appendChild(badge);
