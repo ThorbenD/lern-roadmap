@@ -38,19 +38,31 @@ function requireElement(id) {
 // UI initialisation helpers  (each has a single responsibility)
 // ---------------------------------------------------------------------------
 
-/**
- * Populates the learning-path `<select>` from the LEARNING_PATHS map.
- * The first entry ('all') is selected by default via its DOM position.
- *
- * @param {HTMLSelectElement}                          select
- * @param {Record<string, import('./roadmap-data.js').LearningPath>} paths
- */
-function populatePathSelect(select, paths) {
+function renderPathChips(paths, activePath) {
+  const container = requireElement('js-path-chips');
+  container.textContent = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'path-chip' + (activePath === 'all' ? ' path-chip--active' : '');
+  allBtn.dataset.path = 'all';
+  allBtn.textContent = 'Alle Themen';
+  container.appendChild(allBtn);
   Object.entries(paths).forEach(([key, path]) => {
-    const option = document.createElement('option');
-    option.value = key;
-    option.textContent = path.label;
-    select.appendChild(option);
+    const btn = document.createElement('button');
+    btn.className = 'path-chip' + (activePath === key ? ' path-chip--active' : '');
+    btn.dataset.path = key;
+    btn.textContent = path.label;
+    container.appendChild(btn);
+  });
+}
+
+function getActiveChip() {
+  const active = document.querySelector('.path-chip--active');
+  return active ? active.dataset.path : 'all';
+}
+
+function setActiveChip(pathId) {
+  document.querySelectorAll('.path-chip').forEach(btn => {
+    btn.classList.toggle('path-chip--active', btn.dataset.path === pathId);
   });
 }
 
@@ -58,36 +70,26 @@ function populatePathSelect(select, paths) {
 // Event handling  (DOM is single source of truth for filter state)
 // ---------------------------------------------------------------------------
 
-/**
- * Reads the current filter state directly from the DOM and delegates
- * to applyFilters. No intermediate state variables needed.
- *
- * @param {HTMLSelectElement} pathSelect
- * @param {HTMLInputElement}  searchInput
- */
-function syncFilters(pathSelect, searchInput) {
-  applyFilters(pathSelect.value, searchInput.value);
+function syncFilters(searchInput) {
+  applyFilters(getActiveChip(), searchInput.value);
 }
 
-/**
- * Attaches all UI event listeners.
- *
- * @param {HTMLSelectElement} pathSelect
- * @param {HTMLInputElement}  searchInput
- */
-function bindEvents(pathSelect, searchInput) {
-  pathSelect.addEventListener('change', () => {
-    // Reflect the chosen path in the URL so it can be bookmarked / shared
+function bindEvents(chipsContainer, searchInput) {
+  chipsContainer.addEventListener('click', e => {
+    const chip = e.target.closest('.path-chip');
+    if (!chip) return;
+    const pathId = chip.dataset.path;
+    setActiveChip(pathId);
     const url = new URL(location.href);
-    if (pathSelect.value === 'all') {
+    if (pathId === 'all') {
       url.searchParams.delete('path');
     } else {
-      url.searchParams.set('path', pathSelect.value);
+      url.searchParams.set('path', pathId);
     }
     history.replaceState(null, '', url);
-    syncFilters(pathSelect, searchInput);
+    syncFilters(searchInput);
   });
-  searchInput.addEventListener('input', () => syncFilters(pathSelect, searchInput));
+  searchInput.addEventListener('input', () => syncFilters(searchInput));
 }
 
 /**
@@ -119,21 +121,21 @@ function initScrollHeader(header) {
  */
 function init() {
   const roadmapContainer = requireElement('js-roadmap');
-  const pathSelect       = /** @type {HTMLSelectElement} */ (requireElement('js-path-select'));
-  const searchInput      = /** @type {HTMLInputElement}  */ (requireElement('js-search'));
+  const chipsContainer   = /** @type {HTMLElement} */ (requireElement('js-path-chips'));
+  const searchInput      = /** @type {HTMLInputElement} */ (requireElement('js-search'));
   const header           = /** @type {HTMLElement} */ (document.querySelector('.site-header'));
 
-  populatePathSelect(pathSelect, LEARNING_PATHS);
+  renderPathChips(LEARNING_PATHS, 'all');
   roadmapContainer.appendChild(buildRoadmapDOM(LEVELS));
 
-  // Pre-select learning path from URL param, e.g. ?path=einsteiger
+  // Pre-select learning path from URL param
   const urlPath = new URLSearchParams(location.search).get('path');
-  if (urlPath && pathSelect.querySelector(`option[value="${urlPath}"]`)) {
-    pathSelect.value = urlPath;
+  if (urlPath && document.querySelector(`.path-chip[data-path="${urlPath}"]`)) {
+    setActiveChip(urlPath);
   }
 
-  bindEvents(pathSelect, searchInput);
-  syncFilters(pathSelect, searchInput);
+  bindEvents(chipsContainer, searchInput);
+  syncFilters(searchInput);
   if (header) initScrollHeader(header);
 }
 

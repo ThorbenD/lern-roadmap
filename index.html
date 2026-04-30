@@ -6,6 +6,7 @@
   <meta name="description"
         content="Strukturierte Lern-Roadmap für professionellen Zahlungsverkehr — 7 Stufen, 63 Themen">
   <title>Zahlungsverkehr Lern-Roadmap | Cofinpro</title>
+  <link rel="stylesheet" href="assets/css/design-system.css">
   <link rel="stylesheet" href="assets/css/roadmap.css">
 </head>
 <body>
@@ -14,53 +15,23 @@
        Site header  — Cofinpro CI (orange #fd6202)
        ===================================================================== -->
   <header class="site-header">
-    <div class="site-header__inner">
-
-      <div class="site-header__brand">
-        <!-- Cofinpro C-Signet (source: cofinpro.de/img/c-signet.svg) -->
-        <svg class="site-header__signet"
-             xmlns="http://www.w3.org/2000/svg"
-             viewBox="0 0 450.453 943.347"
-             aria-label="Cofinpro"
-             role="img">
-          <path d="M448.953,882.392V655.726H331.781V837.119a13.682,13.682,0,0,1-13.608,13.714H130.744a13.682,13.682,0,0,1-13.608-13.714V104.731a13.682,13.682,0,0,1,13.608-13.713H318.174a13.682,13.682,0,0,1,13.608,13.713V274.878H448.953V59.547C448.742,18.585,429.272.206,385.79.029H63.075C19.646.206.176,18.567,0,59.6V882.392c.176,40.945,19.646,59.323,63.145,59.483h322.7c43.411-.16,62.881-18.538,63.11-59.483Z"
-                transform="translate(0.75 0.721)"
-                fill="none"
-                stroke="#fd6202"
-                stroke-width="1.5"
-                vector-effect="non-scaling-stroke"
-                fill-rule="evenodd"/>
+    <div class="site-header__top">
+      <div class="site-header__wordmark">
+        <div class="site-header__logo-mark"><span>C</span></div>
+        <span class="site-header__brand">Cofinpro</span>
+        <span class="site-header__brand-sub">Zahlungsverkehr</span>
+      </div>
+      <div class="site-header__search">
+        <svg class="site-header__search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
         </svg>
-        <div>
-          <div class="site-header__wordmark">Cofinpro</div>
-          <div class="site-header__title">Zahlungsverkehr Lern-Roadmap</div>
-          <div class="site-header__subtitle">7 Stufen · 63 Themen · Von Grundlagen bis Experten-Level</div>
-        </div>
+        <input id="js-search" type="search" placeholder="Thema suchen …" autocomplete="off" aria-label="Thema suchen" spellcheck="false">
       </div>
-
-      <div class="site-header__controls">
-        <label class="control" for="js-path-select">
-          <span class="control__label">Lernpfad</span>
-          <select id="js-path-select"
-                  class="control__input control__input--select"
-                  aria-label="Lernpfad auswählen">
-            <!-- Options injected by app.js -->
-          </select>
-        </label>
-
-        <label class="control" for="js-search">
-          <span class="control__label">Suche</span>
-          <input id="js-search"
-                 type="search"
-                 class="control__input"
-                 placeholder="Thema suchen …"
-                 aria-label="Thema suchen"
-                 autocomplete="off"
-                 spellcheck="false">
-        </label>
-      </div>
-
     </div>
+    <h1 class="site-header__title">Zahlungsverkehr<br>Lern-Roadmap</h1>
+    <p class="site-header__subtitle">74 Themen · 7 Lernpfade · Vom Grundlagen-Einstieg bis zum Expert</p>
+    <div id="js-path-chips" class="site-header__chips"></div>
   </header>
 
   <!-- =====================================================================
