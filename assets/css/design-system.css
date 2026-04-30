@@ -1,0 +1,65 @@
+/* assets/css/design-system.css */
+:root {
+  /* Brand */
+  --brand:          #fd6202;
+  --brand-dark:     #c2410c;
+
+  /* Backgrounds */
+  --bg:             #ffffff;
+  --bg-muted:       #f9fafb;
+  --hero-start:     #ffffff;
+  --hero-end:       #f1f5f9;
+
+  /* Text */
+  --text:           #111827;
+  --text-secondary: #6b7280;
+  --text-muted:     #9ca3af;
+
+  /* Borders */
+  --border:         #e5e7eb;
+  --border-light:   #f1f5f9;
+}
+
+/* Stage color tokens — consumed by roadmap.css and viewer.css */
+[data-level="1"] {
+  --stage-tint:   #fffdf7;
+  --stage-border: #fef3c7;
+  --stage-badge:  #b45309;
+  --stage-text:   #92400e;
+}
+[data-level="2"] {
+  --stage-tint:   #f7fdf8;
+  --stage-border: #d1fae5;
+  --stage-badge:  #059669;
+  --stage-text:   #065f46;
+}
+[data-level="3"] {
+  --stage-tint:   #f7f9ff;
+  --stage-border: #dbeafe;
+  --stage-badge:  #2563eb;
+  --stage-text:   #1e40af;
+}
+[data-level="4"] {
+  --stage-tint:   #faf7ff;
+  --stage-border: #ede9fe;
+  --stage-badge:  #6d28d9;
+  --stage-text:   #4c1d95;
+}
+[data-level="5"] {
+  --stage-tint:   #fff7f7;
+  --stage-border: #fee2e2;
+  --stage-badge:  #b91c1c;
+  --stage-text:   #991b1b;
+}
+[data-level="6"] {
+  --stage-tint:   #f0fdfa;
+  --stage-border: #ccfbf1;
+  --stage-badge:  #0d9488;
+  --stage-text:   #134e4a;
+}
+[data-level="7"] {
+  --stage-tint:   #fefce8;
+  --stage-border: #fef9c3;
+  --stage-badge:  #a16207;
+  --stage-text:   #713f12;
+}
