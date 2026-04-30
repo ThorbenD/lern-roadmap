@@ -4,31 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiz — Zahlungsverkehr Lern-Roadmap</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/design-system.css">
   <link rel="stylesheet" href="assets/css/quiz.css">
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
-    <a href="index.html" class="site-header__brand">
-      <svg class="site-header__signet"
-           xmlns="http://www.w3.org/2000/svg"
-           viewBox="0 0 450.453 943.347"
-           aria-label="Cofinpro"
-           role="img">
-        <path d="M448.953,882.392V655.726H331.781V837.119a13.682,13.682,0,0,1-13.608,13.714H130.744a13.682,13.682,0,0,1-13.608-13.714V104.731a13.682,13.682,0,0,1,13.608-13.713H318.174a13.682,13.682,0,0,1,13.608,13.713V274.878H448.953V59.547C448.742,18.585,429.272.206,385.79.029H63.075C19.646.206.176,18.567,0,59.6V882.392c.176,40.945,19.646,59.323,63.145,59.483h322.7c43.411-.16,62.881-18.538,63.11-59.483Z"
-              transform="translate(0.75 0.721)"
-              fill="none" stroke="#fd6202" stroke-width="1.5"
-              vector-effect="non-scaling-stroke" fill-rule="evenodd"/>
-      </svg>
-      <div>
-        <div class="site-header__wordmark">Cofinpro</div>
-        <div class="site-header__name">Zahlungsverkehr Lern-Roadmap</div>
-      </div>
+  <header class="quiz-header">
+    <a class="quiz-header__wordmark" href="index.html">
+      <div class="quiz-header__logo-mark"><span>C</span></div>
+      <span class="quiz-header__brand">Zahlungsverkehr Lern-Roadmap</span>
     </a>
-    <div class="site-header__actions">
-      <a href="index.html" class="btn btn--outline">← <span>Zur Roadmap</span></a>
-    </div>
+    <button class="quiz-header__close" id="js-close-btn" onclick="history.back()">✕ Beenden</button>
   </header>
 
   <!-- Quiz shell — screens are swapped by JS -->
@@ -69,20 +56,35 @@
 
       <p class="start-screen__section-label">Quiz-Typ</p>
       <div class="type-grid">
-        <button class="type-card is-selected" data-type="karteikarten" aria-pressed="true">
-          <span class="type-card__icon" aria-hidden="true">🃏</span>
+        <button class="type-card type-card--active" data-type="karteikarten" aria-pressed="true">
+          <div class="type-card__icon-wrap" style="background:#eff6ff;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="M8 10h8M8 14h5"/>
+            </svg>
+          </div>
           <div class="type-card__name">Karteikarten</div>
-          <div class="type-card__desc">Frage lesen, nachdenken, aufdecken und selbst bewerten</div>
+          <div class="type-card__desc">Frage lesen, selbst bewerten</div>
         </button>
         <button class="type-card" data-type="lernziele" aria-pressed="false">
-          <span class="type-card__icon" aria-hidden="true">🎯</span>
+          <div class="type-card__icon-wrap" style="background:#f0fdf4;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12l2 2 4-4"/>
+              <rect x="3" y="4" width="18" height="16" rx="3"/>
+            </svg>
+          </div>
           <div class="type-card__name">Lernziele</div>
-          <div class="type-card__desc">Lernziele als Ampel-Check — Kann ich das erklären?</div>
+          <div class="type-card__desc">Ampel-Selbsteinschätzung</div>
         </button>
         <button class="type-card" data-type="wahr-falsch" aria-pressed="false">
-          <span class="type-card__icon" aria-hidden="true">⚖️</span>
+          <div class="type-card__icon-wrap" style="background:#faf5ff;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v4M12 16h.01"/>
+            </svg>
+          </div>
           <div class="type-card__name">Wahr / Falsch</div>
-          <div class="type-card__desc">Aussagen beurteilen — mit sofortigem Feedback</div>
+          <div class="type-card__desc">Aussagen beurteilen</div>
         </button>
       </div>
 
@@ -291,6 +293,7 @@
     const params  = new URLSearchParams(location.search);
     const pFile   = params.get('file');   // e.g. docs/stufe-1-fundamentals/foo.md
     const pStufe  = params.get('stufe');  // e.g. "1"
+    if (pStufe) document.body.dataset.level = pStufe;
     const pPath   = params.get('path');   // e.g. "einsteiger"
     const pType   = params.get('type');   // pre-select quiz type
     const pValidate = params.has('validate');
@@ -428,18 +431,18 @@
       // Wire up type selector
       document.querySelectorAll('.type-card').forEach(btn => {
         if (btn.dataset.type === selectedType) {
-          btn.classList.add('is-selected');
+          btn.classList.add('type-card--active');
           btn.setAttribute('aria-pressed', 'true');
         } else {
-          btn.classList.remove('is-selected');
+          btn.classList.remove('type-card--active');
           btn.setAttribute('aria-pressed', 'false');
         }
         btn.addEventListener('click', () => {
           document.querySelectorAll('.type-card').forEach(b => {
-            b.classList.remove('is-selected');
+            b.classList.remove('type-card--active');
             b.setAttribute('aria-pressed', 'false');
           });
-          btn.classList.add('is-selected');
+          btn.classList.add('type-card--active');
           btn.setAttribute('aria-pressed', 'true');
           selectedType = btn.dataset.type;
           updateLastSession();
