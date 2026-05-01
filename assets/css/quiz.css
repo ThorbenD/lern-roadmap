@@ -173,21 +173,6 @@ body {
 
 .quiz-start__btn:hover { background: var(--brand-dark, #c2410c); }
 
-/* ─── Progress bar ─── */
-.quiz-progress {
-  height: 4px;
-  background: var(--border, #e5e7eb);
-  margin-bottom: 32px;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.quiz-progress__fill {
-  height: 100%;
-  background: var(--stage-badge, var(--brand, #fd6202));
-  transition: width .3s;
-}
-
 /* ─── Flashcard screen ─── */
 .flashcard {
   background: #fff;
@@ -577,6 +562,13 @@ body {
   border-radius: 999px;
   overflow: hidden;
   margin-top: 6px;
+}
+
+.stats-bar__fill {
+  height: 100%;
+  background: var(--stage-badge, var(--brand, #fd6202));
+  border-radius: 999px;
+  transition: width .3s;
 }
 
 /* ─── Summary / results ─── */

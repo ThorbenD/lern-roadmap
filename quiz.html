@@ -15,7 +15,7 @@
       <div class="quiz-header__logo-mark"><span>C</span></div>
       <span class="quiz-header__brand">Zahlungsverkehr Lern-Roadmap</span>
     </a>
-    <button class="quiz-header__close" id="js-close-btn" onclick="history.back()">✕ Beenden</button>
+    <button class="quiz-header__close" id="js-close-btn">✕ Beenden</button>
   </header>
 
   <!-- Quiz shell — screens are swapped by JS -->
@@ -58,7 +58,7 @@
       <div class="type-grid">
         <button class="type-card type-card--active" data-type="karteikarten" aria-pressed="true">
           <div class="type-card__icon-wrap" style="background:#eff6ff;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="3"/>
               <path d="M8 10h8M8 14h5"/>
             </svg>
@@ -68,7 +68,7 @@
         </button>
         <button class="type-card" data-type="lernziele" aria-pressed="false">
           <div class="type-card__icon-wrap" style="background:#f0fdf4;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 12l2 2 4-4"/>
               <rect x="3" y="4" width="18" height="16" rx="3"/>
             </svg>
@@ -78,7 +78,7 @@
         </button>
         <button class="type-card" data-type="wahr-falsch" aria-pressed="false">
           <div class="type-card__icon-wrap" style="background:#faf5ff;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/>
               <path d="M12 8v4M12 16h.01"/>
             </svg>
@@ -944,6 +944,8 @@
     // -------------------------------------------------------------------------
     // ENTRY POINT — must be last so all `let` declarations are initialised
     // -------------------------------------------------------------------------
+    document.getElementById('js-close-btn').addEventListener('click', () => history.back());
+
     try {
       if (pValidate) {
         showScreen('validate');
