@@ -637,6 +637,211 @@ body {
   color: var(--text-muted, #9ca3af);
 }
 
+/* ─── Quiz color tokens ─── */
+:root {
+  --quiz-success: #16a34a;
+  --quiz-warning: #d97706;
+  --quiz-error: #dc2626;
+}
+
+/* ─── Stats bar fill variants ─── */
+.stats-bar__count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+  white-space: nowrap;
+}
+
+.stats-bar__fill--knew { background: var(--quiz-success, #16a34a); }
+.stats-bar__fill--hard { background: var(--quiz-warning, #d97706); }
+.stats-bar__fill--practice { background: var(--quiz-error, #dc2626); }
+
+/* ─── Reveal button (Karteikarten) ─── */
+.reveal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 20px;
+  background: #fff;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text, #111827);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  margin-bottom: 16px;
+}
+
+.reveal-btn:hover {
+  background: var(--bg-muted, #f9fafb);
+  border-color: var(--stage-badge, var(--brand, #fd6202));
+}
+
+/* ─── Rating buttons ─── */
+.rating-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ─── Wahr/Falsch buttons ─── */
+.wf-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e5e7eb);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.wf-btn--wahr { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+.wf-btn--falsch { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+.wf-btn--wahr:hover { background: #dcfce7; }
+.wf-btn--falsch:hover { background: #ffe4e6; }
+.wf-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─── Wahr/Falsch feedback ─── */
+.wf-feedback {
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  display: none;
+}
+
+.wf-feedback.is-visible { display: block; }
+.wf-feedback--correct { background: #f0fdf4; border: 1px solid #bbf7d0; }
+.wf-feedback--incorrect { background: #fff1f2; border: 1px solid #fecdd3; }
+
+.wf-feedback__verdict {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.wf-feedback--correct .wf-feedback__verdict { color: #15803d; }
+.wf-feedback--incorrect .wf-feedback__verdict { color: #be123c; }
+
+/* ─── Next button ─── */
+.next-btn {
+  display: none;
+  width: 100%;
+  padding: 12px 20px;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: var(--brand, #fd6202);
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.next-btn.is-visible { display: block; }
+.next-btn:hover { background: var(--brand-dark, #c2410c); }
+
+/* ─── Summary screen ─── */
+.summary-screen {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.summary-screen__title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text, #111827);
+  margin-bottom: 8px;
+}
+
+.summary-screen__subtitle {
+  font-size: 14px;
+  color: var(--text-secondary, #6b7280);
+  margin-bottom: 24px;
+}
+
+/* ─── Lernziele check list ─── */
+.lernziele-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.lernziel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light, #f1f5f9);
+}
+
+.lernziel-item__text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text, #111827);
+  flex: 1;
+}
+
+.lernziel-toggle {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lernziel-toggle__btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+
+.lernziel-toggle__btn.is-selected-yes {
+  background: #f0fdf4;
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.lernziel-toggle__btn.is-selected-no {
+  background: #fff1f2;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+/* ─── Validate screen stat chips ─── */
+.stat-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 3px 2px;
+}
+
+.stat-chip--ok { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.stat-chip--warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.stat-chip--error { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .type-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .quiz-container { padding: 0 12px; }
+  .rating-buttons { flex-direction: column; }
+  .wf-buttons { flex-direction: column; }
+}
+
 /* ─── Keyboard hint ─── */
 .keyboard-hint {
   font-size: 10px;

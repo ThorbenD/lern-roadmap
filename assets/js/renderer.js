@@ -58,7 +58,6 @@ export function renderLevel(level) {
   section.className = 'level';
   section.dataset.level = level.level;
   section.dataset.paths = level.paths.join(' ');
-  section.style.setProperty('--level-color', `var(--color-${level.colorToken})`);
 
   section.appendChild(renderLevelHeader(level));
 
