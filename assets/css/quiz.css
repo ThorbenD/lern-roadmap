@@ -546,6 +546,7 @@ body {
 }
 
 .is-visible { display: block !important; }
+.rating-buttons.is-visible { display: flex !important; }
 
 /* ─── Wahr/Falsch screen ─── */
 .wf-buttons {
