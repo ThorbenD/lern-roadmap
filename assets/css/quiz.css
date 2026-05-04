@@ -851,7 +851,8 @@ body {
   margin-top: 16px;
 }
 
-.reveal-btn .keyboard-hint { color: rgba(255,255,255,.7); margin-top: 0; }
+.reveal-btn .keyboard-hint,
+.rating-btn .keyboard-hint { color: rgba(255,255,255,.7); margin-top: 0; }
 
 /* ─── Validate screen ─── */
 .validate-screen {
