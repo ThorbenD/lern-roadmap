@@ -56,6 +56,7 @@ body {
 
 .viewer-header__nav a,
 .viewer-header__nav button {
+  display: inline-flex; align-items: center;
   height: 30px; padding: 0 14px;
   font-size: 12px; font-weight: 600;
   font-family: inherit;
