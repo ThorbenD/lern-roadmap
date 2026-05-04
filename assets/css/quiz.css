@@ -508,8 +508,20 @@ body {
   line-height: 1.5;
   color: var(--text, #111827);
 }
+.question-card__prompt:focus { outline: none; }
 
 /* ─── Reference area ─── */
+.reference-area {
+  background: var(--bg, #f6f8fa);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text, #111827);
+}
+
 .reference-area__label {
   font-size: 10px;
   font-weight: 600;
@@ -652,22 +664,19 @@ body {
   justify-content: center;
   width: 100%;
   padding: 12px 20px;
-  background: #fff;
-  border: 1px solid var(--border, #e5e7eb);
+  background: #fd6202;
+  border: none;
   border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   font-family: inherit;
-  color: var(--text, #111827);
+  color: #fff;
   cursor: pointer;
-  transition: background .15s, border-color .15s;
+  transition: opacity .15s;
   margin-bottom: 16px;
 }
 
-.reveal-btn:hover {
-  background: var(--bg-muted, #f9fafb);
-  border-color: var(--stage-badge, var(--brand, #fd6202));
-}
+.reveal-btn:hover { opacity: .85; }
 
 /* ─── Rating buttons ─── */
 .rating-buttons {
