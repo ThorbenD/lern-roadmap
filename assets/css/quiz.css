@@ -208,21 +208,24 @@ body {
 
 .rating-btn {
   flex: 1;
-  padding: 10px 0;
-  border-radius: 10px;
-  border: 1px solid;
-  font-size: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
   font-weight: 600;
   font-family: inherit;
+  color: #fff;
   cursor: pointer;
   transition: opacity .15s;
 }
 
-.rating-btn:hover { opacity: 0.85; }
+.rating-btn:hover { opacity: .85; }
 
-.rating-btn--knew     { background: #f0fdf4; border-color: #86efac; color: #16a34a; }
-.rating-btn--hard     { background: #fefce8; border-color: #fde047; color: #a16207; }
-.rating-btn--practice { background: #fff7f7; border-color: #fca5a5; color: #b91c1c; }
+.rating-btn__icon { display: none; }
+
+.rating-btn--knew     { background: #16a34a; }
+.rating-btn--hard     { background: #d97706; }
+.rating-btn--practice { background: #dc2626; }
 
 /* ─── True/False screen ─── */
 .tf-statement {
