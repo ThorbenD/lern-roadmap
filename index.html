@@ -4,47 +4,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-        content="Strukturierte Lern-Roadmap für professionellen Zahlungsverkehr — 7 Stufen, 63 Themen">
+        content="Strukturierte Lern-Roadmap für professionellen Zahlungsverkehr — 7 Stufen, 74 Themen">
   <title>Zahlungsverkehr Lern-Roadmap | Cofinpro</title>
   <link rel="stylesheet" href="assets/css/design-system.css">
   <link rel="stylesheet" href="assets/css/roadmap.css">
 </head>
 <body>
 
-  <!-- =====================================================================
-       Site header  — Cofinpro CI (orange #fd6202)
-       ===================================================================== -->
-  <header class="site-header">
-    <div class="site-header__top">
-      <div class="site-header__wordmark">
-        <div class="site-header__logo-mark"><span>C</span></div>
-        <span class="site-header__brand">Cofinpro</span>
-        <span class="site-header__brand-sub">Zahlungsverkehr</span>
+  <header class="site-header" id="js-header">
+    <div class="site-header__inner">
+      <div class="site-header__signet">C</div>
+      <div class="site-header__brand">
+        <div class="site-header__title">Zahlungsverkehr Lern-Roadmap</div>
+        <div class="site-header__sub">Cofinpro · 7 Stufen · 74 Themen</div>
       </div>
-      <div class="site-header__search">
-        <svg class="site-header__search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/>
-          <path d="m21 21-4.35-4.35"/>
-        </svg>
-        <input id="js-search" type="search" placeholder="Thema suchen …" autocomplete="off" aria-label="Thema suchen" spellcheck="false">
+      <div class="ctrl-wrap">
+        <span class="ctrl-lbl">Lernpfad</span>
+        <select id="js-path-select" class="ctrl-select">
+          <option value="all">Alle Themen</option>
+        </select>
+      </div>
+      <div class="ctrl-wrap">
+        <span class="ctrl-lbl">Suche</span>
+        <input id="js-search" class="ctrl-input" type="search"
+               placeholder="Thema suchen …" autocomplete="off"
+               aria-label="Thema suchen" spellcheck="false">
       </div>
     </div>
-    <h1 class="site-header__title">Zahlungsverkehr<br>Lern-Roadmap</h1>
-    <p class="site-header__subtitle">74 Themen · 7 Lernpfade · Vom Grundlagen-Einstieg bis zum Expert</p>
-    <div id="js-path-chips" class="site-header__chips"></div>
   </header>
 
-  <!-- =====================================================================
-       Main roadmap — level sections injected by app.js
-       ===================================================================== -->
+  <nav class="stage-bar" id="stage-bar" aria-label="Stufen Navigation">
+    <div class="stage-bar__inner">
+      <a class="stage-link" href="#level-1" style="--lc:#1a7f37">
+        <span class="stage-link__num">1</span>Grundlagen &amp; Systeme
+      </a>
+      <a class="stage-link" href="#level-2" style="--lc:#0969da">
+        <span class="stage-link__num">2</span>Inlandszahlungen
+      </a>
+      <a class="stage-link" href="#level-3" style="--lc:#e36209">
+        <span class="stage-link__num">3</span>Europa / SEPA
+      </a>
+      <a class="stage-link" href="#level-4" style="--lc:#8250df">
+        <span class="stage-link__num">4</span>International
+      </a>
+      <a class="stage-link" href="#level-5" style="--lc:#cf222e">
+        <span class="stage-link__num">5</span>Compliance
+      </a>
+      <a class="stage-link" href="#level-6" style="--lc:#0550ae">
+        <span class="stage-link__num">6</span>Moderne Technologien
+      </a>
+      <a class="stage-link" href="#level-7" style="--lc:#57606a">
+        <span class="stage-link__num">7</span>Expert Deep Dives
+      </a>
+    </div>
+  </nav>
+
   <main id="js-roadmap"
         class="roadmap"
         role="main"
         aria-label="Zahlungsverkehr Lern-Roadmap">
-    <!-- Content injected by app.js -->
   </main>
 
-  <!-- "No results" shown by renderer.js when search has no matches -->
   <p id="js-search-feedback"
      class="search-feedback"
      role="status"
@@ -52,9 +72,6 @@
     Kein Thema gefunden — bitte anderen Suchbegriff versuchen.
   </p>
 
-  <!-- =====================================================================
-       Footer
-       ===================================================================== -->
   <footer class="site-footer">
     <span>
       Quellen:
@@ -71,10 +88,6 @@
     </span>
   </footer>
 
-  <!--
-    ES-Module: requires a local HTTP server (not file://).
-      python3 -m http.server 8080   →  http://localhost:8080
-  -->
   <script type="module" src="assets/js/app.js"></script>
 
 </body>
