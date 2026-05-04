@@ -139,10 +139,10 @@ export function extractFalschStatements(sectionText) {
     let header      = m[1].trim();
     const rawExpl   = m[2];
 
-    // Must start with a digit or "Missverständnis/Misconception"-style prefix
-    if (!/^\d+[.:]\s*|^[A-Za-z\u00C0-\u024F]+\s+\d+[.:]\s*/i.test(header)) continue;
+    // Must start with a digit, "Missverständnis N:"-style prefix, or a quote character
+    if (!/^\d+[.:]\s*|^[A-Za-z\u00C0-\u024F]+\s+\d+[.:]\s*|^["\u201C\u201D\u201E\u00AB\u00BB]/i.test(header)) continue;
 
-    // Strip numeric prefix: "1. " or "Missverständnis 1: "
+    // Strip numeric prefix: "1. " or "Missverständnis 1: " (quotes-only entries have no prefix)
     header = header.replace(/^(?:[A-Za-z\u00C0-\u024F]+\s+)?\d+[.:]\s*/i, '');
 
     // Strip surrounding quote characters (any combination of " " „ » «)

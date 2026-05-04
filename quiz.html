@@ -848,13 +848,13 @@
       const answered = knew + hard + practice;
 
       document.getElementById('js-summary-title').textContent =
-        answered === total ? 'Quiz abgeschlossen! 🎉' : `${answered} / ${total} beantwortet`;
+        answered === total ? 'Quiz abgeschlossen!' : `${answered} / ${total} beantwortet`;
       document.getElementById('js-summary-subtitle').textContent =
         `${total} Fragen · ${selectedType}`;
 
       // Reset stat bar labels to defaults (may have been relabelled for Lernziele)
-      document.getElementById('js-label-knew').textContent     = '✅ Wusste ich';
-      document.getElementById('js-label-practice').textContent = '🔁 Muss üben';
+      document.getElementById('js-label-knew').textContent     = 'Wusste ich';
+      document.getElementById('js-label-practice').textContent = 'Muss üben';
 
       // Stats bars
       const statsEl = document.getElementById('js-stats-bars');
@@ -880,8 +880,8 @@
         document.getElementById('js-count-hard').textContent = '';
         document.getElementById('js-bar-hard').style.width   = '0%';
         // Relabel for Lernziele context
-        document.getElementById('js-label-knew').textContent     = '✅ Kann ich';
-        document.getElementById('js-label-practice').textContent = '🔁 Noch nicht';
+        document.getElementById('js-label-knew').textContent     = 'Kann ich';
+        document.getElementById('js-label-practice').textContent = 'Noch nicht';
       } else {
         statsEl.hidden = true;
       }
