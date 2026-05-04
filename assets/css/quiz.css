@@ -10,28 +10,18 @@ body {
 
 /* ─── Quiz Header ─── */
 .quiz-header {
-  background: linear-gradient(160deg, var(--hero-start, #fff) 0%, var(--hero-end, #f1f5f9) 100%);
-  border-bottom: 3px solid var(--brand, #fd6202);
-  padding: 14px 24px;
+  position: sticky; top: 0; z-index: 200;
+  height: 56px;
+  background: var(--orange, #fd6202);
+  box-shadow: 0 2px 8px rgba(253,98,2,.25);
+  padding: 0 24px;
   display: flex;
   align-items: center;
   gap: 16px;
-  position: relative;
-  overflow: hidden;
   transition: transform 0.3s ease;
 }
 
 .quiz-header--hidden { transform: translateY(-100%); }
-
-.quiz-header::before {
-  content: '';
-  position: absolute;
-  width: 180px; height: 180px;
-  background: rgba(253,98,2,0.05);
-  top: -60px; right: -40px;
-  border-radius: 50%;
-  pointer-events: none;
-}
 
 .quiz-header__wordmark {
   display: flex;
@@ -41,38 +31,37 @@ body {
 }
 
 .quiz-header__logo-mark {
-  width: 24px; height: 24px;
-  background: var(--brand, #fd6202);
-  border-radius: 5px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,.2);
+  border: 2px solid rgba(255,255,255,.35);
+  border-radius: 7px;
   display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
 
 .quiz-header__logo-mark span {
-  font-size: 11px; font-weight: 800; color: #fff;
+  font-size: 16px; font-weight: 900; color: #fff;
 }
 
 .quiz-header__brand {
-  font-size: 12px; font-weight: 700;
-  color: var(--text, #111827);
+  font-size: 15px; font-weight: 700;
+  color: #fff;
 }
 
 .quiz-header__close {
   margin-left: auto;
-  font-size: 12px;
+  height: 30px; padding: 0 14px;
+  font-size: 12px; font-weight: 600;
   font-family: inherit;
-  color: var(--text-secondary, #6b7280);
-  background: none;
-  border: 1px solid var(--border, #e5e7eb);
-  border-radius: 999px;
-  padding: 4px 12px;
+  color: #fff;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 6px;
   cursor: pointer;
-  transition: color .15s, border-color .15s;
+  transition: opacity .15s;
 }
 
-.quiz-header__close:hover {
-  color: var(--brand, #fd6202);
-  border-color: var(--brand, #fd6202);
-}
+.quiz-header__close:hover { opacity: .85; }
 
 /* ─── Quiz container ─── */
 .quiz-container {
