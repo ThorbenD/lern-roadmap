@@ -522,6 +522,7 @@ body {
 
 /* ─── Reference area ─── */
 .reference-area {
+  display: none;
   background: var(--bg, #f6f8fa);
   border: 1px solid var(--border, #e5e7eb);
   border-radius: 10px;
@@ -698,7 +699,7 @@ body {
 
 /* ─── Rating buttons ─── */
 .rating-buttons {
-  display: flex;
+  display: none;
   gap: 8px;
   width: 100%;
 }
