@@ -12,7 +12,7 @@ body {
 .quiz-header {
   position: sticky; top: 0; z-index: 200;
   height: 56px;
-  background: var(--orange, #fd6202);
+  background: #fd6202;
   box-shadow: 0 2px 8px rgba(253,98,2,.25);
   padding: 0 24px;
   display: flex;
