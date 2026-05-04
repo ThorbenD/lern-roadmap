@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/design-system.css">
   <link rel="stylesheet" href="assets/css/quiz.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 </head>
 <body>
 
@@ -149,7 +151,7 @@
         </button>
         <div class="reference-area" id="js-reference" role="region" aria-label="Referenzantwort">
           <p class="reference-area__label">Referenz aus dem Dokument</p>
-          <p id="js-reference-text"></p>
+          <div id="js-reference-text" class="reference-area__content"></div>
         </div>
         <div class="rating-buttons" id="js-rating-buttons" role="group" aria-label="Selbstbewertung">
           <button class="rating-btn rating-btn--knew" data-rating="knew" aria-pressed="false">
@@ -657,24 +659,18 @@
       reference.classList.remove('is-visible');
       ratingBtns.classList.remove('is-visible');
       revealBtn.style.display = 'block';
+      refText.replaceChildren();
 
-      // Strip markdown syntax for plain-text display (no marked.js in quiz)
-      refText.textContent = (q.hint ?? '')
-        .replace(/```[\s\S]*?```/g, '')        // triple-backtick code blocks (mermaid etc.)
-        .replace(/``[\s\S]*?``/g, '')          // double-backtick code blocks
-        .replace(/<[^>]+>/g, ' ')              // HTML tags incl. <br/>
-        .replace(/^#{1,6}\s+/gm, '')          // headings
-        .replace(/\*\*([^*]+)\*\*/g, '$1')    // bold
-        .replace(/\*([^*]+)\*/g, '$1')        // italic
-        .replace(/`([^`]+)`/g, '$1')          // inline code
-        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // links
-        .replace(/^>\s*/gm, '')               // blockquotes
-        .replace(/^\|.*\|$/gm, '')            // tables
-        .replace(/\s{2,}/g, ' ')              // collapse multiple spaces
-        .replace(/\n{3,}/g, '\n\n')           // excess blank lines
-        .trim()
-        .slice(0, 600)
-        + (q.hint && q.hint.length > 600 ? ' …' : '');
+      // Render markdown via marked + DOMPurify
+      const rawHint = (q.hint ?? '')
+        .replace(/```mermaid[\s\S]*?```/g, '')
+        .replace(/```[\s\S]*?```/g, '')
+        .replace(/<br\s*\/>/gi, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/\n{4,}/g, '\n\n\n')
+        .trim();
+      const safeHtml = DOMPurify.sanitize(marked.parse(rawHint));
+      refText.appendChild(document.createRange().createContextualFragment(safeHtml));
 
       revealBtn.onclick = () => {
         reference.classList.add('is-visible');

@@ -542,9 +542,18 @@ body {
   margin-bottom: 8px;
 }
 
-.reference-area p:not(.reference-area__label) {
-  white-space: pre-wrap;
-}
+.reference-area__content { font-size: 13px; line-height: 1.65; }
+.reference-area__content > * + * { margin-top: .6rem; }
+.reference-area__content h2,
+.reference-area__content h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text, #111827); margin-top: .9rem; }
+.reference-area__content p { margin: 0; }
+.reference-area__content ul,
+.reference-area__content ol { padding-left: 1.2rem; }
+.reference-area__content li { margin-bottom: .2rem; }
+.reference-area__content strong { font-weight: 700; }
+.reference-area__content em { font-style: italic; }
+.reference-area__content code { font-size: .8em; background: rgba(0,0,0,.07); border-radius: 3px; padding: 1px 4px; }
+.reference-area__content blockquote { border-left: 3px solid var(--brand, #fd6202); padding-left: .75rem; color: var(--text-secondary, #6b7280); margin: 0; }
 
 .is-visible { display: block !important; }
 .rating-buttons.is-visible { display: flex !important; }
