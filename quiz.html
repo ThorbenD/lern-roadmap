@@ -660,17 +660,20 @@
 
       // Strip markdown syntax for plain-text display (no marked.js in quiz)
       refText.textContent = (q.hint ?? '')
+        .replace(/```[\s\S]*?```/g, '')        // triple-backtick code blocks (mermaid etc.)
+        .replace(/``[\s\S]*?``/g, '')          // double-backtick code blocks
+        .replace(/<[^>]+>/g, ' ')              // HTML tags incl. <br/>
         .replace(/^#{1,6}\s+/gm, '')          // headings
         .replace(/\*\*([^*]+)\*\*/g, '$1')    // bold
-        .replace(/\*([^*]+)\*/g, '$1')         // italic
-        .replace(/`([^`]+)`/g, '$1')           // inline code
-        .replace(/```[\s\S]*?```/g, '')        // fenced code blocks
+        .replace(/\*([^*]+)\*/g, '$1')        // italic
+        .replace(/`([^`]+)`/g, '$1')          // inline code
         .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // links
-        .replace(/^>\s*/gm, '')                // blockquotes
-        .replace(/^\|.*\|$/gm, '')             // tables
-        .replace(/\n{3,}/g, '\n\n')            // excess blank lines
+        .replace(/^>\s*/gm, '')               // blockquotes
+        .replace(/^\|.*\|$/gm, '')            // tables
+        .replace(/\s{2,}/g, ' ')              // collapse multiple spaces
+        .replace(/\n{3,}/g, '\n\n')           // excess blank lines
         .trim()
-        .slice(0, 600)                         // cap length — hint is a reference, not full text
+        .slice(0, 600)
         + (q.hint && q.hint.length > 600 ? ' …' : '');
 
       revealBtn.onclick = () => {
@@ -744,10 +747,21 @@
       list.appendChild(li);
 
       const nextBtn = document.getElementById('js-lernziele-next-btn');
+      nextBtn.disabled = true;
+      nextBtn.style.opacity = '0.45';
+      nextBtn.style.cursor = 'not-allowed';
+
+      const enableNext = () => {
+        nextBtn.disabled = false;
+        nextBtn.style.opacity = '';
+        nextBtn.style.cursor = '';
+      };
+
+      yesBtn.addEventListener('click', enableNext, { once: true });
+      noBtn.addEventListener('click', enableNext, { once: true });
+
       nextBtn.onclick = () => {
-        if (chosen !== null) {
-          recordRating(q, chosen);
-        }
+        if (chosen !== null) recordRating(q, chosen);
         advance();
       };
     }

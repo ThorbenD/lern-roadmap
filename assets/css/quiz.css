@@ -692,7 +692,7 @@ body {
 .rating-buttons {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
+  width: 100%;
 }
 
 /* ─── Wahr/Falsch buttons ─── */
