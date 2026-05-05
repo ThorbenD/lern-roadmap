@@ -53,7 +53,9 @@ body {
   border-bottom: 2px solid var(--border, #e5e7eb);
   box-shadow: 0 2px 6px rgba(0,0,0,.06);
   overflow-x: auto; scrollbar-width: none;
+  transition: top .3s ease;
 }
+.site-header--hidden + .stage-bar { top: 0; }
 .stage-bar::-webkit-scrollbar { display: none; }
 .stage-bar__inner {
   height: 100%; max-width: 1200px; margin: 0 auto;
