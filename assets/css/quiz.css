@@ -554,6 +554,10 @@ body {
 .reference-area__content em { font-style: italic; }
 .reference-area__content code { font-size: .8em; background: rgba(0,0,0,.07); border-radius: 3px; padding: 1px 4px; }
 .reference-area__content blockquote { border-left: 3px solid var(--brand, #fd6202); padding-left: .75rem; color: var(--text-secondary, #6b7280); margin: 0; }
+.reference-area__content table { width: 100%; border-collapse: collapse; font-size: 12px; display: block; overflow-x: auto; }
+.reference-area__content th { background: rgba(253,98,2,.08); font-weight: 600; text-align: left; padding: 6px 10px; border: 1px solid var(--border, #e5e7eb); }
+.reference-area__content td { padding: 5px 10px; border: 1px solid var(--border, #e5e7eb); }
+.reference-area__content tr:nth-child(even) td { background: rgba(0,0,0,.02); }
 
 .is-visible { display: block !important; }
 .rating-buttons.is-visible { display: flex !important; }
