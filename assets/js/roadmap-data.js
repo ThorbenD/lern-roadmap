@@ -81,6 +81,10 @@ export const LEARNING_PATHS = {
     label: 'Digitale Payments',
     levels: [1, 2, 6],
   },
+  open_finance: {
+    label: 'Open Finance & Regulierung',
+    levels: [3, 5, 6],
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -177,7 +181,7 @@ export const LEVELS = [
     subtitle: 'Europäischer Zahlungsverkehr',
     tagline: 'Wie funktioniert Zahlen in Europa?',
     colorToken: 'level-3',
-    paths: ['einsteiger', 'bankpraktiker', 'iso20022', 'infrastruktur', 'all'],
+    paths: ['einsteiger', 'bankpraktiker', 'iso20022', 'infrastruktur', 'open_finance', 'all'],
     categories: [
       {
         title: 'SEPA-Ökosystem',
@@ -222,6 +226,7 @@ export const LEVELS = [
           { title: 'CHIPS & Fedwire (USA)', file: 'chips-fedwire.md' },
           { title: 'Internationale Systeme: CHAPS, CIPS, SPFS', file: 'internationale-zahlungssysteme-ueberblick.md' },
           { title: 'Korrespondenzbank-Netzwerke — vertieft', file: 'korrespondenzbanken-vertieft.md' },
+          { title: 'OCT Inst / One Leg Out (OLO)', file: 'oct-instant-olo.md' },
         ],
       },
       {
@@ -249,7 +254,7 @@ export const LEVELS = [
     subtitle: 'Compliance, Regulierung & Risiko',
     tagline: 'Was sind die Spielregeln?',
     colorToken: 'level-5',
-    paths: ['compliance', 'all'],
+    paths: ['compliance', 'open_finance', 'all'],
     categories: [
       {
         title: 'AML & KYC',
@@ -271,6 +276,8 @@ export const LEVELS = [
           { title: 'ZAG & BaFin-Lizenztypen', file: 'zag-bafin-lizenztypen.md' },
           { title: 'MiCA — Krypto-Regulierung & ZV-Schnittstelle', file: 'mica-crypto-schnittstelle.md' },
           { title: 'DORA & DSGVO im Zahlungsverkehr', file: 'dora-dsgvo-zahlungsverkehr.md' },
+          { title: 'EUDI Wallet — Europäische Digitale Identität', file: 'eudi-wallet.md' },
+          { title: 'PSR & FIDA — Neue EU-Regulierung', file: 'fida-psr.md' },
         ],
       },
     ],
@@ -283,15 +290,17 @@ export const LEVELS = [
     subtitle: 'Modern Payment Technologies',
     tagline: 'Was kommt als nächstes?',
     colorToken: 'level-6',
-    paths: ['fintech', 'iso20022', 'digital', 'all'],
+    paths: ['fintech', 'iso20022', 'digital', 'open_finance', 'all'],
     categories: [
       {
         title: 'Neue Zahlungswege',
         topics: [
           { title: 'Open Banking & APIs (PSD2, Berlin Group)', file: 'open-banking-apis.md' },
+          { title: 'Open Finance & FIDA', file: 'open-finance.md' },
           { title: 'Request to Pay (R2P)', file: 'request-to-pay.md' },
           { title: 'Digitaler Euro (CBDC)', file: 'digitaler-euro-cbdc.md' },
           { title: 'Wallet-Systeme (Apple Pay, Google Pay)', file: 'wallet-systeme.md' },
+          { title: 'Wallet vs. Konto', file: 'wallet-vs-konto.md' },
           { title: 'Buy Now Pay Later (BNPL)', file: 'bnpl-struktur.md' },
         ],
       },
@@ -318,6 +327,7 @@ export const LEVELS = [
         topics: [
           { title: 'Tokenisierte Bankeinlagen (JPMorgan Onyx, RLN)', file: 'tokenisierte-bankeinlagen.md' },
           { title: 'Wholesale CBDC & DLT-Interbanken-Settlement', file: 'wholesale-cbdc-dlt.md' },
+          { title: 'SWIFT & Blockchain — Interoperabilität', file: 'swift-blockchain.md' },
         ],
       },
       {
@@ -356,6 +366,7 @@ export const LEVELS = [
           { title: 'Processing-Anbieter: Worldline, FIS, Nexi', file: 'processing-anbieter.md' },
           { title: 'Kartenorganisationen & Interchange', file: 'kartenorganisationen-interchange.md' },
           { title: 'Fintech-Geschäftsmodelle (Wise, Revolut, Stripe)', file: 'fintech-geschaeftsmodelle.md' },
+          { title: 'X Money & Social Payments', file: 'x-money.md' },
         ],
       },
     ],
