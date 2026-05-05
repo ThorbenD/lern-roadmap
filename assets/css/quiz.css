@@ -614,6 +614,7 @@ body {
 }
 
 /* ─── Last session ─── */
+.last-session[hidden] { display: none; }
 .last-session {
   display: flex;
   align-items: center;

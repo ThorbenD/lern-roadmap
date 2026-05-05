@@ -467,6 +467,7 @@
       document.getElementById('js-start-btn').addEventListener('click', startQuiz);
       document.getElementById('js-clear-btn').addEventListener('click', () => {
         clearAllProgress();
+        document.getElementById('js-last-session-pills').replaceChildren();
         document.getElementById('js-last-session').hidden = true;
         document.getElementById('js-clear-btn').hidden = true;
       });
