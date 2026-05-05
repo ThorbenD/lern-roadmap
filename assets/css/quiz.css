@@ -617,18 +617,52 @@ body {
 .last-session {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--text-secondary, #6b7280);
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--bg, #f6f8fa);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
 }
-
-.last-session__dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--brand, #fd6202);
-  flex-shrink: 0;
+.last-session__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
+.last-session__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text, #111827);
+  white-space: nowrap;
+}
+.last-session__time {
+  font-size: 11px;
+  color: var(--text-muted, #9ca3af);
+  white-space: nowrap;
+}
+.last-session__pills {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.ls-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ls-pill--knew     { background: #dcfce7; color: #15803d; }
+.ls-pill--hard     { background: #fef3c7; color: #b45309; }
+.ls-pill--practice { background: #fee2e2; color: #b91c1c; }
 
 /* ─── Loading screen ─── */
 .loading-screen {

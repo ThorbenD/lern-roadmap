@@ -98,8 +98,11 @@
       </div>
 
       <div id="js-last-session" class="last-session" hidden>
-        <span class="last-session__dot" aria-hidden="true"></span>
-        <span id="js-last-session-text"></span>
+        <div class="last-session__meta">
+          <span class="last-session__label">Letzter Versuch</span>
+          <span id="js-last-session-time" class="last-session__time"></span>
+        </div>
+        <div id="js-last-session-pills" class="last-session__pills"></div>
       </div>
 
       <div class="start-screen__actions">
@@ -520,7 +523,27 @@
       const textEl   = document.getElementById('js-last-session-text');
       const clearBtn = document.getElementById('js-clear-btn');
       if (progress && progress.lastSession) {
-        textEl.textContent = `Letztes Ergebnis: ${formatRelativeTime(progress.lastSession)}`;
+        document.getElementById('js-last-session-time').textContent = formatRelativeTime(progress.lastSession);
+
+        const pillsEl = document.getElementById('js-last-session-pills');
+        pillsEl.replaceChildren();
+        const vals = Object.values(progress.results || {});
+        const knew     = vals.filter(r => r === 'knew').length;
+        const hard     = vals.filter(r => r === 'hard').length;
+        const practice = vals.filter(r => r === 'practice').length;
+        const defs = [
+          { count: knew,     cls: 'ls-pill--knew',     label: 'gewusst' },
+          { count: hard,     cls: 'ls-pill--hard',     label: 'schwer'  },
+          { count: practice, cls: 'ls-pill--practice', label: 'üben'    },
+        ];
+        defs.forEach(({ count, cls, label }) => {
+          if (!count) return;
+          const chip = document.createElement('span');
+          chip.className = `ls-pill ${cls}`;
+          chip.textContent = `${count} ${label}`;
+          pillsEl.appendChild(chip);
+        });
+
         lastEl.hidden = false;
         clearBtn.hidden = false;
       } else {
