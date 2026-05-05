@@ -76,12 +76,17 @@ body {
 .stage-bar {
   background: #fff;
   border-bottom: 1px solid var(--border, #e5e7eb);
-  padding: 8px 24px;
+  font-size: 11px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.stage-bar__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 32px;
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
-  color: var(--text-secondary, #6b7280);
 }
 
 .stage-bar__dot {
@@ -104,19 +109,12 @@ body {
 .title-bar {
   background: #fafbfc;
   border-bottom: 1px solid var(--border-light, #f1f5f9);
-  padding: 20px 24px 18px;
-}
-
-.title-bar__eyebrow {
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: var(--stage-text, var(--text-muted, #9ca3af));
-  margin-bottom: 6px;
 }
 
 .title-bar__title {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 32px 18px;
   font-size: 22px;
   font-weight: 800;
   color: var(--text, #111827);

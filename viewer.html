@@ -32,15 +32,16 @@
 
   <!-- Stage bar (populated by JS) -->
   <div class="stage-bar">
-    <span class="stage-bar__dot" id="js-stage-dot"></span>
-    <span class="stage-bar__label" id="js-stage-label"></span>
-    <span class="stage-bar__sep">·</span>
-    <span class="stage-bar__topic" id="js-stage-topic"></span>
+    <div class="stage-bar__inner">
+      <span class="stage-bar__dot" id="js-stage-dot"></span>
+      <span class="stage-bar__label" id="js-stage-label"></span>
+      <span class="stage-bar__sep">·</span>
+      <span class="stage-bar__topic" id="js-stage-topic"></span>
+    </div>
   </div>
 
   <!-- Title bar (populated by JS) -->
   <div class="title-bar">
-    <div class="title-bar__eyebrow" id="js-eyebrow"></div>
     <h1 class="title-bar__title" id="js-doc-title">Dokument wird geladen …</h1>
   </div>
 
@@ -97,9 +98,7 @@
       if (stageLabel) stageLabel.textContent = meta.stufe ? `Stufe ${meta.stufe}` : '';
       if (stageTopic) stageTopic.textContent = meta.title ?? '';
 
-      const eyebrow = document.getElementById('js-eyebrow');
       const docTitle = document.getElementById('js-doc-title');
-      if (eyebrow) eyebrow.textContent = meta.stufe ? `Stufe ${meta.stufe}` : '';
       if (docTitle) {
         docTitle.textContent = meta.title ?? document.title;
         document.title = `${meta.title ?? 'Dokument'} – Zahlungsverkehr`;
