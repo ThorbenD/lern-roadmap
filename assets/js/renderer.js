@@ -151,24 +151,22 @@ export function renderCategory(category, level) {
 }
 
 /**
- * Creates a clickable topic link chip.
+ * Creates a clickable topic node button.
  *
  * @param {import('./roadmap-data.js').Topic} topic
  * @param {import('./roadmap-data.js').Level} level
- * @returns {HTMLAnchorElement}
+ * @returns {HTMLButtonElement}
  */
 export function renderTopic(topic, level) {
-  const a = document.createElement('a');
-  a.className = 'topic-link';
-  // Open via viewer.html so markdown is rendered in the browser, not downloaded.
-  // The raw file remains available as a download button inside viewer.html.
-  a.href = `viewer.html?file=docs/${level.slug}/${topic.file}`;
-  a.textContent = topic.title;
-  a.title = topic.title;
-  // Data attributes drive filtering without re-rendering
-  a.dataset.searchable = normalise(topic.title);
-  a.dataset.paths = level.paths.join(' ');
-  return a;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'node';
+  btn.dataset.nodeId     = `${level.slug}/${topic.file}`;
+  btn.dataset.searchable = normalise(topic.title);
+  btn.dataset.paths      = level.paths.join(' ');
+  btn.textContent = topic.title;
+  btn.title       = topic.title;
+  return btn;
 }
 
 /**
@@ -204,34 +202,29 @@ function renderConnector() {
 export function applyFilters(activePath, searchTerm) {
   const query = normalise(searchTerm.trim());
 
-  // 1. Show/hide individual topic links
-  document.querySelectorAll('.topic-link').forEach(el => {
+  document.querySelectorAll('.node').forEach(el => {
     const topicPaths = el.dataset.paths.split(' ');
-    const pathMatch = activePath === 'all' || topicPaths.includes(activePath);
+    const pathMatch  = activePath === 'all' || topicPaths.includes(activePath);
     const searchMatch = !query || el.dataset.searchable.includes(query);
-    el.classList.toggle('topic-link--hidden', !(pathMatch && searchMatch));
+    el.classList.toggle('node--hidden', !(pathMatch && searchMatch));
   });
 
-  // 2. Collapse categories where every topic is hidden
   document.querySelectorAll('.category').forEach(cat => {
-    const hasVisible = cat.querySelector('.topic-link:not(.topic-link--hidden)');
+    const hasVisible = cat.querySelector('.node:not(.node--hidden)');
     cat.classList.toggle('category--empty', !hasVisible);
   });
 
-  // 3. Dim (not hide) levels that have no visible topics, so the overall
-  //    roadmap structure stays readable while the active path is selected
   document.querySelectorAll('.level').forEach(levelEl => {
-    const hasVisible = levelEl.querySelector('.topic-link:not(.topic-link--hidden)');
+    const hasVisible = levelEl.querySelector('.node:not(.node--hidden)');
     levelEl.classList.toggle('level--dimmed', !hasVisible);
   });
 
-  // 4. Update the "no results" feedback message
-  const hasAnyVisible = document.querySelector('.topic-link:not(.topic-link--hidden)');
+  const hasAnyVisible = document.querySelector('.node:not(.node--hidden)');
   const feedback = document.getElementById('js-search-feedback');
   if (feedback) {
     feedback.classList.toggle(
       'search-feedback--visible',
-      !hasAnyVisible && query.length > 0,
+      !hasAnyVisible && searchTerm.trim().length > 0,
     );
   }
 }
