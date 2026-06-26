@@ -372,3 +372,21 @@ export const LEVELS = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Edges — manually defined prerequisite links between topics
+// ---------------------------------------------------------------------------
+
+/**
+ * @typedef {{ from: string, to: string }} Edge
+ * Format: "level-slug/topic-file" (without .md), e.g.
+ * "stufe-1-fundamentals/clearing-vs-settlement"
+ *
+ * Add edges here as the roadmap grows. Validate in browser console (dev mode):
+ * unknown node IDs produce a console.warn and are silently skipped.
+ * @type {Edge[]}
+ */
+export const EDGES = [
+  // Example — uncomment to test:
+  // { from: 'stufe-1-fundamentals/clearing-vs-settlement', to: 'stufe-1-fundamentals/rtgs-grundlagen' },
+];

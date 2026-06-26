@@ -1,4 +1,4 @@
-import { LEVELS, LEARNING_PATHS } from './roadmap-data.js';
+import { LEVELS, LEARNING_PATHS, EDGES } from './roadmap-data.js';
 import { buildRoadmapDOM, applyFilters } from './renderer.js';
 
 function requireElement(id) {
@@ -95,6 +95,61 @@ function initScrollSpy() {
   updateActive();
 }
 
+let _edgeRafId = null;
+
+function recomputeEdges() {
+  const roadmapEl = document.getElementById('js-roadmap');
+  const svgEl     = document.getElementById('edge-layer');
+  if (!roadmapEl || !svgEl || !EDGES.length) return;
+
+  // Remove old paths (keep <defs>)
+  svgEl.querySelectorAll('path').forEach(p => p.remove());
+
+  // Size SVG to cover full document height of container
+  svgEl.setAttribute('width',  roadmapEl.clientWidth);
+  svgEl.setAttribute('height', roadmapEl.scrollHeight);
+
+  const cr = roadmapEl.getBoundingClientRect();
+
+  EDGES.forEach(({ from, to }) => {
+    const fromEl = roadmapEl.querySelector(`[data-node-id="${CSS.escape(from)}"]`);
+    const toEl   = roadmapEl.querySelector(`[data-node-id="${CSS.escape(to)}"]`);
+    if (!fromEl || !toEl) {
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        console.warn(`EDGES: unknown node — from="${from}" to="${to}"`);
+      }
+      return;
+    }
+    if (fromEl.classList.contains('node--hidden') || toEl.classList.contains('node--hidden')) return;
+
+    const fr = fromEl.getBoundingClientRect();
+    const tr = toEl.getBoundingClientRect();
+
+    // Convert viewport-relative rects to container-relative SVG coordinates.
+    // Subtracting cr cancels out window.scrollY for both points.
+    const x1 = fr.left - cr.left + fr.width / 2;
+    const y1 = fr.top  - cr.top  + fr.height;       // bottom-center of source
+    const x2 = tr.left - cr.left + tr.width / 2;
+    const y2 = tr.top  - cr.top;                     // top-center of target
+
+    const cp = Math.max(30, Math.abs(y2 - y1) * 0.45);
+    const d  = `M ${x1} ${y1} C ${x1} ${y1 + cp}, ${x2} ${y2 - cp}, ${x2} ${y2}`;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', 'edge');
+    svgEl.appendChild(path);
+  });
+}
+
+function scheduleEdgeRecompute() {
+  if (_edgeRafId) cancelAnimationFrame(_edgeRafId);
+  _edgeRafId = requestAnimationFrame(() => {
+    recomputeEdges();
+    _edgeRafId = null;
+  });
+}
+
 function init() {
   const roadmapContainer = requireElement('js-roadmap');
   const pathSelect       = /** @type {HTMLSelectElement} */ (requireElement('js-path-select'));
@@ -111,6 +166,16 @@ function init() {
 
   if (header) initScrollHeader(header);
   initScrollSpy();
+
+  // Edge recompute triggers
+  document.fonts.ready.then(scheduleEdgeRecompute);
+  new ResizeObserver(scheduleEdgeRecompute).observe(roadmapContainer);
+  // Re-run after filter changes (applyFilters may show/hide nodes)
+  // Note: syncFilters is already called via bindFilterEvents;
+  // we hook the filter events directly:
+  pathSelect.addEventListener('change', scheduleEdgeRecompute);
+  searchInput.addEventListener('input', scheduleEdgeRecompute);
+  scheduleEdgeRecompute();
 }
 
 document.addEventListener('DOMContentLoaded', init);

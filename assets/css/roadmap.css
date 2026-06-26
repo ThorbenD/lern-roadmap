@@ -96,13 +96,31 @@ body {
 }
 .stage-link.active .stage-link__num { background: var(--lc); color: #fff; }
 
-/* ─── Roadmap container ─── */
+/* ─── Roadmap container (updated) ─── */
 .roadmap {
+  position: relative;         /* SVG overlay anchor */
   max-width: 1200px; margin: 28px auto;
   padding: 0 24px 60vh;
   display: flex; flex-direction: column; gap: 0;
 }
 @media (max-width: 640px) { .roadmap { padding: 16px 12px 60vh; margin-top: 0; } }
+
+/* ─── SVG Edge Layer ─── */
+.edge-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.edge {
+  fill: none;
+  stroke: #3d444d;
+  stroke-width: 1.5;
+  marker-end: url(#arrowhead);
+  transition: stroke .15s;
+}
 
 /* ─── Connector ─── */
 .connector {
