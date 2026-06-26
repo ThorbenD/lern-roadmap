@@ -95,6 +95,9 @@ function initScrollSpy() {
   updateActive();
 }
 
+let _lastFocusedNode = null;
+let _currentNodeId   = null;
+
 let _edgeRafId = null;
 
 function recomputeEdges() {
@@ -150,6 +153,118 @@ function scheduleEdgeRecompute() {
   });
 }
 
+function openDrawer(nodeId) {
+  const drawer     = document.getElementById('drawer');
+  const titleEl    = document.getElementById('drawer-title');
+  const contentEl  = document.getElementById('drawer-content');
+  const doneBtn    = document.getElementById('drawer-done-btn');
+  const roadmapEl  = document.getElementById('js-roadmap');
+
+  _currentNodeId = nodeId;
+
+  // Show loading state
+  contentEl.innerHTML = '<p class="drawer__loading">Lädt…</p>';
+  titleEl.textContent  = nodeId.split('/').pop().replace(/-/g, ' ');
+
+  // Open
+  drawer.setAttribute('aria-hidden', 'false');
+  drawer.classList.add('drawer--open');
+  roadmapEl.classList.add('roadmap--drawer-open');
+  document.body.style.overflow = 'hidden';
+
+  // Sync done button state
+  const done = localStorage.getItem('lrn:done:' + nodeId) === '1';
+  doneBtn.setAttribute('aria-pressed', String(done));
+
+  // Focus close button
+  drawer.querySelector('.drawer__close')?.focus();
+
+  scheduleEdgeRecompute();
+
+  // Fetch and render content
+  fetch('./docs/' + nodeId + '.md')
+    .then(r => { if (!r.ok) throw r.status; return r.text(); })
+    .then(md => {
+      const safeHtml = DOMPurify.sanitize(marked.parse(md));
+      contentEl.innerHTML = safeHtml;
+      // Update title from first h1 in markdown, if any
+      const h1 = contentEl.querySelector('h1');
+      if (h1) { titleEl.textContent = h1.textContent; h1.remove(); }
+    })
+    .catch(() => {
+      contentEl.innerHTML = '<p class="drawer__error">Inhalt konnte nicht geladen werden.</p>';
+    });
+}
+
+function closeDrawer() {
+  const drawer    = document.getElementById('drawer');
+  const roadmapEl = document.getElementById('js-roadmap');
+
+  drawer.setAttribute('aria-hidden', 'true');
+  drawer.classList.remove('drawer--open');
+  roadmapEl.classList.remove('roadmap--drawer-open');
+  document.body.style.overflow = '';
+  _currentNodeId = null;
+
+  scheduleEdgeRecompute();
+  _lastFocusedNode?.focus();
+}
+
+function initDrawer() {
+  const drawer  = document.getElementById('drawer');
+  const doneBtn = document.getElementById('drawer-done-btn');
+  if (!drawer) return;
+
+  // Close button
+  drawer.querySelector('.drawer__close')
+    .addEventListener('click', closeDrawer);
+
+  // Esc key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer.classList.contains('drawer--open')) closeDrawer();
+  });
+
+  // Done button toggle
+  doneBtn.addEventListener('click', () => {
+    if (!_currentNodeId) return;
+    const key  = 'lrn:done:' + _currentNodeId;
+    const done = localStorage.getItem(key) !== '1';
+    done ? localStorage.setItem(key, '1') : localStorage.removeItem(key);
+    doneBtn.setAttribute('aria-pressed', String(done));
+    const nodeEl = document.querySelector(`[data-node-id="${CSS.escape(_currentNodeId)}"]`);
+    if (nodeEl) {
+      nodeEl.classList.toggle('node--done', done);
+      scheduleEdgeRecompute(); // node size may change
+    }
+  });
+
+  // Focus trap
+  drawer.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const focusable = [...drawer.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last  = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // Node click delegation
+  document.getElementById('js-roadmap').addEventListener('click', e => {
+    const node = e.target.closest('.node');
+    if (!node) return;
+    _lastFocusedNode = node;
+    openDrawer(node.dataset.nodeId);
+  });
+}
+
+function restoreDoneState() {
+  document.querySelectorAll('[data-node-id]').forEach(el => {
+    const done = localStorage.getItem('lrn:done:' + el.dataset.nodeId) === '1';
+    el.classList.toggle('node--done', done);
+  });
+}
+
 function init() {
   const roadmapContainer = requireElement('js-roadmap');
   const pathSelect       = /** @type {HTMLSelectElement} */ (requireElement('js-path-select'));
@@ -176,6 +291,9 @@ function init() {
   pathSelect.addEventListener('change', scheduleEdgeRecompute);
   searchInput.addEventListener('input', scheduleEdgeRecompute);
   scheduleEdgeRecompute();
+
+  initDrawer();
+  restoreDoneState();
 }
 
 document.addEventListener('DOMContentLoaded', init);

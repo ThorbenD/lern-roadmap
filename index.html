@@ -8,6 +8,18 @@
   <title>Zahlungsverkehr Lern-Roadmap | Cofinpro</title>
   <link rel="stylesheet" href="assets/css/design-system.css">
   <link rel="stylesheet" href="assets/css/roadmap.css">
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none';">
+
+  <!-- Markdown renderer + sanitiser (same versions as quiz.html) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"
+          integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"
+          integrity="sha384-o44XUELLEnv/iSlA1NWxBweqbD4TSR0qgq2VzVsxtkHS989JJjGKSE9vkfo5MN4K"
+          crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -93,6 +105,24 @@
       <a href="CHANGELOG.md">Changelog</a>
     </span>
   </footer>
+
+  <!-- Drawer panel -->
+  <aside id="drawer"
+         class="drawer"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="drawer-title">
+    <div class="drawer__header">
+      <h2 id="drawer-title" class="drawer__title">Thema</h2>
+      <div class="drawer__header-actions">
+        <button id="drawer-done-btn" class="drawer__done-btn" type="button"
+                aria-pressed="false">Erledigt</button>
+        <button class="drawer__close" type="button" aria-label="Schließen">✕</button>
+      </div>
+    </div>
+    <div id="drawer-content" class="drawer__content"></div>
+  </aside>
 
   <script type="module" src="assets/js/app.js"></script>
 
