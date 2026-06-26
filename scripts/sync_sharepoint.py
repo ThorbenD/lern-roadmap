@@ -115,10 +115,25 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+_DOCS_ROOT_REAL = DOCS_ROOT.resolve()
+
+
+def _safe_local_path(remote_path: str) -> Path:
+    """Resolve remote_path inside DOCS_ROOT; raise on any traversal attempt."""
+    segments = remote_path.replace("\\", "/").split("/")
+    for seg in segments:
+        if not seg or seg in (".", "..") or "\x00" in seg or seg.startswith("/"):
+            raise RuntimeError(f"Refusing unsafe path segment {seg!r} in {remote_path!r}")
+    resolved = (_DOCS_ROOT_REAL / remote_path).resolve()
+    if not str(resolved).startswith(str(_DOCS_ROOT_REAL) + os.sep):
+        raise RuntimeError(f"Refusing to write outside docs/: {remote_path!r}")
+    return resolved
+
+
 def sync_file(token: str, drive_id: str, item: dict) -> bool:
     """Download item and write to docs/ if content differs. Returns True if changed."""
     remote_path = item["remote_path"]   # e.g. stufe-1-fundamentals/clearing-vs-settlement.md
-    local_path  = DOCS_ROOT / remote_path
+    local_path  = _safe_local_path(remote_path)
 
     remote_content = download_file(token, drive_id, item["drive_item_id"])
 
