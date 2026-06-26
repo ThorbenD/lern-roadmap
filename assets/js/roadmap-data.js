@@ -387,6 +387,65 @@ export const LEVELS = [
  * @type {Edge[]}
  */
 export const EDGES = [
-  // Example — uncomment to test:
-  // { from: 'stufe-1-fundamentals/clearing-vs-settlement', to: 'stufe-1-fundamentals/rtgs-grundlagen' },
+  // ── Stufe 1: Geldgrundlagen intern ──────────────────────────────────────
+  { from: 'stufe-1-fundamentals/giralgeld-vs-zentralbankgeld', to: 'stufe-1-fundamentals/geldschoepfung' },
+  { from: 'stufe-1-fundamentals/geldschoepfung',               to: 'stufe-1-fundamentals/konten-buchungslogik' },
+  { from: 'stufe-1-fundamentals/clearing-vs-settlement',        to: 'stufe-1-fundamentals/gross-vs-net-settlement' },
+  { from: 'stufe-1-fundamentals/gross-vs-net-settlement',       to: 'stufe-1-fundamentals/rtgs-grundlagen' },
+  { from: 'stufe-1-fundamentals/deutsches-bankensystem',        to: 'stufe-1-fundamentals/rolle-zentralbanken' },
+  { from: 'stufe-1-fundamentals/rolle-zentralbanken',           to: 'stufe-1-fundamentals/korrespondenzbanken-nostro-vostro' },
+
+  // ── Stufe 1 → Stufe 2 ───────────────────────────────────────────────────
+  { from: 'stufe-1-fundamentals/konten-buchungslogik',          to: 'stufe-2-inland/ueberweisung-dauerauftrag' },
+  { from: 'stufe-1-fundamentals/konten-buchungslogik',          to: 'stufe-2-inland/lastschrift-sepa' },
+  { from: 'stufe-1-fundamentals/rtgs-grundlagen',               to: 'stufe-2-inland/emz-bundesbank' },
+  { from: 'stufe-1-fundamentals/bic-iban-aufbau',               to: 'stufe-2-inland/sepa-xml-formate' },
+
+  // ── Stufe 2 intern ───────────────────────────────────────────────────────
+  { from: 'stufe-2-inland/emz-bundesbank',                      to: 'stufe-2-inland/step2-euro1' },
+  { from: 'stufe-2-inland/sepa-xml-formate',                    to: 'stufe-2-inland/iso20022-grundprinzipien' },
+
+  // ── Stufe 2 → Stufe 3 ───────────────────────────────────────────────────
+  { from: 'stufe-2-inland/iso20022-grundprinzipien',            to: 'stufe-3-europa/sepa-rulebooks' },
+  { from: 'stufe-2-inland/emz-bundesbank',                      to: 'stufe-3-europa/target2-vertieft' },
+  { from: 'stufe-2-inland/sepa-instant-credit-transfer',        to: 'stufe-3-europa/tips-instant-settlement' },
+
+  // ── Stufe 3 intern ───────────────────────────────────────────────────────
+  { from: 'stufe-3-europa/target2-vertieft',                    to: 'stufe-3-europa/target2-securities' },
+  { from: 'stufe-3-europa/psd2-psd3',                           to: 'stufe-3-europa/rolle-ezb-eba' },
+
+  // ── Stufe 3 → Stufe 4 ───────────────────────────────────────────────────
+  { from: 'stufe-3-europa/target2-vertieft',                    to: 'stufe-4-international/swift-netzwerk-governance' },
+  { from: 'stufe-2-inland/iso20022-grundprinzipien',            to: 'stufe-4-international/mx-nachrichten-iso20022' },
+
+  // ── Stufe 1 → Stufe 4 (Korrespondenzbanken Intro → Deep Dive) ───────────
+  { from: 'stufe-1-fundamentals/korrespondenzbanken-nostro-vostro', to: 'stufe-4-international/korrespondenzbanken-vertieft' },
+
+  // ── Stufe 4 intern ───────────────────────────────────────────────────────
+  { from: 'stufe-4-international/swift-netzwerk-governance',    to: 'stufe-4-international/swift-mt-nachrichten' },
+  { from: 'stufe-4-international/swift-mt-nachrichten',         to: 'stufe-4-international/mx-nachrichten-iso20022' },
+  { from: 'stufe-4-international/swift-mt-nachrichten',         to: 'stufe-4-international/swift-gpi' },
+
+  // ── Stufe 4 → Stufe 5 ───────────────────────────────────────────────────
+  { from: 'stufe-4-international/sanktionspruefung-azv',        to: 'stufe-5-compliance/sanktionslisten-screening' },
+  { from: 'stufe-4-international/awv-meldepflichten',           to: 'stufe-5-compliance/aml-grundlagen' },
+
+  // ── Stufe 5 intern ───────────────────────────────────────────────────────
+  { from: 'stufe-5-compliance/aml-grundlagen',                  to: 'stufe-5-compliance/kyc-cdd-edd' },
+  { from: 'stufe-5-compliance/kyc-cdd-edd',                     to: 'stufe-5-compliance/verdachtsmeldungen' },
+
+  // ── Stufe 3 + 2 → Stufe 6 ───────────────────────────────────────────────
+  { from: 'stufe-3-europa/psd2-psd3',                           to: 'stufe-6-modern/open-banking-apis' },
+  { from: 'stufe-2-inland/sepa-instant-credit-transfer',        to: 'stufe-6-modern/request-to-pay' },
+  { from: 'stufe-5-compliance/mica-crypto-schnittstelle',       to: 'stufe-6-modern/stablecoins-als-zahlungsmittel' },
+
+  // ── Stufe 6 intern ───────────────────────────────────────────────────────
+  { from: 'stufe-6-modern/open-banking-apis',                   to: 'stufe-6-modern/open-finance' },
+  { from: 'stufe-6-modern/stablecoins-als-zahlungsmittel',      to: 'stufe-6-modern/digitaler-euro-cbdc' },
+  { from: 'stufe-6-modern/bitcoin-zahlungsnetz',                to: 'stufe-6-modern/lightning-network' },
+
+  // ── Stufe 1 + 3 → Stufe 7 ───────────────────────────────────────────────
+  { from: 'stufe-1-fundamentals/rtgs-grundlagen',               to: 'stufe-7-experten/intraday-liquiditaet' },
+  { from: 'stufe-1-fundamentals/gross-vs-net-settlement',       to: 'stufe-7-experten/gridlock-resolution' },
+  { from: 'stufe-3-europa/target2-salden',                      to: 'stufe-7-experten/target2-salden-politisch' },
 ];
