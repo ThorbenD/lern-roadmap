@@ -96,6 +96,15 @@ body {
 }
 .stage-link.active .stage-link__num { background: var(--lc); color: #fff; }
 
+/* ─── Stage link colors (moved from inline style to avoid CSP violation) ─── */
+.stage-link[href="#level-1"] { --lc: #3fb950; }
+.stage-link[href="#level-2"] { --lc: #58a6ff; }
+.stage-link[href="#level-3"] { --lc: #ffa657; }
+.stage-link[href="#level-4"] { --lc: #bc8cff; }
+.stage-link[href="#level-5"] { --lc: #ff7b72; }
+.stage-link[href="#level-6"] { --lc: #79c0ff; }
+.stage-link[href="#level-7"] { --lc: #8b949e; }
+
 /* ─── Roadmap container (updated) ─── */
 .roadmap {
   position: relative;         /* SVG overlay anchor */
